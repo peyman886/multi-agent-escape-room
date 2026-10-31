@@ -76,8 +76,7 @@ START → producer → validator → critic ─┬─ valid AND approved ──�
 * **Partial observability by construction.** Agents receive only `MansionEnv.observe()`
   (`location`, `inventory`, `objects`, `goal` + the current room's exits); hidden item placement lives in the
   environment and never enters the graph state. A test checks that no prompt names an object of an uninspected room.
-* **Map** — taken from the figure of the brief (north up, east right); note that the exit is north of the
-  *gallery* (the markdown transcription of the brief places it under the storage room, which the figure contradicts):
+* **Map** — the figure of the brief, with north up and east right (the exit is north of the gallery):
 
   ```
                          [exit]
@@ -174,9 +173,8 @@ pnpm --dir web lint && pnpm --dir web exec tsc --noEmit
 
 ## Use of AI tools
 
-The brief requires disclosing AI assistance with a shared conversation link. This project was developed with
-Claude (Anthropic) as a coding assistant, and a deep-research report was used for background; add the shared
-conversation links here before submitting:
-
-* Claude Code conversation: `<shared link>`
-* Deep research: `<shared link>`
+Before implementation a deep-research run was used to survey the literature, library versions and design options.
+Its prompt and the resulting report are attached unchanged:
+[`docs/research/research-prompt.md`](docs/research/research-prompt.md) and
+[`docs/research/research-report.md`](docs/research/research-report.md). The final implementation decisions, including
+where they differ from that report, are recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md).

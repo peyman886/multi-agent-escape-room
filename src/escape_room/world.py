@@ -7,7 +7,7 @@ Two kinds of knowledge live here and must not be confused:
 * **Hidden** — which object lies in which room (``ITEM_PLACEMENT``). Only :class:`MansionEnv` reads it,
   and it reveals an object only after the agent inspects the room that holds it.
 
-Directions follow the figure of the brief: north is up, east is right (see DECISIONS D1).
+Directions follow figure 1 of the brief: north is up, east is right (see DECISIONS D1).
 """
 
 from __future__ import annotations

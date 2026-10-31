@@ -13,11 +13,8 @@ htmlcov/
 # Secrets
 .env
 
-# Course material (distributed by the course, not republished here)
-/HW1.pdf
-/MA_HW1.md
-/research-prompt.md
-/research-report.md
+# Course brief (distributed by the course, not republished here)
+/docs/assignment/
 
 # Scratch runs (the submitted experiment results under experiments/results/ ARE committed)
 /experiments/scratch/
@@ -30,9 +27,6 @@ web/out/
 web/next-env.d.ts
 web/*.tsbuildinfo
 
-# Tool scratch output and local launch config
-.taste-skill/
-.claude/
 
 # IDE / OS
 .idea/

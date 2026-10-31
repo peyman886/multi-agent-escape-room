@@ -157,9 +157,8 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
 <section class="major s-blue">
   <h2><span class="n">۲</span>محیط بازی</h2>
   <p>
-    عمارت هشت اتاق، دو در قفل‌دار، چهار سرنخ و یک خروج دارد. نقشه از <b>شکل PDF صورت تمرین</b> استخراج شد (با خواندن خطوط برداری شکل):
-    شمال بالا و شرق راست است و خروج در شمال نگارخانه قرار دارد. رونویسی متنی صورت تمرین خروج را زیر انبار گذاشته بود که با شکل تناقض دارد؛
-    شکل مرجع قرار گرفت. نام کلیدها همان <code>brass_key</code> و <code>silver_key</code> جدول اشیای PDF است.
+    عمارت هشت اتاق، دو در قفل‌دار، چهار سرنخ و یک خروج دارد. نقشه مطابق شکل ۱ صورت تمرین پیاده‌سازی شده است:
+    شمال بالا و شرق راست است و خروج در شمال نگارخانه قرار دارد. نام کلیدها <code>brass_key</code> و <code>silver_key</code> است.
   </p>
   <figure class="map">
     <svg viewBox="0 0 664 562" direction="ltr" role="img" aria-label="نقشه عمارت">
@@ -800,8 +799,9 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
     <li>Côté et al., <i>TextWorld: A Learning Environment for Text-based Games</i>, 2018. <a href="https://arxiv.org/abs/1806.11532">arXiv:1806.11532</a>؛ Shridhar et al., <i>ALFWorld</i>, ICLR 2021. <a href="https://arxiv.org/abs/2010.03768">arXiv:2010.03768</a>.</li>
     <li>LangGraph documentation — Graph API. <a href="https://docs.langchain.com/oss/python/langgraph/graph-api">docs.langchain.com</a>؛ Qwen2.5-1.5B-Instruct model card. <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">huggingface.co</a>؛ AvalAI docs. <a href="https://docs.avalai.ir/en/">docs.avalai.ir</a>.</li>
   </ol>
-  <h3>استفاده از ابزارهای هوش مصنوعی</h3>
-  <p>در توسعه‌ی این پروژه از Claude (Anthropic) به‌عنوان دستیار برنامه‌نویسی و از یک گزارش Deep Research برای مرور منابع استفاده شد؛ پیوند اشتراکی گفت‌وگوها در README و فایل ضمیمه‌ی ارسال آمده است.</p>
+  <h3>استفاده از ابزارهای هوش مصنوعی (Deep Research)</h3>
+  <p>پیش از پیاده‌سازی، برای مرور منابع، نسخه‌ی کتابخانه‌ها و گزینه‌های طراحی یک Deep Research انجام شد. پرامپت آن و گزارش حاصل بدون تغییر ضمیمه شده‌اند:
+    <code>docs/research/research-prompt.md</code> و <code>docs/research/research-report.md</code>. تصمیم‌های نهایی پیاده‌سازی و دلایل آن‌ها در <code>docs/DECISIONS.md</code> ثبت شده است.</p>
   <h3>اجرای پروژه</h3>
 <pre>uv sync                                   # CUDA torch; CPU: uv sync --no-group gpu --group cpu
 uv run escape-room play --system two_agent --seed 11

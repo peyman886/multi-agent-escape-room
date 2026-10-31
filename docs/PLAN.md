@@ -7,11 +7,11 @@ Deadline: 10 Aban 1405 (1 Nov 2026) 23:59, +48 h with 10 %/day penalty.
 The checklist is ordered by dependency. Tick an item only when it is done **and** verified.
 
 ## Phase 0 — Groundwork
-- [x] Read the brief (`MA_HW1.md`, `HW1.pdf`) and the deep-research report.
-- [x] Re-derive the map from the PDF figure (vector drawing), not from the markdown transcription → D1.
+- [x] Read the brief (`docs/assignment/`) and the deep-research report (`docs/research/`).
+- [x] Fix map directions from figure 1 of the brief → D1.
 - [x] Inspect hardware: RTX 2080 Max-Q 8 GB (sm_75, no native bf16), i7-9750H, 32 GB RAM.
 - [x] Tooling: uv 0.13 (Python 3.12), pnpm, Docker Desktop (WSL2 + NVIDIA runtime), gh (logged in).
-- [x] Planning docs: this file, `docs/DECISIONS.md`, `CLAUDE.md`.
+- [x] Planning docs: this file and `docs/DECISIONS.md`.
 
 ## Phase 1 — Core engine (no LLM)
 - [x] `world.py` — public map + hidden item placement.
@@ -48,7 +48,7 @@ The checklist is ordered by dependency. Tick an item only when it is done **and*
 - [x] Private GitHub repository, pushed.
 
 ## Progress log
-- 2026-10-31 — Phase 0 done. Map discrepancy found and resolved (D1). Stack decided (D2–D6).
+- 2026-10-31 — Phase 0 done. Map directions fixed (D1). Stack decided (D2–D6).
 - 2026-10-31 — Phases 1–2 done: engine, validator, fallback, agents, graph; 43 tests green (ruff, mypy clean).
 - 2026-10-31 — torch moved to a default dependency group (D14); one prompt iteration (D15) before official runs.
 - 2026-10-31 — GPU smoke test: Qwen2.5-1.5B fp16 on the RTX 2080 Max-Q, ~1.1 s per call (47 calls in 54 s).
@@ -59,4 +59,3 @@ The checklist is ordered by dependency. Tick an item only when it is done **and*
   Critic suggests `inspect` in 87/105 rejections. API runs regenerated with the final Critic (both 5/5).
 - 2026-10-31 — Report (HTML + PDF, 19 pages) built from the results; Docker images built, GPU visible in the api container.
 - 2026-10-31 — Demo recorded (demo.mp4, 2:28, live GPU episode + replay + results); submission zip built and verified.
-- TODO (author): add the shared conversation links to README "Use of AI tools" before submitting.

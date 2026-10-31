@@ -2,11 +2,9 @@
 
 Short entries for every non-obvious choice. Each has the decision, the reason, and what it affects.
 
-## D1 — The map comes from the PDF figure (exit is north of the gallery)
-The markdown transcription (`MA_HW1.md`) reconstructs the map by hand and puts the exit under the
-storage room. The vector drawing in `HW1.pdf` (page 3, extracted with PyMuPDF) says otherwise:
-`gallery —N/S— exit`, with Study/Storage/Gallery on one row and Library/Central hall/Kitchen below it.
-With north = up and east = right:
+## D1 — Map directions
+The map follows figure 1 of the brief with north = up and east = right: Study/Storage/Gallery on one row,
+Library/Central hall/Kitchen below it, the entrance at the bottom and the exit above the gallery.
 
 | Passage | From → To | Lock |
 |---|---|---|
@@ -19,13 +17,9 @@ With north = up and east = right:
 | storage ↔ gallery | storage **east** → gallery | — |
 | gallery ↔ exit | gallery **north** → exit | — |
 
-The research report used the markdown map (and an upside-down orientation); none of its direction
-tables are reused.
-
 ## D2 — Identifiers
-Keys are `brass_key` and `silver_key`: the PDF uses this form everywhere (object table, `use` rule,
-observation example); `key_brass` only appears in the markdown transcription. Rooms are snake_case
-English ids (`central_hall`, …); clues are `clue_<room>`. Directions are full lowercase words.
+Keys are `brass_key` and `silver_key`, as in the brief's object table, `use` rule and observation example.
+Rooms are snake_case English ids (`central_hall`, …); clues are `clue_<room>`. Directions are full lowercase words.
 
 ## D3 — `use` contract
 `use(object_id, target_id)`:

@@ -12,5 +12,4 @@ submission
 web/node_modules
 web/.next
 *.pdf
-MA_HW1.md
-research-*.md
+docs
