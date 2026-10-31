@@ -44,7 +44,7 @@ The checklist is ordered by dependency. Tick an item only when it is done **and*
 ## Phase 5 — Deliverables
 - [x] HTML report (Persian, RTL-safe tables) → PDF.
 - [x] README (run instructions), `requirements.txt` export, `config.json`.
-- [ ] Demo recording, submission zip `MA_HW1_Peyman_Naseri_405922512.zip`.
+- [x] Demo recording, submission zip `MA_HW1_Peyman_Naseri_405922512.zip`.
 - [x] Private GitHub repository, pushed.
 
 ## Progress log
@@ -58,3 +58,5 @@ The checklist is ordered by dependency. Tick an item only when it is done **and*
 - 2026-10-31 — Official local run: baseline reproduced the pilot exactly; two-agent 0/5, invalid rate 25 % vs 58 %,
   Critic suggests `inspect` in 87/105 rejections. API runs regenerated with the final Critic (both 5/5).
 - 2026-10-31 — Report (HTML + PDF, 19 pages) built from the results; Docker images built, GPU visible in the api container.
+- 2026-10-31 — Demo recorded (demo.mp4, 2:28, live GPU episode + replay + results); submission zip built and verified.
+- TODO (author): add the shared conversation links to README "Use of AI tools" before submitting.
