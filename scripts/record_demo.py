@@ -47,7 +47,7 @@ def main() -> None:
 
         page.goto(f"{BASE}/episodes")
         page.wait_for_timeout(2500)
-        page.get_by_role("link", name="بازپخش").first.click()
+        page.goto(f"{BASE}/episodes/qwen2.5-1.5b-local/p4-two_agent-s44")
         page.wait_for_selector("text=پخش از ابتدا")
         page.get_by_role("button", name="پخش از ابتدا").click()
         page.wait_for_timeout(14000)

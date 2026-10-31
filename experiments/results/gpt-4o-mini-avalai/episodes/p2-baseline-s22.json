@@ -8,18 +8,18 @@
     "model": "gpt-4o-mini",
     "reached_exit": true,
     "clues": 1,
-    "invalid": 2,
-    "reward": 100,
+    "invalid": 3,
+    "reward": 95,
     "end_reason": "exit_reached",
-    "actions_executed": 10,
-    "actions_producer": 8,
-    "actions_revision": 2,
+    "actions_executed": 12,
+    "actions_producer": 9,
+    "actions_revision": 3,
     "actions_fallback": 0,
-    "proposals": 12,
-    "revisions": 2,
+    "proposals": 15,
+    "revisions": 3,
     "invalid_structural": 0,
-    "invalid_legality": 2,
-    "invalid_rate": 0.1667,
+    "invalid_legality": 3,
+    "invalid_rate": 0.2,
     "critic_reviews": 0,
     "critic_approved": 0,
     "critic_rejected_valid": 0,
@@ -27,15 +27,15 @@
     "critic_parse_errors": 0,
     "fallback_invocations": 0,
     "fallback_invalid_tries": 0,
-    "llm_calls": 12,
-    "llm_calls_producer": 12,
+    "llm_calls": 15,
+    "llm_calls_producer": 15,
     "llm_calls_critic": 0,
-    "tokens_in": 6371,
-    "tokens_out": 187,
-    "tokens_total": 6558,
-    "runtime_s": 55.35,
+    "tokens_in": 7921,
+    "tokens_out": 247,
+    "tokens_total": 8168,
+    "runtime_s": 67.49,
     "repeated_inspects": 0,
-    "oscillations": 0,
+    "oscillations": 1,
     "success_without_fallback": true
   },
   "history": [
@@ -70,7 +70,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
           "prompt_tokens": 429,
           "completion_tokens": 15,
-          "latency_s": 4.312,
+          "latency_s": 3.905,
           "seed": 658719148
         },
         {
@@ -118,7 +118,7 @@
           "text": "{\"action\": \"inspect\", \"parameters\": {}}",
           "prompt_tokens": 453,
           "completion_tokens": 11,
-          "latency_s": 4.331,
+          "latency_s": 4.911,
           "seed": 846098420
         },
         {
@@ -165,7 +165,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"west\"}}",
           "prompt_tokens": 479,
           "completion_tokens": 15,
-          "latency_s": 5.792,
+          "latency_s": 5.071,
           "seed": 573167044
         },
         {
@@ -187,6 +187,148 @@
     {
       "step": 4,
       "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "Tall bookshelves surround a reading desk. You see: brass_key (key): A heavy brass key.; clue_library (clue): A torn page: 'Brass opens the kitchen's north door.'.",
+      "reward": 10,
+      "observation": {
+        "location": "library",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "brass_key",
+            "type": "key",
+            "visible": true,
+            "collected": false
+          },
+          {
+            "id": "clue_library",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 487,
+          "completion_tokens": 11,
+          "latency_s": 5.051,
+          "seed": 51402009
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "action": {
+        "action": "use",
+        "parameters": {
+          "object_id": "brass_key",
+          "target_id": "inventory"
+        }
+      },
+      "action_text": "use brass_key -> inventory",
+      "source": "revision",
+      "message": "You pick up the brass_key.",
+      "reward": 0,
+      "observation": {
+        "location": "library",
+        "inventory": [
+          "brass_key"
+        ],
+        "objects": [
+          {
+            "id": "clue_library",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"brass_key\", \"target_id\": \"east\"}}",
+          "prompt_tokens": 580,
+          "completion_tokens": 25,
+          "latency_s": 4.536,
+          "seed": 1694620322
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_NOT_IN_INVENTORY",
+          "message": "You do not carry brass_key; pick it up first.",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "brass_key",
+              "target_id": "east"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"brass_key\", \"target_id\": \"inventory\"}}",
+          "prompt_tokens": 637,
+          "completion_tokens": 25,
+          "latency_s": 5.093,
+          "seed": 1135413246
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "brass_key",
+              "target_id": "inventory"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "action": {
         "action": "move",
         "parameters": {
           "direction": "north"
@@ -198,7 +340,9 @@
       "reward": 0,
       "observation": {
         "location": "study",
-        "inventory": [],
+        "inventory": [
+          "brass_key"
+        ],
         "objects": [],
         "goal": "reach_exit",
         "exits": {
@@ -214,10 +358,10 @@
           "kind": "proposal",
           "attempt": 0,
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
-          "prompt_tokens": 487,
+          "prompt_tokens": 566,
           "completion_tokens": 15,
-          "latency_s": 3.932,
-          "seed": 51402009
+          "latency_s": 4.291,
+          "seed": 1821625939
         },
         {
           "kind": "validation",
@@ -236,172 +380,25 @@
       ]
     },
     {
-      "step": 5,
-      "action": {
-        "action": "inspect",
-        "parameters": {}
-      },
-      "action_text": "inspect",
-      "source": "producer",
-      "message": "A cramped study with an open writing cabinet. You see: silver_key (key): A small silver key.; clue_study (clue): A diary line: 'Silver opens the study's east door.'.",
-      "reward": 10,
-      "observation": {
-        "location": "study",
-        "inventory": [],
-        "objects": [
-          {
-            "id": "silver_key",
-            "type": "key",
-            "visible": true,
-            "collected": false
-          },
-          {
-            "id": "clue_study",
-            "type": "clue",
-            "visible": true,
-            "discovered": true
-          }
-        ],
-        "goal": "reach_exit",
-        "exits": {
-          "south": "library",
-          "east": "storage"
-        },
-        "locked_exits": {
-          "east": "silver_key"
-        }
-      },
-      "cycle": [
-        {
-          "kind": "proposal",
-          "attempt": 0,
-          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
-          "prompt_tokens": 503,
-          "completion_tokens": 11,
-          "latency_s": 4.448,
-          "seed": 1694620322
-        },
-        {
-          "kind": "validation",
-          "attempt": 0,
-          "valid": true,
-          "stage": "ok",
-          "code": "OK",
-          "message": "legal action",
-          "action": {
-            "action": "inspect",
-            "parameters": {}
-          }
-        }
-      ]
-    },
-    {
-      "step": 6,
-      "action": {
-        "action": "use",
-        "parameters": {
-          "object_id": "silver_key",
-          "target_id": "inventory"
-        }
-      },
-      "action_text": "use silver_key -> inventory",
-      "source": "revision",
-      "message": "You pick up the silver_key.",
-      "reward": 0,
-      "observation": {
-        "location": "study",
-        "inventory": [
-          "silver_key"
-        ],
-        "objects": [
-          {
-            "id": "clue_study",
-            "type": "clue",
-            "visible": true,
-            "discovered": true
-          }
-        ],
-        "goal": "reach_exit",
-        "exits": {
-          "south": "library",
-          "east": "storage"
-        },
-        "locked_exits": {
-          "east": "silver_key"
-        }
-      },
-      "cycle": [
-        {
-          "kind": "proposal",
-          "attempt": 0,
-          "text": "{\"action\":\"use\",\"parameters\":{\"object_id\":\"silver_key\",\"target_id\":\"east\"}}",
-          "prompt_tokens": 582,
-          "completion_tokens": 18,
-          "latency_s": 4.91,
-          "seed": 1821625939
-        },
-        {
-          "kind": "validation",
-          "attempt": 0,
-          "valid": false,
-          "stage": "legality",
-          "code": "E_NOT_IN_INVENTORY",
-          "message": "You do not carry silver_key; pick it up first.",
-          "action": {
-            "action": "use",
-            "parameters": {
-              "object_id": "silver_key",
-              "target_id": "east"
-            }
-          }
-        },
-        {
-          "kind": "proposal",
-          "attempt": 1,
-          "text": "{\"action\":\"use\",\"parameters\":{\"object_id\":\"silver_key\",\"target_id\":\"inventory\"}}",
-          "prompt_tokens": 632,
-          "completion_tokens": 18,
-          "latency_s": 5.014,
-          "seed": 1088963391
-        },
-        {
-          "kind": "validation",
-          "attempt": 1,
-          "valid": true,
-          "stage": "ok",
-          "code": "OK",
-          "message": "legal action",
-          "action": {
-            "action": "use",
-            "parameters": {
-              "object_id": "silver_key",
-              "target_id": "inventory"
-            }
-          }
-        }
-      ]
-    },
-    {
       "step": 7,
       "action": {
-        "action": "use",
+        "action": "move",
         "parameters": {
-          "object_id": "silver_key",
-          "target_id": "east"
+          "direction": "south"
         }
       },
-      "action_text": "use silver_key -> east",
+      "action_text": "move south",
       "source": "revision",
-      "message": "You unlock the east door with the silver_key; it leads to the storage.",
+      "message": "You walk south into the library.",
       "reward": 0,
       "observation": {
-        "location": "study",
+        "location": "library",
         "inventory": [
-          "silver_key"
+          "brass_key"
         ],
         "objects": [
           {
-            "id": "clue_study",
+            "id": "clue_library",
             "type": "clue",
             "visible": true,
             "discovered": true
@@ -409,8 +406,8 @@
         ],
         "goal": "reach_exit",
         "exits": {
-          "south": "library",
-          "east": "storage"
+          "north": "study",
+          "east": "central_hall"
         },
         "locked_exits": {}
       },
@@ -419,9 +416,9 @@
           "kind": "proposal",
           "attempt": 0,
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
-          "prompt_tokens": 558,
+          "prompt_tokens": 537,
           "completion_tokens": 15,
-          "latency_s": 4.684,
+          "latency_s": 4.273,
           "seed": 642184516
         },
         {
@@ -441,10 +438,10 @@
         {
           "kind": "proposal",
           "attempt": 1,
-          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"silver_key\", \"target_id\": \"east\"}}",
-          "prompt_tokens": 602,
-          "completion_tokens": 24,
-          "latency_s": 3.818,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"south\"}}",
+          "prompt_tokens": 581,
+          "completion_tokens": 15,
+          "latency_s": 5.041,
           "seed": 308826300
         },
         {
@@ -455,10 +452,9 @@
           "code": "OK",
           "message": "legal action",
           "action": {
-            "action": "use",
+            "action": "move",
             "parameters": {
-              "object_id": "silver_key",
-              "target_id": "east"
+              "direction": "south"
             }
           }
         }
@@ -474,18 +470,19 @@
       },
       "action_text": "move east",
       "source": "producer",
-      "message": "You walk east into the storage.",
+      "message": "You walk east into the central_hall.",
       "reward": 0,
       "observation": {
-        "location": "storage",
+        "location": "central_hall",
         "inventory": [
-          "silver_key"
+          "brass_key"
         ],
         "objects": [],
         "goal": "reach_exit",
         "exits": {
-          "east": "gallery",
-          "west": "study"
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
         },
         "locked_exits": {}
       },
@@ -494,9 +491,9 @@
           "kind": "proposal",
           "attempt": 0,
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
-          "prompt_tokens": 569,
+          "prompt_tokens": 556,
           "completion_tokens": 15,
-          "latency_s": 4.892,
+          "latency_s": 4.017,
           "seed": 1139431438
         },
         {
@@ -525,22 +522,21 @@
       },
       "action_text": "move east",
       "source": "producer",
-      "message": "You walk east into the gallery.",
+      "message": "You walk east into the kitchen.",
       "reward": 0,
       "observation": {
-        "location": "gallery",
+        "location": "kitchen",
         "inventory": [
-          "silver_key"
+          "brass_key"
         ],
         "objects": [],
         "goal": "reach_exit",
         "exits": {
-          "north": "exit",
-          "south": "kitchen",
-          "west": "storage"
+          "north": "gallery",
+          "west": "central_hall"
         },
         "locked_exits": {
-          "south": "brass_key"
+          "north": "brass_key"
         }
       },
       "cycle": [
@@ -548,9 +544,9 @@
           "kind": "proposal",
           "attempt": 0,
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
-          "prompt_tokens": 549,
+          "prompt_tokens": 510,
           "completion_tokens": 15,
-          "latency_s": 4.679,
+          "latency_s": 4.193,
           "seed": 90509957
         },
         {
@@ -572,6 +568,134 @@
     {
       "step": 10,
       "action": {
+        "action": "use",
+        "parameters": {
+          "object_id": "brass_key",
+          "target_id": "north"
+        }
+      },
+      "action_text": "use brass_key -> north",
+      "source": "revision",
+      "message": "You unlock the north door with the brass_key; it leads to the gallery.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [
+          "brass_key"
+        ],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 509,
+          "completion_tokens": 15,
+          "latency_s": 4.085,
+          "seed": 1557329268
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"brass_key\", \"target_id\": \"north\"}}",
+          "prompt_tokens": 553,
+          "completion_tokens": 25,
+          "latency_s": 3.928,
+          "seed": 1456587259
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "brass_key",
+              "target_id": "north"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "producer",
+      "message": "You walk north into the gallery.",
+      "reward": 0,
+      "observation": {
+        "location": "gallery",
+        "inventory": [
+          "brass_key"
+        ],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "exit",
+          "south": "kitchen",
+          "west": "storage"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 520,
+          "completion_tokens": 15,
+          "latency_s": 4.238,
+          "seed": 1296744139
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "action": {
         "action": "move",
         "parameters": {
           "direction": "north"
@@ -584,7 +708,7 @@
       "observation": {
         "location": "exit",
         "inventory": [
-          "silver_key"
+          "brass_key"
         ],
         "objects": [],
         "goal": "reach_exit",
@@ -598,10 +722,10 @@
           "kind": "proposal",
           "attempt": 0,
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
-          "prompt_tokens": 528,
+          "prompt_tokens": 524,
           "completion_tokens": 15,
-          "latency_s": 4.511,
-          "seed": 1557329268
+          "latency_s": 4.829,
+          "seed": 864992846
         },
         {
           "kind": "validation",

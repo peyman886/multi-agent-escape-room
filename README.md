@@ -98,6 +98,33 @@ START → producer → validator → critic ─┬─ valid AND approved ──�
 Every non-obvious choice is recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md); the progress log is in
 [`docs/PLAN.md`](docs/PLAN.md).
 
+## Results
+
+5 paired runs, identical settings within each pair (mean ± sd; full tables, charts and per-episode replays in the
+report and the web app).
+
+| Qwen2.5-1.5B-Instruct, local GPU | Baseline | Two-agent |
+|---|---|---|
+| Reached the exit | 2 / 5 | 0 / 5 |
+| Reward R | −54.0 ± 89.1 | −32.0 ± 5.7 |
+| Actions executed | 26.2 ± 5.2 | 16.8 ± 0.8 |
+| Invalid-proposal rate (pooled) | 57.7 % | 25.2 % |
+| Tokens per episode / per action | 23,464 / 896 | 29,743 / 1,770 |
+| How episodes ended | 2 exit, 2 action cap, 1 budget | 5 token budget |
+
+| gpt-4o-mini via AvalAI (supplementary) | Baseline | Two-agent |
+|---|---|---|
+| Reached the exit | 5 / 5 | 5 / 5 |
+| Reward R | 97.0 ± 4.5 | 97.0 ± 4.5 |
+| Tokens per episode | 8,327 | 17,500 |
+
+Takeaways: with the 1.5B model the Critic halves the invalid-proposal rate, but mostly by steering the Producer to an
+always-legal, useless repeat `inspect` (87 of its 105 rejections suggest it); at roughly twice the tokens per action,
+every two-agent episode hits the shared 30k budget before the exit. A pilot run with a longer Critic prompt
+(`experiments/results/qwen2.5-1.5b-local-pilot/`, DECISIONS D16) showed the opposite failure — a rubber-stamping Critic —
+with the same outcome. With gpt-4o-mini both systems always escape and score the same; the Critic only adds cost.
+n = 5 pairs supports descriptive statements only (minimum two-sided Wilcoxon p = 0.0625).
+
 ## Configuration — `config.json`
 
 | Section | Keys |

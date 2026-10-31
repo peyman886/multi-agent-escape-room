@@ -26,7 +26,9 @@ from escape_room.runner import EpisodeSpec, run_episode
 app = FastAPI(title="Escape room API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=os.environ.get("ESCAPE_ROOM_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(","),
+    allow_origins=os.environ.get(
+        "ESCAPE_ROOM_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
+    ).split(","),
     allow_methods=["GET"],
     allow_headers=["*"],
 )

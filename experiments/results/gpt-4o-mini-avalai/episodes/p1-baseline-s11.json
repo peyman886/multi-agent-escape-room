@@ -11,15 +11,15 @@
     "invalid": 2,
     "reward": 100,
     "end_reason": "exit_reached",
-    "actions_executed": 10,
-    "actions_producer": 8,
+    "actions_executed": 12,
+    "actions_producer": 10,
     "actions_revision": 2,
     "actions_fallback": 0,
-    "proposals": 12,
+    "proposals": 14,
     "revisions": 2,
     "invalid_structural": 0,
     "invalid_legality": 2,
-    "invalid_rate": 0.1667,
+    "invalid_rate": 0.1429,
     "critic_reviews": 0,
     "critic_approved": 0,
     "critic_rejected_valid": 0,
@@ -27,15 +27,15 @@
     "critic_parse_errors": 0,
     "fallback_invocations": 0,
     "fallback_invalid_tries": 0,
-    "llm_calls": 12,
-    "llm_calls_producer": 12,
+    "llm_calls": 14,
+    "llm_calls_producer": 14,
     "llm_calls_critic": 0,
-    "tokens_in": 6377,
-    "tokens_out": 199,
-    "tokens_total": 6576,
-    "runtime_s": 56.45,
+    "tokens_in": 7280,
+    "tokens_out": 217,
+    "tokens_total": 7497,
+    "runtime_s": 67.87,
     "repeated_inspects": 0,
-    "oscillations": 0,
+    "oscillations": 2,
     "success_without_fallback": true
   },
   "history": [
@@ -70,7 +70,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
           "prompt_tokens": 429,
           "completion_tokens": 15,
-          "latency_s": 4.49,
+          "latency_s": 4.549,
           "seed": 246473438
         },
         {
@@ -118,7 +118,7 @@
           "text": "{\"action\": \"inspect\", \"parameters\": {}}",
           "prompt_tokens": 453,
           "completion_tokens": 11,
-          "latency_s": 4.268,
+          "latency_s": 4.17,
           "seed": 1325632084
         },
         {
@@ -165,7 +165,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"west\"}}",
           "prompt_tokens": 479,
           "completion_tokens": 15,
-          "latency_s": 4.657,
+          "latency_s": 4.851,
           "seed": 686568954
         },
         {
@@ -216,7 +216,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
           "prompt_tokens": 487,
           "completion_tokens": 15,
-          "latency_s": 4.579,
+          "latency_s": 4.437,
           "seed": 246220769
         },
         {
@@ -237,6 +237,129 @@
     },
     {
       "step": 5,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "south"
+        }
+      },
+      "action_text": "move south",
+      "source": "revision",
+      "message": "You walk south into the library.",
+      "reward": 0,
+      "observation": {
+        "location": "library",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 503,
+          "completion_tokens": 15,
+          "latency_s": 4.575,
+          "seed": 1237131330
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The east door is locked; it needs the silver_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"south\"}}",
+          "prompt_tokens": 547,
+          "completion_tokens": 15,
+          "latency_s": 9.88,
+          "seed": 923989432
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "south"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "producer",
+      "message": "You walk north into the study.",
+      "reward": 0,
+      "observation": {
+        "location": "study",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "library",
+          "east": "storage"
+        },
+        "locked_exits": {
+          "east": "silver_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 499,
+          "completion_tokens": 15,
+          "latency_s": 4.186,
+          "seed": 1355285315
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 7,
       "action": {
         "action": "inspect",
         "parameters": {}
@@ -276,10 +399,10 @@
           "kind": "proposal",
           "attempt": 0,
           "text": "{\"action\": \"inspect\", \"parameters\": {}}",
-          "prompt_tokens": 503,
+          "prompt_tokens": 489,
           "completion_tokens": 11,
-          "latency_s": 4.882,
-          "seed": 1237131330
+          "latency_s": 4.305,
+          "seed": 1491822811
         },
         {
           "kind": "validation",
@@ -296,7 +419,7 @@
       ]
     },
     {
-      "step": 6,
+      "step": 8,
       "action": {
         "action": "use",
         "parameters": {
@@ -334,11 +457,11 @@
         {
           "kind": "proposal",
           "attempt": 0,
-          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"silver_key\", \"target_id\": \"east\"}}",
-          "prompt_tokens": 582,
-          "completion_tokens": 24,
-          "latency_s": 5.047,
-          "seed": 1355285315
+          "text": "{\"action\":\"use\",\"parameters\":{\"object_id\":\"silver_key\",\"target_id\":\"east\"}}",
+          "prompt_tokens": 570,
+          "completion_tokens": 18,
+          "latency_s": 3.933,
+          "seed": 513572615
         },
         {
           "kind": "validation",
@@ -358,11 +481,11 @@
         {
           "kind": "proposal",
           "attempt": 1,
-          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"silver_key\", \"target_id\": \"inventory\"}}",
-          "prompt_tokens": 638,
-          "completion_tokens": 24,
-          "latency_s": 4.71,
-          "seed": 1364470929
+          "text": "{\"action\":\"use\",\"parameters\":{\"object_id\":\"silver_key\",\"target_id\":\"inventory\"}}",
+          "prompt_tokens": 620,
+          "completion_tokens": 18,
+          "latency_s": 4.575,
+          "seed": 1259020622
         },
         {
           "kind": "validation",
@@ -382,7 +505,7 @@
       ]
     },
     {
-      "step": 7,
+      "step": 9,
       "action": {
         "action": "use",
         "parameters": {
@@ -391,7 +514,7 @@
         }
       },
       "action_text": "use silver_key -> east",
-      "source": "revision",
+      "source": "producer",
       "message": "You unlock the east door with the silver_key; it leads to the storage.",
       "reward": 0,
       "observation": {
@@ -418,38 +541,15 @@
         {
           "kind": "proposal",
           "attempt": 0,
-          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"silver_key\", \"target_id\": \"east\"}}",
           "prompt_tokens": 558,
-          "completion_tokens": 15,
-          "latency_s": 4.424,
-          "seed": 1491822811
+          "completion_tokens": 24,
+          "latency_s": 4.658,
+          "seed": 388494390
         },
         {
           "kind": "validation",
           "attempt": 0,
-          "valid": false,
-          "stage": "legality",
-          "code": "E_LOCKED",
-          "message": "The east door is locked; it needs the silver_key.",
-          "action": {
-            "action": "move",
-            "parameters": {
-              "direction": "east"
-            }
-          }
-        },
-        {
-          "kind": "proposal",
-          "attempt": 1,
-          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"silver_key\", \"target_id\": \"east\"}}",
-          "prompt_tokens": 602,
-          "completion_tokens": 24,
-          "latency_s": 4.63,
-          "seed": 998067966
-        },
-        {
-          "kind": "validation",
-          "attempt": 1,
           "valid": true,
           "stage": "ok",
           "code": "OK",
@@ -465,7 +565,7 @@
       ]
     },
     {
-      "step": 8,
+      "step": 10,
       "action": {
         "action": "move",
         "parameters": {
@@ -496,8 +596,8 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
           "prompt_tokens": 569,
           "completion_tokens": 15,
-          "latency_s": 5.15,
-          "seed": 513572615
+          "latency_s": 4.592,
+          "seed": 1156496684
         },
         {
           "kind": "validation",
@@ -516,7 +616,7 @@
       ]
     },
     {
-      "step": 9,
+      "step": 11,
       "action": {
         "action": "move",
         "parameters": {
@@ -550,8 +650,8 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
           "prompt_tokens": 549,
           "completion_tokens": 15,
-          "latency_s": 4.629,
-          "seed": 388494390
+          "latency_s": 4.45,
+          "seed": 812281950
         },
         {
           "kind": "validation",
@@ -570,7 +670,7 @@
       ]
     },
     {
-      "step": 10,
+      "step": 12,
       "action": {
         "action": "move",
         "parameters": {
@@ -600,8 +700,8 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
           "prompt_tokens": 528,
           "completion_tokens": 15,
-          "latency_s": 4.965,
-          "seed": 1156496684
+          "latency_s": 4.676,
+          "seed": 1830415548
         },
         {
           "kind": "validation",

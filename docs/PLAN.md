@@ -31,9 +31,9 @@ The checklist is ordered by dependency. Tick an item only when it is done **and*
 
 ## Phase 3 — Experiments
 - [x] Smoke test Qwen2.5-1.5B-Instruct on the GPU (load, one JSON generation, token count).
-- [ ] 5 paired runs (two-agent vs baseline) with the local model → `experiments/results/qwen2.5-1.5b-local/`.
+- [x] 5 paired runs (two-agent vs baseline) with the local model → `experiments/results/qwen2.5-1.5b-local/`.
 - [x] Supplementary 5 paired runs through AvalAI (`gpt-4o-mini`).
-- [ ] `summary.csv`, `aggregate.json`, `summary.md`, run manifest (versions, GPU, settings).
+- [x] `summary.csv`, `aggregate.json`, run manifest (versions, GPU, settings).
 
 ## Phase 4 — Product surface
 - [x] CLI (`escape-room play | experiment | summarize | optimal | serve`).
@@ -42,10 +42,10 @@ The checklist is ordered by dependency. Tick an item only when it is done **and*
 - [x] Docker: `api` (+GPU) and `web` images, `docker-compose.yml`.
 
 ## Phase 5 — Deliverables
-- [ ] HTML report (Persian, RTL-safe tables) → PDF.
-- [ ] README (run instructions), `requirements.txt` export, `config.json`.
+- [x] HTML report (Persian, RTL-safe tables) → PDF.
+- [x] README (run instructions), `requirements.txt` export, `config.json`.
 - [ ] Demo recording, submission zip `MA_HW1_Peyman_Naseri_405922512.zip`.
-- [ ] Private GitHub repository, pushed.
+- [x] Private GitHub repository, pushed.
 
 ## Progress log
 - 2026-10-31 — Phase 0 done. Map discrepancy found and resolved (D1). Stack decided (D2–D6).
@@ -54,3 +54,7 @@ The checklist is ordered by dependency. Tick an item only when it is done **and*
 - 2026-10-31 — GPU smoke test: Qwen2.5-1.5B fp16 on the RTX 2080 Max-Q, ~1.1 s per call (47 calls in 54 s).
 - 2026-10-31 — Supplementary AvalAI (gpt-4o-mini) 5 pairs done: 100 % success for both systems.
 - 2026-10-31 — Web app (overview, live, replay, results, Persian docs) and Docker files written.
+- 2026-10-31 — Pilot local run: two-agent 0/5 (all on the token budget, rubber-stamping Critic). Critic prompt compacted (D16).
+- 2026-10-31 — Official local run: baseline reproduced the pilot exactly; two-agent 0/5, invalid rate 25 % vs 58 %,
+  Critic suggests `inspect` in 87/105 rejections. API runs regenerated with the final Critic (both 5/5).
+- 2026-10-31 — Report (HTML + PDF, 19 pages) built from the results; Docker images built, GPU visible in the api container.

@@ -29,7 +29,7 @@ from escape_room.fallback_policy import FallbackPolicy
 from escape_room.llm import BudgetExhaustedError, call_seed
 from escape_room.memory import VisibleMemory
 from escape_room.producer import Producer
-from escape_room.prompts import AgentContext, Feedback
+from escape_room.prompts import AgentContext, Feedback, RecentAction
 from escape_room.recorder import EpisodeRecorder
 from escape_room.validator import ValidationReport, Validator
 
@@ -267,13 +267,9 @@ class CycleNodes:
         return AgentContext(
             observation=state["observation"],
             memory=state["memory"],
-            recent_actions=tuple(f"{t['step']}. {t['action_text']} -> {_clip(t['message'])}" for t in recent),
+            recent=tuple(RecentAction(t["step"], t["action_text"], t["message"]) for t in recent),
             step=state["step"],
         )
-
-
-def _clip(text: str, limit: int = 160) -> str:
-    return text if len(text) <= limit else text[: limit - 3] + "..."
 
 
 # ---------------------------------------------------------------------- routing

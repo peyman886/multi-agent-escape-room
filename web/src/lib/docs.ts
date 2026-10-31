@@ -44,12 +44,14 @@ export async function readSource(file: string, from?: number, to?: number): Prom
   }
 }
 
-/** 1-based line range of a `def`/`class` (top level or method) in a Python file, decorators included. */
+/** 1-based line range of a `def`/`class` (top level or method) or a top-level constant in a Python file. */
 export async function locateSymbol(file: string, symbol: string): Promise<{ from: number; to: number } | null> {
   const source = await readSource(file);
   if (!source) return null;
   const lines = source.code.split("\n");
-  const head = lines.findIndex((l) => new RegExp(`^(\\s*)(async\\s+)?(def|class)\\s+${symbol}\\b`).test(l));
+  const head = lines.findIndex(
+    (l) => new RegExp(`^(\\s*)(async\\s+)?(def|class)\\s+${symbol}\\b`).test(l) || new RegExp(`^${symbol}\\s*[:=]`).test(l),
+  );
   if (head < 0) return null;
   let begin = head;
   while (begin > 0 && lines[begin - 1].trimStart().startsWith("@")) begin--;
@@ -57,7 +59,7 @@ export async function locateSymbol(file: string, symbol: string): Promise<{ from
   let end = head + 1;
   while (end < lines.length) {
     const line = lines[end];
-    if (line.trim() && line.match(/^\s*/)![0].length <= indent && !/^\s*[)\]]/.test(line)) break;
+    if (line.trim() && line.match(/^\s*/)![0].length <= indent && !/^\s*[)\]}]/.test(line)) break;
     end++;
   }
   while (end > head + 1 && !lines[end - 1].trim()) end--;

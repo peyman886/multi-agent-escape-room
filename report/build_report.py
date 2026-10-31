@@ -23,7 +23,7 @@ from escape_room.oracle import best_routes
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "report"
 RESULTS = ROOT / "experiments" / "results"
-LOCAL, API = "qwen2.5-1.5b-local", "gpt-4o-mini-avalai"
+LOCAL, API, PILOT = "qwen2.5-1.5b-local", "gpt-4o-mini-avalai", "qwen2.5-1.5b-local-pilot"
 SERIES = {"baseline": ("#3567b5", "Baseline"), "two_agent": ("#b07d2b", "دوعاملی")}
 FONT_URL = "https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/fonts/webfonts/Vazirmatn-{weight}.woff2"
 
@@ -60,7 +60,7 @@ def load_set(name: str) -> dict[str, Any] | None:
 def failure_totals(summaries: list[dict[str, Any]]) -> list[dict[str, Any]]:
     rows = [
         ("invalid_structural", "خطای ساختاری JSON"),
-        ("invalid_legality", "اقدام غیرقانونی"),
+        ("invalid_legality", "پیشنهاد غیرقانونی"),
         ("repeated_inspects", "inspect تکراری یک اتاق"),
         ("oscillations", "رفت‌وبرگشت A→B→A"),
         ("actions_fallback", "اقدام‌های اجراشده از Fallback"),
@@ -213,7 +213,7 @@ def print_pdf(html: Path, pdf: Path) -> bool:
 
 
 def main() -> None:
-    local, api = load_set(LOCAL), load_set(API)
+    local, api, pilot = load_set(LOCAL), load_set(API), load_set(PILOT)
     sets = [s for s in (local, api) if s]
     if not sets:
         raise SystemExit("no finished results under experiments/results/")
@@ -223,6 +223,7 @@ def main() -> None:
     html = env.get_template("template.html.j2").render(
         local=local,
         api=api,
+        pilot=pilot,
         examples=find_examples([local] if local else sets) or find_examples(sets),
         routes=best_routes(),
         series=SERIES,

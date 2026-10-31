@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-10-31T09:13:47+00:00",
+  "created_at": "2026-10-31T09:42:41+00:00",
   "provider": "gpt-4o-mini-avalai",
   "model": {
     "provider": "OpenAI-compatible API",
@@ -73,9 +73,9 @@
     "langchain-core": "1.7.3",
     "pydantic": "2.14.2",
     "openai": "3.42.0",
-    "torch": null,
-    "transformers": null,
-    "tokenizers": null
+    "torch": "2.14.1+cu126",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3"
   },
   "python": "3.12.15",
   "platform": "Windows-11-10.0.26300-SP0"

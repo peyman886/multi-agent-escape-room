@@ -136,7 +136,7 @@ function Outcome({ text, message, reward }: { text: string; message: string; rew
       <span dir="ltr" className="flex-1 text-left text-[13px] text-ink-soft">
         {message}
       </span>
-      {reward !== 0 && <span className="font-bold text-verdigris tabular-nums">+{reward}</span>}
+      {reward !== 0 && <span dir="ltr" className="font-bold text-verdigris tabular-nums">+{reward}</span>}
     </div>
   );
 }

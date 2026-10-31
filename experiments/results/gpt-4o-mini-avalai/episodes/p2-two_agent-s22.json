@@ -12,31 +12,31 @@
     "reward": 100,
     "end_reason": "exit_reached",
     "actions_executed": 10,
-    "actions_producer": 8,
+    "actions_producer": 7,
     "actions_revision": 2,
-    "actions_fallback": 0,
-    "proposals": 12,
-    "revisions": 2,
+    "actions_fallback": 1,
+    "proposals": 13,
+    "revisions": 3,
     "invalid_structural": 0,
     "invalid_legality": 2,
-    "invalid_rate": 0.1667,
-    "critic_reviews": 12,
-    "critic_approved": 10,
-    "critic_rejected_valid": 0,
+    "invalid_rate": 0.1538,
+    "critic_reviews": 13,
+    "critic_approved": 9,
+    "critic_rejected_valid": 2,
     "critic_approved_invalid": 0,
     "critic_parse_errors": 0,
-    "fallback_invocations": 0,
-    "fallback_invalid_tries": 0,
-    "llm_calls": 24,
-    "llm_calls_producer": 12,
-    "llm_calls_critic": 12,
-    "tokens_in": 14377,
-    "tokens_out": 519,
-    "tokens_total": 14896,
-    "runtime_s": 113.87,
+    "fallback_invocations": 1,
+    "fallback_invalid_tries": 1,
+    "llm_calls": 26,
+    "llm_calls_producer": 13,
+    "llm_calls_critic": 13,
+    "tokens_in": 12228,
+    "tokens_out": 656,
+    "tokens_total": 12884,
+    "runtime_s": 138.55,
     "repeated_inspects": 0,
     "oscillations": 0,
-    "success_without_fallback": true
+    "success_without_fallback": false
   },
   "history": [
     {
@@ -70,7 +70,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
           "prompt_tokens": 429,
           "completion_tokens": 15,
-          "latency_s": 3.952,
+          "latency_s": 4.232,
           "seed": 658719148
         },
         {
@@ -90,16 +90,16 @@
         {
           "kind": "critique",
           "attempt": 0,
-          "text": "{\"reason\":\"Moving north is a valid action to progress towards the exit.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
+          "text": "{\"reason\": \"Moving north to the central_hall is a valid action.\", \"issue\": \"\", \"suggestion\": \"\", \"approved\": true}",
           "issue": "",
-          "reason": "Moving north is a valid action to progress towards the exit.",
+          "reason": "Moving north to the central_hall is a valid action.",
           "suggestion": "",
           "approved": true,
           "parse_error": null,
           "approved_invalid": false,
-          "prompt_tokens": 562,
-          "completion_tokens": 24,
-          "latency_s": 4.168,
+          "prompt_tokens": 358,
+          "completion_tokens": 30,
+          "latency_s": 4.463,
           "seed": 2110977599
         }
       ]
@@ -133,7 +133,7 @@
           "text": "{\"action\": \"inspect\", \"parameters\": {}}",
           "prompt_tokens": 453,
           "completion_tokens": 11,
-          "latency_s": 4.199,
+          "latency_s": 4.357,
           "seed": 846098420
         },
         {
@@ -151,16 +151,16 @@
         {
           "kind": "critique",
           "attempt": 0,
-          "text": "{\"reason\":\"Inspecting the central hall is a valid action to discover objects and clues.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
+          "text": "{\"reason\": \"Inspecting the current room may provide useful information or clues.\", \"issue\": \"\", \"suggestion\": \"inspect\", \"approved\": true}",
           "issue": "",
-          "reason": "Inspecting the central hall is a valid action to discover objects and clues.",
+          "reason": "Inspecting the current room may provide useful information or clues.",
           "suggestion": "",
           "approved": true,
           "parse_error": null,
           "approved_invalid": false,
-          "prompt_tokens": 581,
-          "completion_tokens": 27,
-          "latency_s": 5.023,
+          "prompt_tokens": 366,
+          "completion_tokens": 32,
+          "latency_s": 4.583,
           "seed": 1574475994
         }
       ]
@@ -195,7 +195,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"west\"}}",
           "prompt_tokens": 479,
           "completion_tokens": 15,
-          "latency_s": 5.07,
+          "latency_s": 22.396,
           "seed": 573167044
         },
         {
@@ -215,16 +215,16 @@
         {
           "kind": "critique",
           "attempt": 0,
-          "text": "{\"reason\":\"Moving west to the library is a valid action.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
+          "text": "{\"reason\":\"The proposed action is valid as it moves to a new room.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
           "issue": "",
-          "reason": "Moving west to the library is a valid action.",
+          "reason": "The proposed action is valid as it moves to a new room.",
           "suggestion": "",
           "approved": true,
           "parse_error": null,
           "approved_invalid": false,
-          "prompt_tokens": 612,
-          "completion_tokens": 22,
-          "latency_s": 4.559,
+          "prompt_tokens": 375,
+          "completion_tokens": 25,
+          "latency_s": 4.34,
           "seed": 1480341674
         }
       ]
@@ -261,7 +261,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
           "prompt_tokens": 487,
           "completion_tokens": 15,
-          "latency_s": 4.604,
+          "latency_s": 4.469,
           "seed": 51402009
         },
         {
@@ -281,16 +281,16 @@
         {
           "kind": "critique",
           "attempt": 0,
-          "text": "{\"reason\":\"Moving north to the study is a valid action.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
+          "text": "{\"reason\": \"Moving north to the study is a valid action.\", \"issue\": \"\", \"suggestion\": \"\", \"approved\": true}",
           "issue": "",
           "reason": "Moving north to the study is a valid action.",
           "suggestion": "",
           "approved": true,
           "parse_error": null,
           "approved_invalid": false,
-          "prompt_tokens": 620,
-          "completion_tokens": 22,
-          "latency_s": 4.84,
+          "prompt_tokens": 374,
+          "completion_tokens": 28,
+          "latency_s": 5.726,
           "seed": 1399453638
         }
       ]
@@ -302,7 +302,7 @@
         "parameters": {}
       },
       "action_text": "inspect",
-      "source": "producer",
+      "source": "fallback",
       "message": "A cramped study with an open writing cabinet. You see: silver_key (key): A small silver key.; clue_study (clue): A diary line: 'Silver opens the study's east door.'.",
       "reward": 10,
       "observation": {
@@ -338,7 +338,7 @@
           "text": "{\"action\": \"inspect\", \"parameters\": {}}",
           "prompt_tokens": 503,
           "completion_tokens": 11,
-          "latency_s": 4.24,
+          "latency_s": 4.428,
           "seed": 1694620322
         },
         {
@@ -356,17 +356,93 @@
         {
           "kind": "critique",
           "attempt": 0,
-          "text": "{\"reason\":\"Inspecting the study is valid and necessary to find clues or objects.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
-          "issue": "",
-          "reason": "Inspecting the study is valid and necessary to find clues or objects.",
-          "suggestion": "",
-          "approved": true,
+          "text": "{\"reason\": \"Inspecting the room again does not progress towards the goal of reaching the exit.\", \"issue\": \"Current room already inspected\", \"suggestion\": \"move south\", \"approved\": false}",
+          "issue": "Current room already inspected",
+          "reason": "Inspecting the room again does not progress towards the goal of reaching the exit.",
+          "suggestion": "move south",
+          "approved": false,
           "parse_error": null,
           "approved_invalid": false,
-          "prompt_tokens": 631,
-          "completion_tokens": 26,
-          "latency_s": 4.683,
+          "prompt_tokens": 376,
+          "completion_tokens": 42,
+          "latency_s": 5.274,
           "seed": 1052743399
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"south\"}}",
+          "prompt_tokens": 560,
+          "completion_tokens": 15,
+          "latency_s": 4.527,
+          "seed": 1135413246
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "south"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"Moving south returns to a previously visited room.\", \"issue\": \"Returning to the library does not progress towards the goal.\", \"suggestion\": \"move east\", \"approved\": false}",
+          "issue": "Returning to the library does not progress towards the goal.",
+          "reason": "Moving south returns to a previously visited room.",
+          "suggestion": "move east",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 381,
+          "completion_tokens": 41,
+          "latency_s": 4.406,
+          "seed": 927670656
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "critic_suggestion",
+          "candidate": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          },
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The east door is locked; it needs the silver_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "fallback",
+          "try": 2,
+          "strategy": "planner",
+          "candidate": {
+            "action": "inspect",
+            "parameters": {}
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
         }
       ]
     },
@@ -412,7 +488,7 @@
           "text": "{\"action\":\"use\",\"parameters\":{\"object_id\":\"silver_key\",\"target_id\":\"east\"}}",
           "prompt_tokens": 582,
           "completion_tokens": 18,
-          "latency_s": 4.425,
+          "latency_s": 5.576,
           "seed": 1821625939
         },
         {
@@ -433,16 +509,16 @@
         {
           "kind": "critique",
           "attempt": 0,
-          "text": "{\"reason\":\"The proposed action is invalid because the silver_key is not in the inventory.\",\"issue\":\"You cannot use the silver_key since it has not been picked up yet.\",\"suggestion\":\"use silver_key inventory\",\"approved\":false}",
-          "issue": "You cannot use the silver_key since it has not been picked up yet.",
-          "reason": "The proposed action is invalid because the silver_key is not in the inventory.",
-          "suggestion": "use silver_key inventory",
+          "text": "{\"reason\":\"Invalid action due to missing key.\",\"issue\":\"The proposed action attempts to use a key that is not in the inventory.\",\"suggestion\":\"pick up silver_key | move south | inspect clue_study\",\"approved\":false}",
+          "issue": "The proposed action attempts to use a key that is not in the inventory.",
+          "reason": "Invalid action due to missing key.",
+          "suggestion": "pick up silver_key | move south | inspect clue_study",
           "approved": false,
           "parse_error": null,
           "approved_invalid": false,
-          "prompt_tokens": 737,
+          "prompt_tokens": 451,
           "completion_tokens": 47,
-          "latency_s": 4.562,
+          "latency_s": 4.187,
           "seed": 1178655993
         },
         {
@@ -451,7 +527,7 @@
           "text": "{\"action\":\"use\",\"parameters\":{\"object_id\":\"silver_key\",\"target_id\":\"inventory\"}}",
           "prompt_tokens": 678,
           "completion_tokens": 18,
-          "latency_s": 4.246,
+          "latency_s": 4.108,
           "seed": 1088963391
         },
         {
@@ -472,16 +548,16 @@
         {
           "kind": "critique",
           "attempt": 1,
-          "text": "{\"reason\":\"The action is valid and necessary to collect the key.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
+          "text": "{\"reason\":\"Using the silver_key is a valid action as it allows access to the locked storage room.\",\"issue\":\"\",\"suggestion\":\"use silver_key east\",\"approved\":true}",
           "issue": "",
-          "reason": "The action is valid and necessary to collect the key.",
+          "reason": "Using the silver_key is a valid action as it allows access to the locked storage room.",
           "suggestion": "",
           "approved": true,
           "parse_error": null,
           "approved_invalid": false,
-          "prompt_tokens": 718,
-          "completion_tokens": 23,
-          "latency_s": 4.662,
+          "prompt_tokens": 431,
+          "completion_tokens": 35,
+          "latency_s": 4.827,
           "seed": 21715449
         }
       ]
@@ -526,7 +602,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
           "prompt_tokens": 558,
           "completion_tokens": 15,
-          "latency_s": 5.137,
+          "latency_s": 4.803,
           "seed": 642184516
         },
         {
@@ -546,25 +622,25 @@
         {
           "kind": "critique",
           "attempt": 0,
-          "text": "{\"reason\":\"The proposed action is invalid because the east door is locked and requires the silver_key to unlock it.\",\"issue\":\"Invalid action due to locked door without using the key.\",\"suggestion\":\"use silver_key east\",\"approved\":false}",
-          "issue": "Invalid action due to locked door without using the key.",
-          "reason": "The proposed action is invalid because the east door is locked and requires the silver_key to unlock it.",
+          "text": "{\"reason\": \"The proposed action is invalid because the east door is locked and requires the silver_key to unlock.\", \"issue\": \"Attempting to move east to a locked door without using the key.\", \"suggestion\": \"use silver_key east\", \"approved\": false}",
+          "issue": "Attempting to move east to a locked door without using the key.",
+          "reason": "The proposed action is invalid because the east door is locked and requires the silver_key to unlock.",
           "suggestion": "use silver_key east",
           "approved": false,
           "parse_error": null,
           "approved_invalid": false,
-          "prompt_tokens": 707,
-          "completion_tokens": 48,
-          "latency_s": 4.284,
+          "prompt_tokens": 434,
+          "completion_tokens": 56,
+          "latency_s": 4.432,
           "seed": 1544939946
         },
         {
           "kind": "proposal",
           "attempt": 1,
           "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"silver_key\", \"target_id\": \"east\"}}",
-          "prompt_tokens": 649,
+          "prompt_tokens": 651,
           "completion_tokens": 24,
-          "latency_s": 5.741,
+          "latency_s": 5.122,
           "seed": 308826300
         },
         {
@@ -585,16 +661,16 @@
         {
           "kind": "critique",
           "attempt": 1,
-          "text": "{\"reason\":\"The action is valid and necessary to progress.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
+          "text": "{\"reason\":\"The action is valid and uses the silver_key to unlock the storage room, allowing further progress towards the exit.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
           "issue": "",
-          "reason": "The action is valid and necessary to progress.",
+          "reason": "The action is valid and uses the silver_key to unlock the storage room, allowing further progress towards the exit.",
           "suggestion": "",
           "approved": true,
           "parse_error": null,
           "approved_invalid": false,
-          "prompt_tokens": 700,
-          "completion_tokens": 21,
-          "latency_s": 4.98,
+          "prompt_tokens": 426,
+          "completion_tokens": 34,
+          "latency_s": 4.675,
           "seed": 1841055016
         }
       ]
@@ -631,7 +707,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
           "prompt_tokens": 569,
           "completion_tokens": 15,
-          "latency_s": 4.805,
+          "latency_s": 4.876,
           "seed": 1139431438
         },
         {
@@ -651,16 +727,16 @@
         {
           "kind": "critique",
           "attempt": 0,
-          "text": "{\"reason\":\"Moving east is valid as it leads to the storage room.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
+          "text": "{\"reason\":\"Moving east to the storage is valid as it is a new room and the silver_key is in the inventory to unlock it.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
           "issue": "",
-          "reason": "Moving east is valid as it leads to the storage room.",
+          "reason": "Moving east to the storage is valid as it is a new room and the silver_key is in the inventory to unlock it.",
           "suggestion": "",
           "approved": true,
           "parse_error": null,
           "approved_invalid": false,
-          "prompt_tokens": 702,
-          "completion_tokens": 24,
-          "latency_s": 4.505,
+          "prompt_tokens": 419,
+          "completion_tokens": 37,
+          "latency_s": 4.38,
           "seed": 387038782
         }
       ]
@@ -700,7 +776,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
           "prompt_tokens": 549,
           "completion_tokens": 15,
-          "latency_s": 7.151,
+          "latency_s": 4.467,
           "seed": 90509957
         },
         {
@@ -720,16 +796,16 @@
         {
           "kind": "critique",
           "attempt": 0,
-          "text": "{\"reason\":\"Moving east is valid as it leads to the gallery and ultimately to the exit.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
+          "text": "{\"reason\":\"Moving east from storage to gallery is a valid action.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
           "issue": "",
-          "reason": "Moving east is valid as it leads to the gallery and ultimately to the exit.",
+          "reason": "Moving east from storage to gallery is a valid action.",
           "suggestion": "",
           "approved": true,
           "parse_error": null,
           "approved_invalid": false,
-          "prompt_tokens": 682,
-          "completion_tokens": 28,
-          "latency_s": 5.111,
+          "prompt_tokens": 399,
+          "completion_tokens": 23,
+          "latency_s": 4.007,
           "seed": 1515806231
         }
       ]
@@ -765,7 +841,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
           "prompt_tokens": 528,
           "completion_tokens": 15,
-          "latency_s": 4.486,
+          "latency_s": 4.362,
           "seed": 1557329268
         },
         {
@@ -785,16 +861,16 @@
         {
           "kind": "critique",
           "attempt": 0,
-          "text": "{\"reason\":\"Moving north leads directly to the exit.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
+          "text": "{\"reason\":\"The proposed action is valid and leads directly to the exit.\",\"issue\":\"\",\"suggestion\":\"\",\"approved\":true}",
           "issue": "",
-          "reason": "Moving north leads directly to the exit.",
+          "reason": "The proposed action is valid and leads directly to the exit.",
           "suggestion": "",
           "approved": true,
           "parse_error": null,
           "approved_invalid": false,
-          "prompt_tokens": 661,
-          "completion_tokens": 20,
-          "latency_s": 4.407,
+          "prompt_tokens": 412,
+          "completion_tokens": 24,
+          "latency_s": 5.486,
           "seed": 1014464269
         }
       ]

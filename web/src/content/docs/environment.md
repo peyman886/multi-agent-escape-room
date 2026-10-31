@@ -4,7 +4,10 @@
 
 نقشه از **شکل PDF** استخراج شده (با خواندن خطوط برداری شکل)، نه از رونویسی متنی. شمال بالا و شرق راست است. نکته‌ی مهم: در شکل، **خروج شمال نگارخانه** است، نه زیر انبار.
 
-```source src/escape_room/world.py:90-113
+```source src/escape_room/world.py#PASSAGES
+```
+
+```source src/escape_room/world.py#ITEM_PLACEMENT
 ```
 
 هر `Passage` دوطرفه است؛ `WorldMap` برای هر مسیر دو ورودی می‌سازد: از `a` در جهت `direction` و از `b` در جهت مخالف.

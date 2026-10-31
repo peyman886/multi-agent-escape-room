@@ -1,0 +1,244 @@
+{
+  "systems": {
+    "two_agent": {
+      "episodes": 5,
+      "success_rate": 0.0,
+      "success_without_fallback_rate": 0.0,
+      "reward": {
+        "mean": -32.0,
+        "std": 5.701,
+        "min": -40.0,
+        "max": -25.0
+      },
+      "actions_executed": {
+        "mean": 16.8,
+        "std": 0.837,
+        "min": 16.0,
+        "max": 18.0
+      },
+      "invalid": {
+        "mean": 7.6,
+        "std": 2.074,
+        "min": 5.0,
+        "max": 10.0
+      },
+      "invalid_rate": {
+        "mean": 0.252,
+        "std": 0.071,
+        "min": 0.1613,
+        "max": 0.3333
+      },
+      "tokens_total": {
+        "mean": 29742.8,
+        "std": 104.987,
+        "min": 29603.0,
+        "max": 29891.0
+      },
+      "llm_calls": {
+        "mean": 60.2,
+        "std": 0.447,
+        "min": 60.0,
+        "max": 61.0
+      },
+      "runtime_s": {
+        "mean": 67.464,
+        "std": 8.579,
+        "min": 56.84,
+        "max": 78.79
+      },
+      "clues": {
+        "mean": 0.6,
+        "std": 0.548,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "actions_fallback": {
+        "mean": 7.8,
+        "std": 1.643,
+        "min": 6.0,
+        "max": 10.0
+      },
+      "pooled_invalid_rate": 0.2517
+    },
+    "baseline": {
+      "episodes": 5,
+      "success_rate": 0.4,
+      "success_without_fallback_rate": 0.0,
+      "reward": {
+        "mean": -54.0,
+        "std": 89.121,
+        "min": -135.0,
+        "max": 60.0
+      },
+      "actions_executed": {
+        "mean": 26.2,
+        "std": 5.215,
+        "min": 18.0,
+        "max": 30.0
+      },
+      "invalid": {
+        "mean": 23.2,
+        "std": 6.611,
+        "min": 14.0,
+        "max": 31.0
+      },
+      "invalid_rate": {
+        "mean": 0.575,
+        "std": 0.043,
+        "min": 0.5122,
+        "max": 0.62
+      },
+      "tokens_total": {
+        "mean": 23464.4,
+        "std": 6466.026,
+        "min": 14158.0,
+        "max": 29692.0
+      },
+      "llm_calls": {
+        "mean": 40.2,
+        "std": 10.281,
+        "min": 25.0,
+        "max": 50.0
+      },
+      "runtime_s": {
+        "mean": 35.464,
+        "std": 9.834,
+        "min": 23.43,
+        "max": 45.91
+      },
+      "clues": {
+        "mean": 2.2,
+        "std": 0.837,
+        "min": 1.0,
+        "max": 3.0
+      },
+      "actions_fallback": {
+        "mean": 9.2,
+        "std": 1.643,
+        "min": 7.0,
+        "max": 11.0
+      },
+      "pooled_invalid_rate": 0.5771
+    }
+  },
+  "paired": {
+    "reward": {
+      "diffs": [
+        55.0,
+        -50.0,
+        110.0,
+        -100.0,
+        95.0
+      ],
+      "mean_diff": 22.0,
+      "two_agent_higher": 3,
+      "ties": 0,
+      "baseline_higher": 2
+    },
+    "actions_executed": {
+      "diffs": [
+        -12.0,
+        -8.0,
+        -13.0,
+        -1.0,
+        -13.0
+      ],
+      "mean_diff": -9.4,
+      "two_agent_higher": 0,
+      "ties": 0,
+      "baseline_higher": 5
+    },
+    "invalid": {
+      "diffs": [
+        -13.0,
+        -16.0,
+        -26.0,
+        -4.0,
+        -19.0
+      ],
+      "mean_diff": -15.6,
+      "two_agent_higher": 0,
+      "ties": 0,
+      "baseline_higher": 5
+    },
+    "invalid_rate": {
+      "diffs": [
+        -0.2455,
+        -0.41109999999999997,
+        -0.4587,
+        -0.22670000000000007,
+        -0.27140000000000003
+      ],
+      "mean_diff": -0.323,
+      "two_agent_higher": 0,
+      "ties": 0,
+      "baseline_higher": 5
+    },
+    "tokens_total": {
+      "diffs": [
+        6471.0,
+        8774.0,
+        10.0,
+        15615.0,
+        522.0
+      ],
+      "mean_diff": 6278.4,
+      "two_agent_higher": 5,
+      "ties": 0,
+      "baseline_higher": 0
+    },
+    "llm_calls": {
+      "diffs": [
+        19.0,
+        24.0,
+        11.0,
+        35.0,
+        11.0
+      ],
+      "mean_diff": 20.0,
+      "two_agent_higher": 5,
+      "ties": 0,
+      "baseline_higher": 0
+    },
+    "runtime_s": {
+      "diffs": [
+        37.19,
+        31.98,
+        11.790000000000006,
+        55.36000000000001,
+        23.680000000000007
+      ],
+      "mean_diff": 32.0,
+      "two_agent_higher": 5,
+      "ties": 0,
+      "baseline_higher": 0
+    },
+    "clues": {
+      "diffs": [
+        -1.0,
+        -3.0,
+        -2.0,
+        -2.0,
+        0.0
+      ],
+      "mean_diff": -1.6,
+      "two_agent_higher": 0,
+      "ties": 1,
+      "baseline_higher": 4
+    },
+    "actions_fallback": {
+      "diffs": [
+        -1.0,
+        -3.0,
+        -5.0,
+        0.0,
+        2.0
+      ],
+      "mean_diff": -1.4,
+      "two_agent_higher": 1,
+      "ties": 1,
+      "baseline_higher": 3
+    }
+  },
+  "pairs": 5
+}

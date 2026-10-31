@@ -25,7 +25,8 @@ body { margin: 0; font-family: Vazirmatn, Tahoma, sans-serif; color: var(--ink);
   html { background: none; }
   .page { padding: 0 16mm; max-width: none; }
   section.major { break-before: page; }
-  figure, table, .cycle, .callout { break-inside: avoid; }
+  figure, table, .cycle, .callout, .chart-box { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
 }
 h1, h2, h3 { line-height: 1.35; margin: 0; }
 h2 { font-size: 22px; font-weight: 900; margin: 6px 0 14px; display: flex; align-items: center; gap: 10px; }
@@ -68,15 +69,16 @@ td.num, th.num { direction: ltr; unicode-bidi: isolate; text-align: right; font-
 td.code { direction: ltr; unicode-bidi: isolate; text-align: left; font-family: Consolas, monospace; font-size: 11.5px; }
 tr.two td:first-child { border-inline-start: 3px solid var(--brass); } tr.base td:first-child { border-inline-start: 3px solid var(--blue); }
 .better { color: var(--verdigris); font-weight: 700; } .worse { color: var(--oxblood); font-weight: 700; }
+table.raw { font-size: 11px; } table.raw th, table.raw td { padding: 4px 5px; }
 caption { caption-side: bottom; text-align: right; font-size: 11.5px; color: var(--soft); padding-top: 4px; }
 
 /* figures */
 figure { margin: 12px 0; }
 figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
-.charts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .chart { width: 100%; height: auto; }
-.chart .tick { font: 10px Vazirmatn, sans-serif; fill: #5b6372; }
-.chart .val { font: 9.5px Vazirmatn, sans-serif; fill: #1d2433; }
+.chart .tick { font: 12px Vazirmatn, sans-serif; fill: #5b6372; }
+.chart .val { font: 11px Vazirmatn, sans-serif; fill: #1d2433; }
 .legend { display: flex; gap: 16px; font-size: 12px; color: var(--soft); margin: 4px 0; }
 .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-inline-end: 5px; }
 .chart-box { border: 1px solid var(--hair); border-radius: 8px; padding: 6px 8px; }
@@ -108,6 +110,7 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
 <div class="page">
 
 {% set la = local.aggregate if local else none %}
+{% set END = {"exit_reached": "خروج", "max_actions": "سقف اقدام", "token_budget": "بودجه", "fallback_failed": "شکست Fallback"} %}
 {% macro ms(agg, system, key, d=1) -%}
   {%- set s = agg.systems[system][key] -%}{{ s.mean | num(d) }} ± {{ s.std | num(d) }}
 {%- endmacro %}
@@ -145,7 +148,7 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
     <div class="kpi k1"><b>{{ (la.systems.two_agent.success_rate * 100) | round | int }}% / {{ (la.systems.baseline.success_rate * 100) | round | int }}%</b><span>نرخ موفقیت دوعاملی / Baseline</span></div>
     <div class="kpi k2"><b>{{ la.systems.two_agent.reward.mean | num }} / {{ la.systems.baseline.reward.mean | num }}</b><span>میانگین امتیاز R</span></div>
     <div class="kpi k3"><b>{{ (la.systems.two_agent.pooled_invalid_rate * 100) | num }}% / {{ (la.systems.baseline.pooled_invalid_rate * 100) | num }}%</b><span>نرخ پیشنهاد نامعتبر</span></div>
-    <div class="kpi k4"><b>{{ la.systems.two_agent.tokens_total.mean | round | int }} / {{ la.systems.baseline.tokens_total.mean | round | int }}</b><span>میانگین توکن هر اپیزود</span></div>
+    <div class="kpi k4"><b>{{ (la.systems.two_agent.tokens_total.mean / 1000) | num }}k / {{ (la.systems.baseline.tokens_total.mean / 1000) | num }}k</b><span>میانگین توکن هر اپیزود</span></div>
   </div>
   {% endif %}
   {% include "analysis_summary.html.j2" ignore missing %}
@@ -381,14 +384,14 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
     <div class="chart-box"><h4>توکن مصرفی</h4>{{ data.charts.tokens_total | safe }}</div>
   </div>
   <h3>داده‌ی خام هر اپیزود</h3>
-  <table>
+  <table class="raw">
     <thead><tr><th class="num">جفت</th><th>سیستم</th><th class="num">R</th><th>خروج</th><th class="num">سرنخ</th><th class="num">اقدام (P/R/F)</th><th class="num">نامعتبر (S/L)</th><th class="num">Critic (A/RV/AI)</th><th class="num">توکن (in/out)</th><th class="num">فراخوانی</th><th class="num">ثانیه</th><th>پایان</th></tr></thead>
     <tbody>
     {% for e in data.summaries %}
       <tr class="{{ 'two' if e.system == 'two_agent' else 'base' }}"><td class="num">{{ e.pair }}</td><td>{{ "دوعاملی" if e.system == "two_agent" else "Baseline" }}</td><td class="num"><b>{{ e.reward }}</b></td><td>{{ "✓" if e.reached_exit else "✗" }}</td><td class="num">{{ e.clues }}</td>
         <td class="num">{{ e.actions_executed }} ({{ e.actions_producer }}/{{ e.actions_revision }}/{{ e.actions_fallback }})</td><td class="num">{{ e.invalid }} ({{ e.invalid_structural }}/{{ e.invalid_legality }})</td>
         <td class="num">{{ (e.critic_approved ~ "/" ~ e.critic_rejected_valid ~ "/" ~ e.critic_approved_invalid) if e.system == "two_agent" else "—" }}</td>
-        <td class="num">{{ e.tokens_in | num }}/{{ e.tokens_out | num }}</td><td class="num">{{ e.llm_calls }}</td><td class="num">{{ e.runtime_s }}</td><td class="code">{{ e.end_reason }}</td></tr>
+        <td class="num">{{ e.tokens_in | num }}/{{ e.tokens_out | num }}</td><td class="num">{{ e.llm_calls }}</td><td class="num">{{ e.runtime_s | round | int }}</td><td>{{ END[e.end_reason] }}</td></tr>
     {% endfor %}
     </tbody>
     <caption>P/R/F: اقدام از پیشنهاد اولیه / پس از اصلاح / Fallback. S/L: نامعتبر ساختاری / غیرقانونی. Critic: تأیید / رد اقدام معتبر / تأیید اقدام نامعتبر.</caption>
@@ -411,6 +414,21 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   <table>
     <thead><tr><th>الگو (مجموع ۵ اپیزود)</th><th class="num">Baseline</th><th class="num">دوعاملی</th></tr></thead>
     <tbody>{% for f in local.failures %}<tr><td>{{ f.label }}</td><td class="num">{{ f.baseline }}</td><td class="num">{{ f.two_agent }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  {% if pilot and local %}
+  <h3>اجرای آزمایشی (pilot) و هزینه‌ی توکن Critic</h3>
+  <table>
+    <thead><tr><th>اجرا</th><th class="num">موفقیت</th><th class="num">R میانگین</th><th class="num">اقدام</th><th class="num">توکن به‌ازای هر اقدام</th><th>علت پایان (۵ اپیزود)</th></tr></thead>
+    <tbody>
+    {% for label, data, system in [("pilot — دوعاملی (Critic حدود ۶۵۰ توکن)", pilot, "two_agent"), ("pilot — Baseline", pilot, "baseline"), ("نهایی — دوعاملی (Critic حدود ۳۵۰ توکن)", local, "two_agent"), ("نهایی — Baseline", local, "baseline")] %}
+      {% set st = data.aggregate.systems[system] %}
+      <tr class="{{ 'two' if system == 'two_agent' else 'base' }}"><td>{{ label }}</td><td class="num">{{ (st.success_rate * 100) | round | int }}%</td><td class="num">{{ st.reward.mean | num }}</td><td class="num">{{ st.actions_executed.mean | num }}</td>
+        <td class="num">{{ (st.tokens_total.mean / st.actions_executed.mean) | round | int }}</td>
+        <td class="code">{% for reason, items in data.summaries | selectattr("system", "equalto", system) | groupby("end_reason") %}{{ reason }}×{{ items | length }}{{ ", " if not loop.last }}{% endfor %}</td></tr>
+    {% endfor %}
+    </tbody>
+    <caption>تنها تفاوت pilot و اجرای نهایی، پرامپت Critic است (DECISIONS D16)؛ پرامپت Producer یکسان است و اپیزودهای Baseline دقیقاً تکرار شدند.</caption>
   </table>
   {% endif %}
   {% include "analysis_main.html.j2" ignore missing %}

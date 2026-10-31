@@ -58,6 +58,12 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
         )}
       </header>
 
+      {set.endsWith("-pilot") && (
+        <p className="mb-4 rounded-md bg-brass-tint px-4 py-3 text-[14px]">
+          این اجرای آزمایشی (pilot) با نسخه‌ی اولیه‌ی پرامپت Critic است که حدود ۶۵۰ توکن داشت. نتیجه‌اش (پایان بودجه‌ی توکن در هر ۵ اپیزود
+          دوعاملی) دلیل فشرده کردن پرامپت Critic بود؛ نتایج اصلی در مجموعه‌ی <span dir="ltr">qwen2.5-1.5b-local</span> است.
+        </p>
+      )}
       <section className="sheet overflow-x-auto p-2">
         <table className="data-table">
           <thead>

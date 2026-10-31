@@ -21,12 +21,19 @@ _ACTION_FORMS = """{"action": "move", "parameters": {"direction": "north|south|e
 
 
 @dataclass(frozen=True)
+class RecentAction:
+    step: int
+    action: str
+    outcome: str
+
+
+@dataclass(frozen=True)
 class AgentContext:
     """Everything an agent may see when it acts."""
 
     observation: Observation
     memory: VisibleMemory
-    recent_actions: tuple[str, ...]
+    recent: tuple[RecentAction, ...]
     step: int
 
 
@@ -54,19 +61,17 @@ class PromptBook:
             f"{_ACTION_FORMS}\n"
             "Never inspect the same room twice. Do not walk back and forth."
         )
+        # Compact on purpose: the Critic runs once per proposal on the same budget, so it gets the map and its
+        # review rules but neither the action catalogue nor the outcome texts of past actions (DECISIONS D16).
         self.critic_system = (
-            "You are the CRITIC agent of a text adventure. You review ONE action proposed by the Producer.\n"
-            f'Goal: reach the room "exit" with few actions.\n{rules}\n'
-            f"Legal action forms:\n{_ACTION_FORMS}\n"
-            "Rules for your review:\n"
-            "- If the VALIDATOR says invalid, you must reject.\n"
-            "- Reject wasteful actions: inspecting an already inspected room, walking back and forth, "
-            "walking to a locked door without its key, moving away from the exit without a reason.\n"
-            "- Otherwise approve.\n"
-            "Answer with exactly ONE JSON object:\n"
-            '{"reason": "<one short sentence>", "issue": "<main problem; empty if approved>", '
-            '"suggestion": "<one better action, e.g. move north | inspect | use brass_key inventory | '
-            'use silver_key east; empty if approved>", "approved": true or false}'
+            "You are the CRITIC of a text adventure. You judge ONE action proposed by the Producer. "
+            'Goal: reach the room "exit" with few actions.\n'
+            f"Map (two-way; a locked door needs its key):\n{world.describe()}\n"
+            "Reject when: the VALIDATOR says invalid; it inspects an already inspected room; it goes straight back "
+            "to the previous room; it walks to a locked door without its key. Otherwise approve.\n"
+            'Answer with ONE JSON object: {"reason": "<short>", "issue": "<problem, or empty>", '
+            '"suggestion": "<better action such as move north | inspect | use brass_key inventory | '
+            'use silver_key east, or empty>", "approved": true or false}'
         )
 
     def producer_user(self, ctx: AgentContext, feedback: Feedback | None) -> str:
@@ -87,24 +92,33 @@ class PromptBook:
 
     def critic_user(self, ctx: AgentContext, proposal: str, validation: ValidationReport) -> str:
         return (
-            f"{self._situation(ctx)}\n"
+            f"{self._situation(ctx, outcomes=False)}\n"
             f"Proposed action: {_clip(proposal, 200)}\n"
-            f"VALIDATOR: {validation.summary()}\n"
-            "Review the proposed action as ONE JSON object."
+            f"VALIDATOR: {validation.summary()}"
         )
 
-    def _situation(self, ctx: AgentContext) -> str:
-        recent = "\n".join(ctx.recent_actions) or "none yet"
+    def _situation(self, ctx: AgentContext, outcomes: bool = True) -> str:
+        """Producer: recent actions with their outcomes. Critic: the action names only."""
+        if outcomes:
+            recent = "\n" + (
+                "\n".join(f"{r.step}. {r.action} -> {_cut(r.outcome)}" for r in ctx.recent) or "none yet"
+            )
+        else:
+            recent = " " + (", ".join(r.action for r in ctx.recent) or "none yet")
         inspected_here = "yes" if ctx.observation.location in ctx.memory.inspected else "no"
         return (
             f"Observation: {ctx.observation.to_prompt_json()}\n"
             f"Memory: {ctx.memory.to_prompt()}\n"
             f"Current room already inspected: {inspected_here}\n"
-            f"Recent actions:\n{recent}\n"
+            f"Recent actions:{recent}\n"
             f"Actions used: {ctx.step} of {self.max_actions}."
         )
 
 
 def _clip(text: str, limit: int) -> str:
     text = " ".join(text.split())
+    return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
+def _cut(text: str, limit: int = 160) -> str:
     return text if len(text) <= limit else text[: limit - 3] + "..."

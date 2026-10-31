@@ -1,0 +1,1721 @@
+{
+  "summary": {
+    "run_id": "p5-two_agent-s55",
+    "pair": 5,
+    "system": "two_agent",
+    "seed": 55,
+    "provider": "qwen2.5-1.5b-local",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "reached_exit": false,
+    "clues": 1,
+    "invalid": 9,
+    "reward": -35,
+    "end_reason": "token_budget",
+    "actions_executed": 16,
+    "actions_producer": 3,
+    "actions_revision": 3,
+    "actions_fallback": 10,
+    "proposals": 30,
+    "revisions": 13,
+    "invalid_structural": 1,
+    "invalid_legality": 8,
+    "invalid_rate": 0.3,
+    "critic_reviews": 30,
+    "critic_approved": 6,
+    "critic_rejected_valid": 15,
+    "critic_approved_invalid": 0,
+    "critic_parse_errors": 0,
+    "fallback_invocations": 10,
+    "fallback_invalid_tries": 0,
+    "llm_calls": 60,
+    "llm_calls_producer": 30,
+    "llm_calls_critic": 30,
+    "tokens_in": 28690,
+    "tokens_out": 1201,
+    "tokens_total": 29891,
+    "runtime_s": 69.59,
+    "repeated_inspects": 8,
+    "oscillations": 2,
+    "success_without_fallback": false
+  },
+  "history": [
+    {
+      "step": 1,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "producer",
+      "message": "You walk north into the central_hall.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 440,
+          "completion_tokens": 12,
+          "latency_s": 0.592,
+          "seed": 1929978389
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"valid\", \"issue\": \"\", \"suggestion\": \"move north\", \"approved\": true}",
+          "issue": "",
+          "reason": "valid",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 364,
+          "completion_tokens": 20,
+          "latency_s": 0.941,
+          "seed": 985331361
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 464,
+          "completion_tokens": 8,
+          "latency_s": 0.423,
+          "seed": 1235486638
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"inspect north\", \"approved\": true}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 373,
+          "completion_tokens": 20,
+          "latency_s": 0.969,
+          "seed": 290572234
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 491,
+          "completion_tokens": 12,
+          "latency_s": 0.589,
+          "seed": 1703214879
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"inspect\", \"approved\": false}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "inspect",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 381,
+          "completion_tokens": 19,
+          "latency_s": 0.903,
+          "seed": 2012102248
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 532,
+          "completion_tokens": 8,
+          "latency_s": 0.402,
+          "seed": 1383304253
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"no issues found\", \"issue\": \"empty\", \"suggestion\": \"inspect\", \"approved\": true}",
+          "issue": "",
+          "reason": "no issues found",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 377,
+          "completion_tokens": 23,
+          "latency_s": 1.069,
+          "seed": 1034682999
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "fallback",
+      "message": "A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 516,
+          "completion_tokens": 12,
+          "latency_s": 0.602,
+          "seed": 1811149907
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"inspect storage\", \"approved\": false}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "inspect storage",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 383,
+          "completion_tokens": 20,
+          "latency_s": 0.929,
+          "seed": 662988436
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 558,
+          "completion_tokens": 8,
+          "latency_s": 0.448,
+          "seed": 631745672
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"already_inspected\", \"issue\": \"already_inspected\", \"suggestion\": \"inspect central_hall\", \"approved\": false}",
+          "issue": "already_inspected",
+          "reason": "already_inspected",
+          "suggestion": "inspect central_hall",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 379,
+          "completion_tokens": 28,
+          "latency_s": 1.379,
+          "seed": 845166063
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "critic_suggestion",
+          "candidate": {
+            "action": "inspect",
+            "parameters": {}
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "south"
+        }
+      },
+      "action_text": "move south",
+      "source": "fallback",
+      "message": "You walk south into the entrance.",
+      "reward": 0,
+      "observation": {
+        "location": "entrance",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 541,
+          "completion_tokens": 12,
+          "latency_s": 0.686,
+          "seed": 1377154763
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"inspect\", \"approved\": false}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "inspect",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 385,
+          "completion_tokens": 19,
+          "latency_s": 0.969,
+          "seed": 678847068
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 582,
+          "completion_tokens": 8,
+          "latency_s": 0.437,
+          "seed": 2091641988
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"\", \"approved\": false}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 381,
+          "completion_tokens": 17,
+          "latency_s": 0.829,
+          "seed": 2033119983
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "planner",
+          "candidate": {
+            "action": "move",
+            "parameters": {
+              "direction": "south"
+            }
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "south"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "A dusty entrance hall. The front door has sealed itself behind you. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "entrance",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"south\"}}",
+          "prompt_tokens": 530,
+          "completion_tokens": 12,
+          "latency_s": 0.646,
+          "seed": 1919314729
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_NO_PASSAGE",
+          "message": "There is no passage south of the entrance.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "south"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"E_NO_PASSAGE: There is no passage south of the entrance.\", \"issue\": \"E_NO_PASSAGE\", \"suggestion\": \"inspect entrance\", \"approved\": false}",
+          "issue": "E_NO_PASSAGE",
+          "reason": "E_NO_PASSAGE: There is no passage south of the entrance.",
+          "suggestion": "inspect entrance",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 391,
+          "completion_tokens": 37,
+          "latency_s": 1.82,
+          "seed": 1874001538
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 603,
+          "completion_tokens": 8,
+          "latency_s": 0.435,
+          "seed": 314389919
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"inspect central_hall\", \"approved\": true}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 372,
+          "completion_tokens": 22,
+          "latency_s": 1.176,
+          "seed": 2116178265
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "fallback",
+      "message": "You walk north into the central_hall.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 532,
+          "completion_tokens": 12,
+          "latency_s": 0.684,
+          "seed": 1220237353
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_NO_PASSAGE",
+          "message": "There is no passage east of the entrance.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"E_NO_PASSAGE: There is no passage east of the entrance.\", \"issue\": \"invalid\", \"suggestion\": \"inspect entrance\", \"approved\": false}",
+          "issue": "invalid",
+          "reason": "E_NO_PASSAGE: There is no passage east of the entrance.",
+          "suggestion": "inspect entrance",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 393,
+          "completion_tokens": 34,
+          "latency_s": 1.992,
+          "seed": 2038226030
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 602,
+          "completion_tokens": 8,
+          "latency_s": 0.54,
+          "seed": 164989234
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"\", \"approved\": false}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 374,
+          "completion_tokens": 17,
+          "latency_s": 0.996,
+          "seed": 916278583
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "planner",
+          "candidate": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "fallback",
+      "message": "A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 530,
+          "completion_tokens": 8,
+          "latency_s": 0.504,
+          "seed": 1131325477
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"already_inspected\", \"issue\": \"already_inspected\", \"suggestion\": \"inspect central_hall\", \"approved\": false}",
+          "issue": "already_inspected",
+          "reason": "already_inspected",
+          "suggestion": "inspect central_hall",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 384,
+          "completion_tokens": 28,
+          "latency_s": 1.577,
+          "seed": 1176717944
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 575,
+          "completion_tokens": 8,
+          "latency_s": 0.55,
+          "seed": 1000070893
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"already_inspected\", \"issue\": \"already_inspected\", \"suggestion\": \"inspect central_hall\", \"approved\": false}",
+          "issue": "already_inspected",
+          "reason": "already_inspected",
+          "suggestion": "inspect central_hall",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 384,
+          "completion_tokens": 28,
+          "latency_s": 1.835,
+          "seed": 1793543005
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "critic_suggestion",
+          "candidate": {
+            "action": "inspect",
+            "parameters": {}
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "fallback",
+      "message": "A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"brass_key\", \"target_id\": \"central_hall\"}}",
+          "prompt_tokens": 530,
+          "completion_tokens": 24,
+          "latency_s": 1.497,
+          "seed": 1861527783
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_BAD_TARGET",
+          "message": "target_id 'central_hall' is neither 'inventory', a direction, nor a room next to the central_hall.",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "brass_key",
+              "target_id": "central_hall"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"Invalid action: 'use' with 'brass_key' as the object_id and 'central_hall' as the target_id is not valid.\", \"issue\": \"Invalid\", \"suggestion\": \"Inspect the brass_key inventory or use it in the central_hall.\", \"approved\": false}",
+          "issue": "Invalid",
+          "reason": "Invalid action: 'use' with 'brass_key' as the object_id and 'central_hall' as the target_id is not valid.",
+          "suggestion": "Inspect the brass_key inventory or use it in the central_hall.",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 430,
+          "completion_tokens": 61,
+          "latency_s": 3.779,
+          "seed": 605845536
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 653,
+          "completion_tokens": 8,
+          "latency_s": 0.542,
+          "seed": 911681246
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"already_inspected\", \"issue\": \"already_inspected\", \"suggestion\": \"inspect central_hall\", \"approved\": false}",
+          "issue": "already_inspected",
+          "reason": "already_inspected",
+          "suggestion": "inspect central_hall",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 384,
+          "completion_tokens": 28,
+          "latency_s": 1.697,
+          "seed": 1148154720
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "critic_suggestion",
+          "candidate": {
+            "action": "inspect",
+            "parameters": {}
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "east"
+        }
+      },
+      "action_text": "move east",
+      "source": "fallback",
+      "message": "You walk east into the kitchen.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 543,
+          "completion_tokens": 12,
+          "latency_s": 0.751,
+          "seed": 20726465
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"inspect\", \"approved\": false}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "inspect",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 387,
+          "completion_tokens": 19,
+          "latency_s": 1.104,
+          "seed": 1490253320
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 584,
+          "completion_tokens": 8,
+          "latency_s": 0.519,
+          "seed": 270900602
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"\", \"approved\": false}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 383,
+          "completion_tokens": 17,
+          "latency_s": 1.019,
+          "seed": 207188092
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "planner",
+          "candidate": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "fallback",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 10,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"brass_key\", \"target_id\": \"gallery\"}}",
+          "prompt_tokens": 533,
+          "completion_tokens": 22,
+          "latency_s": 1.321,
+          "seed": 2143864763
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_NOT_IN_INVENTORY",
+          "message": "You do not carry brass_key; pick it up first.",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "brass_key",
+              "target_id": "gallery"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"E_NOT_IN_INVENTORY: You do not carry brass_key; pick it up first.\", \"issue\": \"E_NOT_IN_INVENTORY\", \"suggestion\": \"use brass_key inventory | move north\", \"approved\": false}",
+          "issue": "E_NOT_IN_INVENTORY",
+          "reason": "E_NOT_IN_INVENTORY: You do not carry brass_key; pick it up first.",
+          "suggestion": "use brass_key inventory | move north",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 419,
+          "completion_tokens": 47,
+          "latency_s": 2.542,
+          "seed": 1172323598
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"brass_key\", \"target_id\": \"inventory\"}}",
+          "prompt_tokens": 630,
+          "completion_tokens": 22,
+          "latency_s": 1.342,
+          "seed": 821162268
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_NOT_VISIBLE",
+          "message": "There is no visible object called brass_key here.",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "brass_key",
+              "target_id": "inventory"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"E_NOT_VISIBLE: There is no visible object called brass_key here.\", \"issue\": \"E_NOT_VISIBLE\", \"suggestion\": \"Inspect the brass_key inventory\", \"approved\": false}",
+          "issue": "E_NOT_VISIBLE",
+          "reason": "E_NOT_VISIBLE: There is no visible object called brass_key here.",
+          "suggestion": "Inspect the brass_key inventory",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 415,
+          "completion_tokens": 39,
+          "latency_s": 2.313,
+          "seed": 1310801887
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "critic_suggestion",
+          "candidate": {
+            "action": "inspect",
+            "parameters": {}
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "west"
+        }
+      },
+      "action_text": "move west",
+      "source": "fallback",
+      "message": "You walk west into the central_hall.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"clue_kitchen\", \"target_id\": \"inventory\"}}",
+          "prompt_tokens": 578,
+          "completion_tokens": 23,
+          "latency_s": 1.441,
+          "seed": 1334730623
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_NOT_USABLE",
+          "message": "clue_kitchen is a clue: inspect discovers clues, use does not.",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "clue_kitchen",
+              "target_id": "inventory"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"The clue_kitchen is a clue, not an object that can be used.\", \"issue\": \"E_NOT_USABLE\", \"suggestion\": \"inspect clue_kitchen\", \"approved\": false}",
+          "issue": "E_NOT_USABLE",
+          "reason": "The clue_kitchen is a clue, not an object that can be used.",
+          "suggestion": "inspect clue_kitchen",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 444,
+          "completion_tokens": 41,
+          "latency_s": 2.443,
+          "seed": 817289169
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 672,
+          "completion_tokens": 8,
+          "latency_s": 0.549,
+          "seed": 820601051
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"\", \"approved\": false}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 408,
+          "completion_tokens": 17,
+          "latency_s": 0.868,
+          "seed": 1889653120
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "planner",
+          "candidate": {
+            "action": "move",
+            "parameters": {
+              "direction": "west"
+            }
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "west"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 548,
+          "completion_tokens": 8,
+          "latency_s": 0.502,
+          "seed": 1345673961
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"inspect storage east\", \"approved\": true}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 389,
+          "completion_tokens": 21,
+          "latency_s": 1.223,
+          "seed": 1779519696
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "fallback",
+      "message": "A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"clue_kitchen\", \"target_id\": \"inventory\"}}",
+          "prompt_tokens": 549,
+          "completion_tokens": 23,
+          "latency_s": 1.404,
+          "seed": 144773252
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_NOT_VISIBLE",
+          "message": "There is no visible object called clue_kitchen here.",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "clue_kitchen",
+              "target_id": "inventory"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"E_NOT_VISIBLE: There is no visible object called clue_kitchen here.\", \"issue\": \"E_NOT_VISIBLE\", \"suggestion\": \"inspect clue_kitchen east\", \"approved\": false}",
+          "issue": "E_NOT_VISIBLE",
+          "reason": "E_NOT_VISIBLE: There is no visible object called clue_kitchen here.",
+          "suggestion": "inspect clue_kitchen east",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 420,
+          "completion_tokens": 40,
+          "latency_s": 2.401,
+          "seed": 1442906629
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {\"object_id\": \"clue_kitchen\"}}",
+          "prompt_tokens": 637,
+          "completion_tokens": 16,
+          "latency_s": 1.0,
+          "seed": 293249621
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": false,
+          "stage": "structure",
+          "code": "E_SCHEMA",
+          "message": "inspect.parameters.object_id: Extra inputs are not permitted",
+          "action": null
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"Extra inputs are not permitted in the inspect action\", \"issue\": \"Extra inputs are not permitted in the inspect action\", \"suggestion\": \"inspect object_id 'clue_kitchen'\", \"approved\": false}",
+          "issue": "Extra inputs are not permitted in the inspect action",
+          "reason": "Extra inputs are not permitted in the inspect action",
+          "suggestion": "inspect object_id 'clue_kitchen'",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 412,
+          "completion_tokens": 44,
+          "latency_s": 2.641,
+          "seed": 1440394778
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "critic_suggestion",
+          "candidate": {
+            "action": "inspect",
+            "parameters": {}
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"silver_key\", \"target_id\": \"gallery\"}}",
+          "prompt_tokens": 562,
+          "completion_tokens": 21,
+          "latency_s": 1.25,
+          "seed": 2067090024
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_BAD_TARGET",
+          "message": "target_id 'gallery' is neither 'inventory', a direction, nor a room next to the central_hall.",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "silver_key",
+              "target_id": "gallery"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"invalid\", \"issue\": \"E_BAD_TARGET: target_id 'gallery' is neither 'inventory', a direction, nor a room next to the central_hall.\", \"suggestion\": \"inspect\", \"approved\": false}",
+          "issue": "E_BAD_TARGET: target_id 'gallery' is neither 'inventory', a direction, nor a room next to the central_hall.",
+          "reason": "invalid",
+          "suggestion": "inspect",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 429,
+          "completion_tokens": 46,
+          "latency_s": 2.788,
+          "seed": 1186430412
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 665,
+          "completion_tokens": 8,
+          "latency_s": 0.551,
+          "seed": 1357719888
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"inspect\", \"approved\": true}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 388,
+          "completion_tokens": 19,
+          "latency_s": 1.166,
+          "seed": 1064778108
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "fallback",
+      "message": "A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 552,
+          "completion_tokens": 12,
+          "latency_s": 0.733,
+          "seed": 2027387503
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"\", \"approved\": false}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 392,
+          "completion_tokens": 17,
+          "latency_s": 1.071,
+          "seed": 1768650827
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 591,
+          "completion_tokens": 12,
+          "latency_s": 0.799,
+          "seed": 504013262
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"empty\", \"issue\": \"\", \"suggestion\": \"inspect\", \"approved\": false}",
+          "issue": "",
+          "reason": "empty",
+          "suggestion": "inspect",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 392,
+          "completion_tokens": 19,
+          "latency_s": 1.14,
+          "seed": 1280362986
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "critic_suggestion",
+          "candidate": {
+            "action": "inspect",
+            "parameters": {}
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -95,3 +95,11 @@ are declared as conflicting, each with its own PyTorch index, so `uv sync` / `uv
 A first API episode showed the Critic claiming a room was "already inspected" when it was not; the memory line
 was easy to misread. Both prompts now state `Current room already inspected: yes/no` (derived from visible memory).
 The change was made before any official run, and it is identical for both systems.
+
+## D16 — Compact Critic prompt after a pilot run
+The first full local run (kept in `experiments/results/qwen2.5-1.5b-local-pilot/`) ended all five two-agent episodes
+on the 30k token budget after 12–17 actions: the Critic prompt (~650 tokens) repeated the action catalogue and the
+outcome texts of past actions, so each executed action cost ~2,050 tokens against ~900 for the baseline. The Critic
+now receives the map, its review rules, the observation, the memory line and the *names* of recent actions only
+(~350 tokens). The Producer prompt is byte-identical, so baseline episodes reproduce exactly. Both runs are reported:
+the pilot is the evidence for how much the critique cycle's token cost matters under an equal budget.

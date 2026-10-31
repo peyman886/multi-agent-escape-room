@@ -33,7 +33,7 @@
     "tokens_in": 6371,
     "tokens_out": 187,
     "tokens_total": 6558,
-    "runtime_s": 56.29,
+    "runtime_s": 57.38,
     "repeated_inspects": 0,
     "oscillations": 0,
     "success_without_fallback": true
@@ -70,7 +70,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
           "prompt_tokens": 429,
           "completion_tokens": 15,
-          "latency_s": 4.982,
+          "latency_s": 4.788,
           "seed": 1504598283
         },
         {
@@ -118,7 +118,7 @@
           "text": "{\"action\": \"inspect\", \"parameters\": {}}",
           "prompt_tokens": 453,
           "completion_tokens": 11,
-          "latency_s": 4.949,
+          "latency_s": 4.683,
           "seed": 1867118946
         },
         {
@@ -165,7 +165,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"west\"}}",
           "prompt_tokens": 479,
           "completion_tokens": 15,
-          "latency_s": 4.963,
+          "latency_s": 7.909,
           "seed": 747908146
         },
         {
@@ -216,7 +216,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
           "prompt_tokens": 487,
           "completion_tokens": 15,
-          "latency_s": 4.447,
+          "latency_s": 4.251,
           "seed": 2082690945
         },
         {
@@ -278,7 +278,7 @@
           "text": "{\"action\": \"inspect\", \"parameters\": {}}",
           "prompt_tokens": 503,
           "completion_tokens": 11,
-          "latency_s": 4.202,
+          "latency_s": 4.746,
           "seed": 1805561885
         },
         {
@@ -337,7 +337,7 @@
           "text": "{\"action\":\"use\",\"parameters\":{\"object_id\":\"silver_key\",\"target_id\":\"east\"}}",
           "prompt_tokens": 582,
           "completion_tokens": 18,
-          "latency_s": 4.885,
+          "latency_s": 4.355,
           "seed": 1203176176
         },
         {
@@ -361,7 +361,7 @@
           "text": "{\"action\":\"use\",\"parameters\":{\"object_id\":\"silver_key\",\"target_id\":\"inventory\"}}",
           "prompt_tokens": 632,
           "completion_tokens": 18,
-          "latency_s": 5.486,
+          "latency_s": 4.633,
           "seed": 807844790
         },
         {
@@ -421,7 +421,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
           "prompt_tokens": 558,
           "completion_tokens": 15,
-          "latency_s": 4.201,
+          "latency_s": 3.896,
           "seed": 619528638
         },
         {
@@ -444,7 +444,7 @@
           "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"silver_key\", \"target_id\": \"east\"}}",
           "prompt_tokens": 602,
           "completion_tokens": 24,
-          "latency_s": 4.479,
+          "latency_s": 5.054,
           "seed": 1056024401
         },
         {
@@ -496,7 +496,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
           "prompt_tokens": 569,
           "completion_tokens": 15,
-          "latency_s": 4.073,
+          "latency_s": 4.185,
           "seed": 137188194
         },
         {
@@ -550,7 +550,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
           "prompt_tokens": 549,
           "completion_tokens": 15,
-          "latency_s": 4.161,
+          "latency_s": 4.35,
           "seed": 2134401148
         },
         {
@@ -600,7 +600,7 @@
           "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
           "prompt_tokens": 528,
           "completion_tokens": 15,
-          "latency_s": 5.445,
+          "latency_s": 4.501,
           "seed": 1691620215
         },
         {

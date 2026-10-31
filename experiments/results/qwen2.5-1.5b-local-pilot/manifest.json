@@ -1,0 +1,84 @@
+{
+  "created_at": "2026-10-31T09:30:16+00:00",
+  "provider": "qwen2.5-1.5b-local",
+  "model": {
+    "provider": "transformers (in-process)",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 2080 with Max-Q Design",
+    "cuda": "12.6",
+    "dtype": "float16",
+    "quantization": "none",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.22.1",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "config": {
+    "game": {
+      "max_actions": 30,
+      "token_budget": 30000,
+      "max_revisions": 1,
+      "fallback_attempts": 3,
+      "history_window": 4,
+      "recursion_limit": 400
+    },
+    "generation": {
+      "temperature": 0.3,
+      "top_p": 0.8,
+      "top_k": 20,
+      "repetition_penalty": 1.0,
+      "max_new_tokens": {
+        "producer": 64,
+        "critic": 128
+      }
+    },
+    "providers": {
+      "qwen2.5-1.5b-local": {
+        "kind": "transformers",
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dtype": "auto",
+        "device": "auto"
+      },
+      "gpt-4o-mini-avalai": {
+        "kind": "openai",
+        "model": "gpt-4o-mini",
+        "base_url": "https://api.avalai.ir/v1",
+        "api_key_env": "AVALAI_API_KEY",
+        "json_mode": true
+      }
+    },
+    "experiment": {
+      "default_provider": "qwen2.5-1.5b-local",
+      "pair_seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "results_dir": "experiments/results"
+    }
+  },
+  "protocol": {
+    "pair_seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "order": "odd pairs: two_agent first; even pairs: baseline first",
+    "call_seed": "sha256(pair_seed|step|role|attempt) mod (2^31-1)"
+  },
+  "libraries": {
+    "langgraph": "1.2.19",
+    "langchain-core": "1.7.3",
+    "pydantic": "2.14.2",
+    "openai": "3.42.0",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3"
+  },
+  "python": "3.12.15",
+  "platform": "Windows-11-10.0.26300-SP0"
+}
