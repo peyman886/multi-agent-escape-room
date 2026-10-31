@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* Estate-plan identity: drafting paper, ink lines, and one colour per actor of the interaction cycle.
+   brass = Producer (and the brass key), oxblood = Critic, verdigris = Validator / exit, silver = Fallback. */
+:root {
+  --paper: #eef1ec;
+  --sheet: #f8faf6;
+  --ink: #1d2433;
+  --ink-soft: #4a5263;
+  --line: #c9d0c7;
+  --hairline: #dde2db;
+  --fog: #d5dad3;
+  --brass: #b07d2b;
+  --brass-tint: #f3e6cc;
+  --oxblood: #8c3b4a;
+  --oxblood-tint: #f2dde0;
+  --verdigris: #2f7d73;
+  --verdigris-tint: #d8ebe7;
+  --silver: #6f7988;
+  --silver-tint: #e3e7ec;
+  --danger: #b3261e;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-hairline: var(--hairline);
+  --color-fog: var(--fog);
+  --color-brass: var(--brass);
+  --color-brass-tint: var(--brass-tint);
+  --color-oxblood: var(--oxblood);
+  --color-oxblood-tint: var(--oxblood-tint);
+  --color-verdigris: var(--verdigris);
+  --color-verdigris-tint: var(--verdigris-tint);
+  --color-silver: var(--silver);
+  --color-silver-tint: var(--silver-tint);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-vazir), system-ui, sans-serif;
+  --font-display: var(--font-markazi), var(--font-vazir), serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--paper);
+  /* faint drafting grid */
+  background-image:
+    linear-gradient(to right, rgb(29 36 51 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(29 36 51 / 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  padding: 5px 14px;
+  font-size: 14px;
+  background: var(--sheet);
+  color: var(--ink);
+  transition: background-color 150ms;
+}
+.btn:hover:not(:disabled) { background: var(--paper); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.input {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--ink);
+  padding: 5px 10px;
+  font-size: 14px;
+}
+.btn-primary { background: var(--ink); color: var(--sheet); }
+.btn-primary:hover:not(:disabled) { background: #2b3448; }
+
+/* JSON and code always read left-to-right, even inside RTL pages. */
+.json {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Tables: Persian headers, numbers kept LTR and tabular so mixed scripts never reorder. */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.data-table th {
+  font-weight: 600;
+  text-align: start;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+.data-table td {
+  border-bottom: 1px solid var(--hairline);
+  padding: 7px 10px;
+  vertical-align: top;
+}
+.data-table td.num,
+.data-table th.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Long-form documentation */
+.docs h1 { font-family: var(--font-display); font-size: 40px; line-height: 1.15; margin: 0 0 18px; font-weight: 600; }
+.docs h2 { font-family: var(--font-display); font-size: 28px; margin: 40px 0 10px; font-weight: 600; }
+.docs h3 { font-size: 17px; margin: 28px 0 8px; font-weight: 700; }
+.docs p, .docs li { max-width: 72ch; }
+.docs p { margin: 10px 0; }
+.docs ul, .docs ol { margin: 10px 0; padding-inline-start: 22px; }
+.docs ul { list-style: disc; }
+.docs ol { list-style: decimal; }
+.docs li { margin: 4px 0; }
+.docs blockquote { border-inline-start: 3px solid var(--brass); padding: 4px 14px; margin: 16px 0; background: var(--brass-tint); border-radius: 0 6px 6px 0; }
+.docs strong { font-weight: 700; }
+.docs hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+
+.shiki-wrap pre { background: var(--sheet) !important; }
+.shiki-wrap[data-numbered] code { counter-reset: line var(--start, 0); }
+.shiki-wrap[data-numbered] .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2.6em;
+  margin-right: 1em;
+  text-align: right;
+  color: #9aa1ab;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

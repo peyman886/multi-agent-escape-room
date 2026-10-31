@@ -1,0 +1,1127 @@
+{
+  "summary": {
+    "run_id": "p4-baseline-s44",
+    "pair": 4,
+    "system": "baseline",
+    "seed": 44,
+    "provider": "gpt-4o-mini-avalai",
+    "model": "gpt-4o-mini",
+    "reached_exit": true,
+    "clues": 1,
+    "invalid": 6,
+    "reward": 80,
+    "end_reason": "exit_reached",
+    "actions_executed": 18,
+    "actions_producer": 12,
+    "actions_revision": 6,
+    "actions_fallback": 0,
+    "proposals": 24,
+    "revisions": 6,
+    "invalid_structural": 0,
+    "invalid_legality": 6,
+    "invalid_rate": 0.25,
+    "critic_reviews": 0,
+    "critic_approved": 0,
+    "critic_rejected_valid": 0,
+    "critic_approved_invalid": 0,
+    "critic_parse_errors": 0,
+    "fallback_invocations": 0,
+    "fallback_invalid_tries": 0,
+    "llm_calls": 24,
+    "llm_calls_producer": 24,
+    "llm_calls_critic": 0,
+    "tokens_in": 12508,
+    "tokens_out": 370,
+    "tokens_total": 12878,
+    "runtime_s": 114.24,
+    "repeated_inspects": 0,
+    "oscillations": 7,
+    "success_without_fallback": true
+  },
+  "history": [
+    {
+      "step": 1,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "producer",
+      "message": "You walk north into the central_hall.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 429,
+          "completion_tokens": 15,
+          "latency_s": 3.984,
+          "seed": 447862632
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 453,
+          "completion_tokens": 11,
+          "latency_s": 4.864,
+          "seed": 1447925034
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "west"
+        }
+      },
+      "action_text": "move west",
+      "source": "producer",
+      "message": "You walk west into the library.",
+      "reward": 0,
+      "observation": {
+        "location": "library",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"west\"}}",
+          "prompt_tokens": 479,
+          "completion_tokens": 15,
+          "latency_s": 4.986,
+          "seed": 143574345
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "west"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "producer",
+      "message": "You walk north into the study.",
+      "reward": 0,
+      "observation": {
+        "location": "study",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "library",
+          "east": "storage"
+        },
+        "locked_exits": {
+          "east": "silver_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 487,
+          "completion_tokens": 15,
+          "latency_s": 4.682,
+          "seed": 893071853
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "south"
+        }
+      },
+      "action_text": "move south",
+      "source": "revision",
+      "message": "You walk south into the library.",
+      "reward": 0,
+      "observation": {
+        "location": "library",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 503,
+          "completion_tokens": 15,
+          "latency_s": 4.814,
+          "seed": 1445354873
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The east door is locked; it needs the silver_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"south\"}}",
+          "prompt_tokens": 547,
+          "completion_tokens": 15,
+          "latency_s": 3.673,
+          "seed": 1836440286
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "south"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "producer",
+      "message": "You walk north into the study.",
+      "reward": 0,
+      "observation": {
+        "location": "study",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "library",
+          "east": "storage"
+        },
+        "locked_exits": {
+          "east": "silver_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 499,
+          "completion_tokens": 15,
+          "latency_s": 4.214,
+          "seed": 1522212971
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "south"
+        }
+      },
+      "action_text": "move south",
+      "source": "revision",
+      "message": "You walk south into the library.",
+      "reward": 0,
+      "observation": {
+        "location": "library",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 489,
+          "completion_tokens": 15,
+          "latency_s": 4.242,
+          "seed": 1264239528
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The east door is locked; it needs the silver_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"south\"}}",
+          "prompt_tokens": 533,
+          "completion_tokens": 15,
+          "latency_s": 4.48,
+          "seed": 1484319477
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "south"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "Tall bookshelves surround a reading desk. You see: brass_key (key): A heavy brass key.; clue_library (clue): A torn page: 'Brass opens the kitchen's north door.'.",
+      "reward": 10,
+      "observation": {
+        "location": "library",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "brass_key",
+            "type": "key",
+            "visible": true,
+            "collected": false
+          },
+          {
+            "id": "clue_library",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 487,
+          "completion_tokens": 11,
+          "latency_s": 4.982,
+          "seed": 1741280899
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "action": {
+        "action": "use",
+        "parameters": {
+          "object_id": "brass_key",
+          "target_id": "inventory"
+        }
+      },
+      "action_text": "use brass_key -> inventory",
+      "source": "revision",
+      "message": "You pick up the brass_key.",
+      "reward": 0,
+      "observation": {
+        "location": "library",
+        "inventory": [
+          "brass_key"
+        ],
+        "objects": [
+          {
+            "id": "clue_library",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\":\"use\",\"parameters\":{\"object_id\":\"brass_key\",\"target_id\":\"east\"}}",
+          "prompt_tokens": 568,
+          "completion_tokens": 19,
+          "latency_s": 5.645,
+          "seed": 470035855
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_NOT_IN_INVENTORY",
+          "message": "You do not carry brass_key; pick it up first.",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "brass_key",
+              "target_id": "east"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\":\"use\",\"parameters\":{\"object_id\":\"brass_key\",\"target_id\":\"inventory\"}}",
+          "prompt_tokens": 619,
+          "completion_tokens": 19,
+          "latency_s": 4.697,
+          "seed": 2032509992
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "brass_key",
+              "target_id": "inventory"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "producer",
+      "message": "You walk north into the study.",
+      "reward": 0,
+      "observation": {
+        "location": "study",
+        "inventory": [
+          "brass_key"
+        ],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "library",
+          "east": "storage"
+        },
+        "locked_exits": {
+          "east": "silver_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 556,
+          "completion_tokens": 15,
+          "latency_s": 4.121,
+          "seed": 214184526
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "south"
+        }
+      },
+      "action_text": "move south",
+      "source": "revision",
+      "message": "You walk south into the library.",
+      "reward": 0,
+      "observation": {
+        "location": "library",
+        "inventory": [
+          "brass_key"
+        ],
+        "objects": [
+          {
+            "id": "clue_library",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 537,
+          "completion_tokens": 15,
+          "latency_s": 4.975,
+          "seed": 768485477
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The east door is locked; it needs the silver_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"south\"}}",
+          "prompt_tokens": 581,
+          "completion_tokens": 15,
+          "latency_s": 5.245,
+          "seed": 897402842
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "south"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "producer",
+      "message": "You walk north into the study.",
+      "reward": 0,
+      "observation": {
+        "location": "study",
+        "inventory": [
+          "brass_key"
+        ],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "library",
+          "east": "storage"
+        },
+        "locked_exits": {
+          "east": "silver_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 556,
+          "completion_tokens": 15,
+          "latency_s": 4.213,
+          "seed": 469349007
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "south"
+        }
+      },
+      "action_text": "move south",
+      "source": "revision",
+      "message": "You walk south into the library.",
+      "reward": 0,
+      "observation": {
+        "location": "library",
+        "inventory": [
+          "brass_key"
+        ],
+        "objects": [
+          {
+            "id": "clue_library",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 504,
+          "completion_tokens": 15,
+          "latency_s": 4.299,
+          "seed": 1556321763
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The east door is locked; it needs the silver_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"south\"}}",
+          "prompt_tokens": 548,
+          "completion_tokens": 15,
+          "latency_s": 5.026,
+          "seed": 554689903
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "south"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "east"
+        }
+      },
+      "action_text": "move east",
+      "source": "producer",
+      "message": "You walk east into the central_hall.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [
+          "brass_key"
+        ],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 520,
+          "completion_tokens": 15,
+          "latency_s": 4.681,
+          "seed": 1404543156
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "east"
+        }
+      },
+      "action_text": "move east",
+      "source": "producer",
+      "message": "You walk east into the kitchen.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [
+          "brass_key"
+        ],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 507,
+          "completion_tokens": 15,
+          "latency_s": 4.911,
+          "seed": 1421776482
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "action": {
+        "action": "use",
+        "parameters": {
+          "object_id": "brass_key",
+          "target_id": "north"
+        }
+      },
+      "action_text": "use brass_key -> north",
+      "source": "revision",
+      "message": "You unlock the north door with the brass_key; it leads to the gallery.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [
+          "brass_key"
+        ],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 509,
+          "completion_tokens": 15,
+          "latency_s": 5.011,
+          "seed": 383132891
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"brass_key\", \"target_id\": \"north\"}}",
+          "prompt_tokens": 553,
+          "completion_tokens": 25,
+          "latency_s": 5.462,
+          "seed": 1274988800
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "brass_key",
+              "target_id": "north"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 17,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "producer",
+      "message": "You walk north into the gallery.",
+      "reward": 0,
+      "observation": {
+        "location": "gallery",
+        "inventory": [
+          "brass_key"
+        ],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "exit",
+          "south": "kitchen",
+          "west": "storage"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 520,
+          "completion_tokens": 15,
+          "latency_s": 4.992,
+          "seed": 813916971
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 18,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "producer",
+      "message": "You walk north into the exit. You escaped the mansion!",
+      "reward": 100,
+      "observation": {
+        "location": "exit",
+        "inventory": [
+          "brass_key"
+        ],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "gallery"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 524,
+          "completion_tokens": 15,
+          "latency_s": 5.999,
+          "seed": 991205300
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

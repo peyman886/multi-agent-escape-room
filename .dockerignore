@@ -1,0 +1,16 @@
+.git
+.venv
+.idea
+.env
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.mypy_cache
+experiments
+report
+submission
+web/node_modules
+web/.next
+*.pdf
+MA_HW1.md
+research-*.md

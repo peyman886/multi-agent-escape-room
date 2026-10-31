@@ -1,0 +1,40 @@
+{
+  "game": {
+    "max_actions": 30,
+    "token_budget": 30000,
+    "max_revisions": 1,
+    "fallback_attempts": 3,
+    "history_window": 4,
+    "recursion_limit": 400
+  },
+  "generation": {
+    "temperature": 0.3,
+    "top_p": 0.8,
+    "top_k": 20,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": {
+      "producer": 64,
+      "critic": 128
+    }
+  },
+  "providers": {
+    "qwen2.5-1.5b-local": {
+      "kind": "transformers",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "dtype": "auto",
+      "device": "auto"
+    },
+    "gpt-4o-mini-avalai": {
+      "kind": "openai",
+      "model": "gpt-4o-mini",
+      "base_url": "https://api.avalai.ir/v1",
+      "api_key_env": "AVALAI_API_KEY",
+      "json_mode": true
+    }
+  },
+  "experiment": {
+    "default_provider": "qwen2.5-1.5b-local",
+    "pair_seeds": [11, 22, 33, 44, 55],
+    "results_dir": "experiments/results"
+  }
+}

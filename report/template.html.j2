@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش فنی تمرین اول سیستم‌های چندعاملی</title>
+<style>
+{{ fonts | safe }}
+:root {
+  --paper: #ffffff; --tint: #f6f8f4; --ink: #1d2433; --soft: #4a5263; --line: #d3d9d1; --hair: #e6eae4;
+  --brass: #b07d2b; --brass-t: #f6ecd8; --oxblood: #8c3b4a; --oxblood-t: #f5e3e6; --verdigris: #2f7d73;
+  --verdigris-t: #dcefeb; --blue: #3567b5; --blue-t: #e2eaf7; --silver: #6f7988; --silver-t: #e9ecf0;
+}
+* { box-sizing: border-box; }
+html { background: #e9ece7; }
+body { margin: 0; font-family: Vazirmatn, Tahoma, sans-serif; color: var(--ink); font-size: 13.5px; line-height: 1.85; }
+.page { max-width: 210mm; margin: 0 auto; background: var(--paper); padding: 18mm 18mm 16mm; }
+@page { size: A4; margin: 12mm 0; }
+@media (max-width: 820px) {
+  .page { padding: 16px; }
+  .kpis, .charts { grid-template-columns: 1fr 1fr; }
+  .flow { grid-template-columns: 1fr; }
+}
+@media print {
+  html { background: none; }
+  .page { padding: 0 16mm; max-width: none; }
+  section.major { break-before: page; }
+  figure, table, .cycle, .callout { break-inside: avoid; }
+}
+h1, h2, h3 { line-height: 1.35; margin: 0; }
+h2 { font-size: 22px; font-weight: 900; margin: 6px 0 14px; display: flex; align-items: center; gap: 10px; }
+h2 .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: #fff; font-size: 16px; }
+h3 { font-size: 15.5px; font-weight: 700; margin: 22px 0 8px; }
+p { margin: 8px 0; text-align: justify; }
+.lead { font-size: 14.5px; color: var(--soft); }
+code, .mono { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; font-size: 12px; direction: ltr; unicode-bidi: isolate; }
+code { background: var(--tint); border: 1px solid var(--hair); border-radius: 4px; padding: 0 4px; }
+pre { direction: ltr; text-align: left; background: var(--tint); border: 1px solid var(--hair); border-radius: 8px; padding: 10px 12px;
+      font-family: Consolas, "Cascadia Mono", monospace; font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; margin: 8px 0; }
+ul, ol { margin: 6px 0; padding-inline-start: 22px; }
+li { margin: 3px 0; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* section accents */
+.s-brass .n { background: var(--brass); } .s-ox .n { background: var(--oxblood); }
+.s-ver .n { background: var(--verdigris); } .s-blue .n { background: var(--blue); } .s-ink .n { background: var(--ink); }
+section { margin-bottom: 22px; }
+
+/* cover */
+.cover { border-radius: 14px; padding: 26px 28px; background: var(--ink); color: #f3f5f1; position: relative; overflow: hidden; }
+.cover .uni { font-size: 13px; opacity: .8; }
+.cover h1 { font-size: 30px; font-weight: 900; margin: 18px 0 6px; }
+.cover .sub { font-size: 15.5px; opacity: .9; }
+.cover dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin: 22px 0 0; font-size: 13.5px; }
+.cover dt { opacity: .7; } .cover dd { margin: 0; font-weight: 700; }
+.cover .keys { position: absolute; left: 22px; top: 22px; opacity: .9; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 6px; }
+.kpi { border-radius: 10px; padding: 10px 12px; border: 1px solid var(--line); }
+.kpi b { display: block; font-size: 22px; font-weight: 900; direction: ltr; text-align: right; }
+.kpi span { font-size: 12px; color: var(--soft); }
+.kpi.k1 { background: var(--brass-t); } .kpi.k2 { background: var(--blue-t); } .kpi.k3 { background: var(--verdigris-t); } .kpi.k4 { background: var(--oxblood-t); }
+
+/* tables: Persian headers, numbers isolated left-to-right */
+table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; }
+th { background: var(--tint); font-weight: 700; text-align: right; padding: 6px 8px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+td { padding: 5px 8px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+td.num, th.num { direction: ltr; unicode-bidi: isolate; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.code { direction: ltr; unicode-bidi: isolate; text-align: left; font-family: Consolas, monospace; font-size: 11.5px; }
+tr.two td:first-child { border-inline-start: 3px solid var(--brass); } tr.base td:first-child { border-inline-start: 3px solid var(--blue); }
+.better { color: var(--verdigris); font-weight: 700; } .worse { color: var(--oxblood); font-weight: 700; }
+caption { caption-side: bottom; text-align: right; font-size: 11.5px; color: var(--soft); padding-top: 4px; }
+
+/* figures */
+figure { margin: 12px 0; }
+figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
+.charts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.chart { width: 100%; height: auto; }
+.chart .tick { font: 10px Vazirmatn, sans-serif; fill: #5b6372; }
+.chart .val { font: 9.5px Vazirmatn, sans-serif; fill: #1d2433; }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--soft); margin: 4px 0; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-inline-end: 5px; }
+.chart-box { border: 1px solid var(--hair); border-radius: 8px; padding: 6px 8px; }
+.chart-box h4 { margin: 0 0 2px; font-size: 12.5px; }
+
+/* graph diagram */
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+.flow div { border-radius: 8px; padding: 8px 10px; font-size: 12px; border-top: 4px solid; background: var(--tint); }
+.flow b { display: block; font-size: 14px; }
+
+/* cycle examples */
+.cycle { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 10px 0 16px; }
+.cycle h4 { margin: 0 0 6px; font-size: 14px; }
+.ev { border-inline-start: 4px solid; border-radius: 6px; padding: 5px 10px; margin: 6px 0; font-size: 12.5px; }
+.ev .who { font-weight: 700; display: flex; justify-content: space-between; }
+.ev .who small { font-weight: 400; color: var(--soft); direction: ltr; }
+.ev.p { border-color: var(--brass); background: var(--brass-t); } .ev.v { border-color: var(--verdigris); background: var(--verdigris-t); }
+.ev.c { border-color: var(--oxblood); background: var(--oxblood-t); } .ev.f { border-color: var(--silver); background: var(--silver-t); }
+.ev.x { border-color: var(--ink); background: #eef0f3; }
+.ev pre { margin: 4px 0 0; background: rgba(255,255,255,.65); }
+.callout { border-radius: 10px; padding: 10px 14px; background: var(--blue-t); border: 1px solid #c7d6ee; margin: 12px 0; }
+.callout.warn { background: var(--oxblood-t); border-color: #e7c7cd; }
+.map svg { width: 100%; max-width: 520px; display: block; margin: 0 auto; }
+.small { font-size: 11.5px; color: var(--soft); }
+.refs li { margin: 5px 0; } .refs a { color: var(--blue); }
+</style>
+</head>
+<body>
+<div class="page">
+
+{% set la = local.aggregate if local else none %}
+{% macro ms(agg, system, key, d=1) -%}
+  {%- set s = agg.systems[system][key] -%}{{ s.mean | num(d) }} ± {{ s.std | num(d) }}
+{%- endmacro %}
+{% macro delta(agg, key, lower_better=false, d=1) -%}
+  {%- set p = agg.paired[key] -%}
+  {%- set good = (p.mean_diff < 0) if lower_better else (p.mean_diff > 0) -%}
+  <span class="{{ 'better' if good and p.mean_diff != 0 else ('worse' if p.mean_diff != 0 else '') }}">{{ '+' if p.mean_diff > 0 else '' }}{{ p.mean_diff | num(d) }}</span>
+{%- endmacro %}
+
+<!-- ============================================================ cover -->
+<header class="cover">
+  <svg class="keys" width="52" height="52" viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke-width="2.4" stroke-linecap="round"><g stroke="#d9a849"><circle cx="10" cy="10" r="5"/><path d="M14 14 L28 28 M24 24 L27 21 M21 21 L23.5 18.5"/></g><g stroke="#b9c2cf"><circle cx="24" cy="10" r="5"/><path d="M20 14 L6 28 M10 24 L7 21"/></g></g></svg>
+  <div class="uni">دانشگاه علم و صنعت ایران — دانشکده مهندسی کامپیوتر</div>
+  <h1>گزارش فنی تمرین اول سیستم‌های چندعاملی</h1>
+  <div class="sub">سیستم دوعاملی Producer–Critic در LangGraph برای فرار از عمارت معمایی، و مقایسه با Baseline تک‌عاملی</div>
+  <dl>
+    <dt>دانشجو</dt><dd>پیمان ناصری — <span class="ltr">405922512</span></dd>
+    <dt>استاد</dt><dd>دکتر ناصر مزینی</dd>
+    <dt>دستیاران آموزشی</dt><dd>امیر جبلی و محمد حقیقت</dd>
+    <dt>نیم‌سال</dt><dd>اول ۱۴۰۵–۱۴۰۶</dd>
+  </dl>
+</header>
+
+<!-- ============================================================ 1. summary -->
+<section class="s-brass">
+  <h2 style="margin-top:22px"><span class="n">۱</span>خلاصه</h2>
+  <p class="lead">
+    یک سیستم چندعاملی از صفر در LangGraph پیاده‌سازی شد: Producer اقدام بعدی را به‌صورت JSON پیشنهاد می‌دهد، Validator قطعی ساختار و
+    قانونی بودن آن را می‌سنجد و Critic با دیدن گزارش Validator آن را نقد می‌کند. اقدام فقط در صورت «معتبر و تأییدشده» بودن اجرا می‌شود؛
+    در غیر این صورت یک فرصت اصلاح و پس از آن Fallback قاعده‌محور داریم. سیستم با Baseline (همان گراف بدون Critic) در ۵ اجرای جفتی با
+    مدل <span class="ltr">Qwen2.5-1.5B-Instruct</span> روی GPU لپ‌تاپ مقایسه شد.
+  </p>
+  {% if la %}
+  <div class="kpis">
+    <div class="kpi k1"><b>{{ (la.systems.two_agent.success_rate * 100) | round | int }}% / {{ (la.systems.baseline.success_rate * 100) | round | int }}%</b><span>نرخ موفقیت دوعاملی / Baseline</span></div>
+    <div class="kpi k2"><b>{{ la.systems.two_agent.reward.mean | num }} / {{ la.systems.baseline.reward.mean | num }}</b><span>میانگین امتیاز R</span></div>
+    <div class="kpi k3"><b>{{ (la.systems.two_agent.pooled_invalid_rate * 100) | num }}% / {{ (la.systems.baseline.pooled_invalid_rate * 100) | num }}%</b><span>نرخ پیشنهاد نامعتبر</span></div>
+    <div class="kpi k4"><b>{{ la.systems.two_agent.tokens_total.mean | round | int }} / {{ la.systems.baseline.tokens_total.mean | round | int }}</b><span>میانگین توکن هر اپیزود</span></div>
+  </div>
+  {% endif %}
+  {% include "analysis_summary.html.j2" ignore missing %}
+</section>
+
+<!-- ============================================================ 2. environment -->
+<section class="major s-blue">
+  <h2><span class="n">۲</span>محیط بازی</h2>
+  <p>
+    عمارت هشت اتاق، دو در قفل‌دار، چهار سرنخ و یک خروج دارد. نقشه از <b>شکل PDF صورت تمرین</b> استخراج شد (با خواندن خطوط برداری شکل):
+    شمال بالا و شرق راست است و خروج در شمال نگارخانه قرار دارد. رونویسی متنی صورت تمرین خروج را زیر انبار گذاشته بود که با شکل تناقض دارد؛
+    شکل مرجع قرار گرفت. نام کلیدها همان <code>brass_key</code> و <code>silver_key</code> جدول اشیای PDF است.
+  </p>
+  <figure class="map">
+    <svg viewBox="0 0 664 562" direction="ltr" role="img" aria-label="نقشه عمارت">
+      <defs><pattern id="fog" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#dfe3dd"/><line x1="0" y1="0" x2="0" y2="7" stroke="#cbd1c9" stroke-width="2"/></pattern></defs>
+      <g stroke="#1d2433" stroke-width="2.5">
+        <line x1="332" y1="396" x2="332" y2="450"/><line x1="180" y1="352" x2="254" y2="352"/><line x1="410" y1="352" x2="484" y2="352"/>
+        <line x1="102" y1="254" x2="102" y2="308"/><line x1="410" y1="210" x2="484" y2="210"/><line x1="562" y1="112" x2="562" y2="166"/>
+      </g>
+      <g stroke="#8c3b4a" stroke-width="3" stroke-dasharray="6 5"><line x1="562" y1="254" x2="562" y2="308"/><line x1="180" y1="210" x2="254" y2="210"/></g>
+      <text x="572" y="285" font-size="11" fill="#b07d2b" font-family="Consolas">brass_key</text>
+      <text x="217" y="200" font-size="11" fill="#6f7988" font-family="Consolas" text-anchor="middle">silver_key</text>
+      {% for r in [("exit","خروج","Exit",484,24),("study","اتاق مطالعه","Study",24,166),("storage","انبار","Storage",254,166),("gallery","نگارخانه","Gallery",484,166),("library","کتابخانه","Library",24,308),("central_hall","تالار مرکزی","Central hall",254,308),("kitchen","آشپزخانه","Kitchen",484,308),("entrance","ورودی","Entrance",254,450)] %}
+      <rect x="{{ r[3] }}" y="{{ r[4] }}" width="156" height="88" rx="6" fill="{{ '#dcefeb' if r[0]=='exit' else ('#fff' if r[0]=='entrance' else 'url(#fog)') }}" stroke="#1d2433" stroke-width="1.6"/>
+      <text x="{{ r[3]+78 }}" y="{{ r[4]+34 }}" text-anchor="middle" font-size="18" font-weight="700" fill="#1d2433" direction="rtl" font-family="Vazirmatn">{{ r[1] }}</text>
+      <text x="{{ r[3]+78 }}" y="{{ r[4]+51 }}" text-anchor="middle" font-size="11" fill="#4a5263" font-family="Vazirmatn">{{ r[2] }}</text>
+      {% endfor %}
+      {% for chip in [(36,370,"brass key","#b07d2b"),(106,370,"clue","#2f7d73"),(496,370,"clue","#2f7d73"),(36,228,"silver key","#6f7988"),(106,228,"clue","#2f7d73"),(496,228,"clue","#2f7d73")] %}
+      <rect x="{{ chip[0] }}" y="{{ chip[1] }}" width="64" height="17" rx="8.5" fill="#fff" stroke="{{ chip[3] }}" stroke-dasharray="3 3"/>
+      <text x="{{ chip[0]+32 }}" y="{{ chip[1]+12.3 }}" text-anchor="middle" font-size="10" fill="{{ chip[3] }}" font-family="Consolas">{{ chip[2] }}</text>
+      {% endfor %}
+      <circle cx="362" cy="498" r="10" fill="#b07d2b" stroke="#1d2433" stroke-width="2"/>
+    </svg>
+    <figcaption>شکل ۱ — نقشه‌ی ثابت بازی. خط‌چین قرمز: در قفل؛ اتاق‌های هاشورخورده برای عامل‌ها در «مه»اند و اشیای خط‌چین پنهان‌اند تا وقتی همان اتاق inspect شود. دایره‌ی برنجی محل شروع است.</figcaption>
+  </figure>
+
+  <h3>قواعد اقدام‌ها</h3>
+  <table>
+    <thead><tr><th>اقدام</th><th>پارامترها</th><th>شرط قانونی بودن</th><th>اثر</th></tr></thead>
+    <tbody>
+      <tr><td class="code">move</td><td class="code">direction ∈ north|south|east|west</td><td>مسیر در آن جهت وجود دارد و قفل نیست</td><td>رفتن به اتاق مجاور؛ رسیدن به خروج <span class="ltr">+100</span></td></tr>
+      <tr><td class="code">inspect</td><td class="code">{}</td><td>همیشه</td><td>آشکار شدن اشیای اتاق؛ کشف سرنخ برای اولین بار <span class="ltr">+10</span></td></tr>
+      <tr><td class="code">use</td><td class="code">object_id, target_id="inventory"</td><td>کلید در همین اتاق دیده شده و برداشته نشده</td><td>کلید به کوله می‌رود</td></tr>
+      <tr><td class="code">use</td><td class="code">object_id, target_id=&lt;direction|room&gt;</td><td>کلید در کوله، در آن جهت قفل است و همین کلید را می‌خواهد</td><td>در از دو طرف باز می‌شود؛ کلید می‌ماند</td></tr>
+    </tbody>
+  </table>
+  <p>
+    محیط کاملاً قطعی است (هیچ عدد تصادفی در آن نیست). وضعیت کامل (محل اشیا، قفل‌ها، اتاق‌های inspect‌شده) فقط داخل <code>MansionEnv</code>
+    است و تنها راه دیدنش <code>observe()</code> است که اشیای اتاق فعلی را فقط پس از <code>inspect</code> نشان می‌دهد. قوانین (<code>check</code>) هم
+    فقط از واقعیت‌های قابل مشاهده قضاوت می‌کنند، پس پیام خطا هرگز محل یک شیء پنهان را لو نمی‌دهد.
+  </p>
+  <h3>مسیرهای مرجع با دانش کامل</h3>
+  <p>با جست‌وجوی سطح‌اول روی وضعیت‌های محیط (فرمان <code>escape-room optimal</code>)، کوتاه‌ترین مسیر برای هر امتیاز ممکن به دست آمد. عامل‌ها محل کلیدها را نمی‌دانند، پس این‌ها سقف نظری‌اند.</p>
+  <table>
+    <thead><tr><th class="num">امتیاز</th><th class="num">اقدام</th><th>مسیر</th></tr></thead>
+    <tbody>
+    {% for score, route in routes.items() %}
+      <tr><td class="num">{{ score }}</td><td class="num">{{ route | length }}</td><td class="code">{{ route | join(" → ") }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ 3. architecture -->
+<section class="major s-ver">
+  <h2><span class="n">۳</span>معماری و چرخه‌ی تعامل در LangGraph</h2>
+  <div class="flow">
+    <div style="border-color:#b07d2b"><b>Producer</b>پیشنهاد اقدام به‌صورت JSON</div>
+    <div style="border-color:#2f7d73"><b>Validator</b>ساختار و قانونی بودن</div>
+    <div style="border-color:#8c3b4a"><b>Critic</b>نقد راهبردی با دیدن گزارش Validator</div>
+    <div style="border-color:#6f7988"><b>اصلاح / Fallback</b>یک فرصت اصلاح، سپس حداکثر ۳ تلاش قاعده‌محور</div>
+    <div style="border-color:#1d2433"><b>Execute</b>فقط معتبر و تأییدشده</div>
+  </div>
+  <pre>START → producer → validator → critic ─┬─ valid AND approved ─────────────→ execute ─┬→ producer (next action)
+           ↑                           ├─ rejected, revision left → producer         └→ END (exit / 30 actions / budget)
+           └───────────────────────────┘─ rejected again → fallback (≤ 3 tries) → execute  (or END: fallback_failed)</pre>
+  <p>
+    هر دو سیستم از یک تابع <code>build_graph(nodes, use_critic)</code> ساخته می‌شوند. در Baseline گره <code>critic</code> و یالش ساخته نمی‌شود و
+    تصمیم مستقیماً پس از Validator گرفته می‌شود؛ گزارش خطای Validator همچنان برای یک بار اصلاح به Producer برمی‌گردد و پس از آن همان Fallback
+    (بدون پیشنهاد Critic) اجرا می‌شود. Producer، Validator، Fallback، پرامپت Producer، بودجه، سقف اقدام و seed فراخوانی‌ها در دو سیستم یکسان‌اند.
+  </p>
+  <table>
+    <thead><tr><th>ماژول</th><th>مسئولیت</th></tr></thead>
+    <tbody>
+      <tr><td class="code">world.py, environment.py</td><td>نقشه‌ی عمومی، محل پنهان اشیا، محیط قطعی، مشاهده‌ی جزئی و قوانین</td></tr>
+      <tr><td class="code">contracts.py, validator.py</td><td>قراردادهای JSON (pydantic، strict، بدون کلید اضافه)، بررسی ساختار و قانونی بودن</td></tr>
+      <tr><td class="code">producer.py, critic.py, prompts.py, memory.py</td><td>دو عامل، پرامپت‌ها و خلاصه‌ی قطعی دانسته‌های قابل مشاهده</td></tr>
+      <tr><td class="code">fallback_policy.py</td><td>سیاست پشتیبان: پیشنهاد Critic ← برنامه‌ریز ← اقدام امن</td></tr>
+      <tr><td class="code">graph.py, runner.py</td><td>State، گره‌ها، مسیریابی و اجرای یک اپیزود</td></tr>
+      <tr><td class="code">llm/</td><td>رابط مدل، بودجه‌ی توکن، اجرای لوکال (transformers) و API سازگار با OpenAI</td></tr>
+      <tr><td class="code">experiments.py, metrics.py, recorder.py</td><td>پروتکل جفتی، معیارها، تشخیص الگوهای خطا و لاگ JSONL</td></tr>
+    </tbody>
+  </table>
+  <h3>State گراف</h3>
+  <p>
+    State یک <code>TypedDict</code> است با فیلدهای: مشاهده‌ی فعلی، حافظه‌ی قابل مشاهده، <code>history</code> (با reducer الحاقی)، شماره‌ی اقدام،
+    شماره‌ی تلاش (۰ پیشنهاد اولیه، ۱ اصلاح)، پیشنهاد و گزارش Validator و نقد جاری، رونوشت چرخه‌ی جاری، شمارنده‌های سرنخ و پیشنهاد نامعتبر و وضعیت پایان.
+    <b>شیء محیط در State نیست</b>؛ در closure گره‌ها نگه داشته می‌شود. بنابراین هیچ گرهی نمی‌تواند وضعیت پنهان را به پرامپت برساند و جلوگیری از نشت در سطح
+    معماری تضمین شده است، نه فقط در متن پرامپت. <code>recursion_limit</code> برابر ۴۰۰ است (بدترین حالت ۸ superstep برای هر اقدام × ۳۰ اقدام = ۲۴۰).
+  </p>
+</section>
+
+<!-- ============================================================ 4. JSON contracts -->
+<section class="major s-ox">
+  <h2><span class="n">۴</span>قراردادهای JSON</h2>
+  <h3>خروجی Producer</h3>
+<pre>{"action": "move",    "parameters": {"direction": "north"}}
+{"action": "inspect", "parameters": {}}
+{"action": "use",     "parameters": {"object_id": "brass_key", "target_id": "inventory"}}   // pick up
+{"action": "use",     "parameters": {"object_id": "brass_key", "target_id": "north"}}       // unlock</pre>
+  <p>مدل‌ها با pydantic در حالت strict و <code>extra="forbid"</code> تعریف شده‌اند و <code>action</code> یک discriminated union است: کلید اضافه، نوع اشتباه یا جهت ناشناخته (مثلاً <code>North</code>) خطای ساختاری است و بی‌صدا اصلاح نمی‌شود.</p>
+  <h3>خروجی Critic</h3>
+<pre>{"reason": "Inspecting reveals objects and may find a key", "issue": "", "suggestion": "", "approved": true}
+{"reason": "The silver_key is not in the inventory yet", "issue": "illegal unlock",
+ "suggestion": "use silver_key inventory", "approved": false}</pre>
+  <p>چهار فیلد <code>issue</code>، <code>reason</code>، <code>suggestion</code> و <code>approved</code> الزامی‌اند. در تأیید، <code>issue</code> و <code>suggestion</code> خالی می‌شوند. ترتیب تولید <code>reason</code> اول است تا مدل پیش از حکم استدلال کند. خروجی ناخوانای Critic «رد» تلقی می‌شود.</p>
+  <h3>مشاهده (Observation)</h3>
+<pre>{"location": "library", "inventory": [],
+ "objects": [{"id": "brass_key", "type": "key", "visible": true, "collected": false},
+             {"id": "clue_library", "type": "clue", "visible": true, "discovered": true}],
+ "goal": "reach_exit", "exits": {"south": "central_hall", "north": "study"}, "locked_exits": {}}</pre>
+  <p>چهار فیلد الزامی به‌اضافه‌ی درهای اتاق فعلی؛ نقشه و قفل‌ها عمومی‌اند و این دو فیلد چیزی را لو نمی‌دهند ولی به مدل کوچک در انتخاب جهت کمک می‌کنند.</p>
+  <h3>گزارش Validator و کدهای خطا</h3>
+<pre>{"valid": false, "stage": "legality", "code": "E_LOCKED",
+ "message": "The east door is locked; it needs the silver_key.", "action": {...normalised action...}}</pre>
+  <table>
+    <thead><tr><th>مرحله</th><th>کد</th><th>معنا</th></tr></thead>
+    <tbody>
+      <tr><td>ساختار</td><td class="code">E_JSON</td><td>شیء JSON پیدا یا پارس نشد</td></tr>
+      <tr><td>ساختار</td><td class="code">E_SCHEMA</td><td>کلید، نوع یا مقدار مجاز رعایت نشده</td></tr>
+      <tr><td>قانونی بودن</td><td class="code">E_NO_PASSAGE</td><td>در آن جهت مسیری نیست</td></tr>
+      <tr><td>قانونی بودن</td><td class="code">E_LOCKED</td><td>در قفل است</td></tr>
+      <tr><td>قانونی بودن</td><td class="code">E_NOT_VISIBLE</td><td>چنین شیئی این‌جا دیده نمی‌شود</td></tr>
+      <tr><td>قانونی بودن</td><td class="code">E_NOT_IN_INVENTORY</td><td>برای باز کردن، کلید باید در کوله باشد</td></tr>
+      <tr><td>قانونی بودن</td><td class="code">E_WRONG_KEY / E_NOT_LOCKED</td><td>کلید اشتباه / در قفل نیست</td></tr>
+      <tr><td>قانونی بودن</td><td class="code">E_ALREADY_HELD / E_NOT_USABLE / E_BAD_TARGET</td><td>کلید از قبل برداشته شده / سرنخ قابل استفاده نیست / مقصد نامعتبر</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ 5. history -->
+<section class="s-brass">
+  <h2 style="margin-top:26px"><span class="n">۵</span>مدیریت تاریخچه و State</h2>
+  <p>تاریخچه در دو سطح نگه داشته می‌شود:</p>
+  <ul>
+    <li><b>در State گراف</b> (<code>history</code>): برای هر اقدام اجراشده یک <code>Turn</code> شامل اقدام، منبع (پیشنهاد اولیه، اصلاح یا Fallback)، پیام نتیجه، پاداش، مشاهده‌ی بعد از اقدام و رونوشت کامل چرخه (پیشنهادهای اولیه و اصلاح‌شده، گزارش‌های Validator، نقدها و تلاش‌های Fallback).</li>
+    <li><b>در لاگ رویداد</b> (<code>raw_results.jsonl</code>): هر رویداد در یک خط با متن خام مدل، توکن ورودی و خروجی، زمان، seed، نتیجه‌ی Validator، نقد، اقدام اجراشده، مشاهده و <b>وضعیت کامل محیط</b> (فقط برای بررسی صحت؛ هرگز وارد پرامپت نمی‌شود) و مصرف تجمعی توکن.</li>
+  </ul>
+  <p>
+    پرامپت هر عامل فقط مشاهده‌ی فعلی، یک خلاصه‌ی <b>قطعی و غیر LLM</b> از دانسته‌ها (اتاق‌های دیده‌شده و inspect‌شده، کلیدهای دیده‌شده، تعداد سرنخ‌ها، درهای بازشده)
+    و پنجره‌ی لغزان ۴ اقدام آخر را می‌گیرد. هر جزء این خلاصه از یک مشاهده یا اقدام اجراشده‌ی خود سیستم ساخته می‌شود، پس اطلاعات اتاق دیده‌نشده راهی به آن ندارد.
+    آزمون خودکار <code>test_prompts_never_reveal_unvisited_rooms</code> همه‌ی پرامپت‌های یک اپیزود را بررسی می‌کند. پنجره‌ی لغزان و خلاصه‌ی قطعی، طول پرامپت را
+    تقریباً ثابت نگه می‌دارند و برای بودجه‌ی ۳۰ هزار توکنی ضروری‌اند؛ خلاصه‌سازی با LLM عمداً استفاده نشد چون هم توکن مصرف می‌کند و هم ممکن است توهم بسازد.
+  </p>
+</section>
+
+<!-- ============================================================ 6. examples -->
+<section class="major s-ox">
+  <h2><span class="n">۶</span>دو نمونه‌ی کامل از چرخه‌ی تولید، نقد و اصلاح</h2>
+  <p>این نمونه‌ها بدون ویرایش از لاگ اجراهای سیستم دوعاملی استخراج شده‌اند.</p>
+  {% for ex in examples %}
+  {% set s = ex.summary %}
+  <div class="cycle">
+    <h4>نمونه‌ی {{ loop.index }}:
+      {% if ex.kind == "revision" %}رد شدن پیشنهاد و اصلاح موفق{% elif ex.kind == "fallback" %}رد شدن پیشنهاد و اصلاح، و ورود Fallback{% else %}رد شدن اقدام معتبر توسط Critic{% endif %}
+      <span class="small">— <span class="ltr">{{ s.provider }}</span>، جفت {{ s.pair }}، اقدام {{ ex.turn.step }}</span></h4>
+    {% for e in ex.turn.cycle %}
+      {% if e.kind == "proposal" %}
+      <div class="ev p"><div class="who">Producer {{ "(اصلاح)" if e.attempt > 0 else "(پیشنهاد اولیه)" }}<small>{{ e.prompt_tokens }} + {{ e.completion_tokens }} tok</small></div><pre>{{ e.text | trim }}</pre></div>
+      {% elif e.kind == "validation" %}
+      <div class="ev v"><div class="who">Validator</div>{% if e.valid %}معتبر{% else %}<span class="ltr mono">{{ e.code }}: {{ e.message }}</span>{% endif %}</div>
+      {% elif e.kind == "critique" %}
+      <div class="ev c"><div class="who">Critic — {{ "تأیید" if e.approved else "رد" }}<small>{{ e.prompt_tokens }} + {{ e.completion_tokens }} tok</small></div>
+        <pre>{{ {"issue": e.issue, "reason": e.reason, "suggestion": e.suggestion, "approved": e.approved} | pretty }}</pre></div>
+      {% elif e.kind == "fallback" %}
+      <div class="ev f"><div class="who">Fallback — تلاش {{ e.try }} ({{ e.strategy }})</div><span class="ltr mono">{{ e.candidate | pretty }} → {{ "valid" if e.valid else e.code }}</span></div>
+      {% endif %}
+    {% endfor %}
+    <div class="ev x"><div class="who">اجرا ({{ {"producer": "پیشنهاد اولیه", "revision": "پس از اصلاح", "fallback": "Fallback"}[ex.turn.source] }})</div><span class="ltr mono">{{ ex.turn.action_text }}</span> — <span class="ltr">{{ ex.turn.message }}</span></div>
+  </div>
+  {% endfor %}
+  {% include "analysis_examples.html.j2" ignore missing %}
+</section>
+
+<!-- ============================================================ 7. setup -->
+<section class="major s-blue">
+  <h2><span class="n">۷</span>تنظیمات اجرا و آزمایش</h2>
+  {% if local %}{% set m = local.manifest %}
+  <table>
+    <thead><tr><th>مورد</th><th>مقدار</th></tr></thead>
+    <tbody>
+      <tr><td>مدل</td><td class="code">{{ m.model.model }}</td></tr>
+      <tr><td>روش اجرا</td><td>Hugging Face transformers داخل همان پردازه، <code>model.generate</code> با prefill دستیار</td></tr>
+      <tr><td>سخت‌افزار</td><td class="code">{{ m.model.gpu }} (CUDA {{ m.model.cuda }})، Intel Core i7-9750H، 32 GB RAM</td></tr>
+      <tr><td>dtype و Quantization</td><td><span class="ltr mono">{{ m.model.dtype }}</span>؛ بدون Quantization (مدل ۳٫۱ گیگابایتی کامل روی GPU جا می‌شود)</td></tr>
+      <tr><td>تنظیمات تولید</td><td class="code">temperature={{ m.config.generation.temperature }}, top_p={{ m.config.generation.top_p }}, top_k={{ m.config.generation.top_k }}, repetition_penalty={{ m.config.generation.repetition_penalty }}, max_new_tokens: producer={{ m.config.generation.max_new_tokens.producer }}, critic={{ m.config.generation.max_new_tokens.critic }}</td></tr>
+      <tr><td>محدودیت‌های اپیزود</td><td class="code">max_actions={{ m.config.game.max_actions }}, token_budget={{ m.config.game.token_budget }}, max_revisions={{ m.config.game.max_revisions }}, fallback_attempts={{ m.config.game.fallback_attempts }}, history_window={{ m.config.game.history_window }}</td></tr>
+      <tr><td>seed</td><td><span class="ltr mono">pair seeds = {{ m.protocol.pair_seeds }}</span>؛ seed هر فراخوانی = <span class="ltr mono">sha256(pair_seed|step|role|attempt)</span></td></tr>
+      <tr><td>نسخه‌ها</td><td class="code">python {{ m.python }}{% for k, v in m.libraries.items() if v %}, {{ k }} {{ v }}{% endfor %}</td></tr>
+      <tr><td>سیستم‌عامل</td><td class="code">{{ m.platform }}</td></tr>
+    </tbody>
+  </table>
+  {% endif %}
+  <ul>
+    <li><b>شرایط یکسان در هر جفت:</b> تنظیمات تولید، محیط، نقشه، قوانین، فرمول پاداش، سقف ۳۰ اقدام و بودجه‌ی ۳۰٬۰۰۰ توکن. بین جفت‌ها فقط seed تغییر می‌کند.</li>
+    <li><b>اعداد تصادفی مشترک:</b> چون seed هر فراخوانی از (جفت، گام، نقش، تلاش) ساخته می‌شود، Producer دو سیستم تا وقتی وضعیت یکسانی دارند پیشنهاد یکسانی می‌دهند و تفاوت فقط از Critic شروع می‌شود.</li>
+    <li><b>ترتیب اجرا:</b> در جفت‌های فرد اول دوعاملی و در جفت‌های زوج اول Baseline اجرا شد.</li>
+    <li><b>بودجه:</b> پیش از هر فراخوانی بررسی می‌شود که <span class="ltr mono">used + prompt + max_new_tokens ≤ 30000</span> باشد؛ بنابراین بودجه هرگز رد نمی‌شود. شمارش توکن با tokenizer خود مدل و شامل قالب چت است. Fallback قاعده‌محور صفر توکن مصرف می‌کند.</li>
+    <li><b>شمارش I:</b> هر پیشنهاد Producer (اولیه یا اصلاح) که Validator رد کند، حتی اگر بعداً اصلاح شود. تلاش‌های Fallback و خروجی ناخوانای Critic جداگانه ثبت می‌شوند.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 8. results -->
+{% macro results_block(data, title) %}
+  {% set a = data.aggregate %}
+  <table>
+    <thead><tr><th>معیار</th><th class="num">Baseline</th><th class="num">دوعاملی</th><th class="num">Δ جفتی</th><th class="num">جفت‌های بیشتر برای دوعاملی</th></tr></thead>
+    <tbody>
+      <tr><td>نرخ موفقیت (رسیدن به خروج)</td><td class="num">{{ (a.systems.baseline.success_rate * 100) | round | int }}%</td><td class="num">{{ (a.systems.two_agent.success_rate * 100) | round | int }}%</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>موفقیت بدون هیچ اقدام Fallback</td><td class="num">{{ (a.systems.baseline.success_without_fallback_rate * 100) | round | int }}%</td><td class="num">{{ (a.systems.two_agent.success_without_fallback_rate * 100) | round | int }}%</td><td class="num">—</td><td class="num">—</td></tr>
+      {% for key, label, lower, d in [("reward","امتیاز R",false,1),("actions_executed","اقدام‌های اجراشده",true,1),("clues","سرنخ‌ها",false,1),("invalid","پیشنهاد نامعتبر (I)",true,1),("invalid_rate","نرخ پیشنهاد نامعتبر",true,3),("actions_fallback","اقدام‌های Fallback",true,1),("llm_calls","فراخوانی مدل",true,1),("tokens_total","توکن (ورودی + خروجی)",true,0),("runtime_s","زمان اجرا (ثانیه)",true,1)] %}
+      <tr><td>{{ label }}</td><td class="num">{{ ms(a, "baseline", key, d) }}</td><td class="num">{{ ms(a, "two_agent", key, d) }}</td><td class="num">{{ delta(a, key, lower, d) }}</td><td class="num">{{ a.paired[key].two_agent_higher }} / {{ a.pairs }}</td></tr>
+      {% endfor %}
+      <tr><td>نرخ تجمیعی پیشنهاد نامعتبر (کل نامعتبر ÷ کل پیشنهاد)</td><td class="num">{{ (a.systems.baseline.pooled_invalid_rate * 100) | num }}%</td><td class="num">{{ (a.systems.two_agent.pooled_invalid_rate * 100) | num }}%</td><td class="num">—</td><td class="num">—</td></tr>
+    </tbody>
+    <caption>{{ title }}. میانگین ± انحراف معیار روی {{ a.pairs }} جفت؛ Δ = دوعاملی منهای Baseline (سبز: بهتر برای دوعاملی، قرمز: بدتر).</caption>
+  </table>
+  <div class="legend"><span><i style="background:#3567b5"></i>Baseline</span><span><i style="background:#b07d2b"></i>دوعاملی</span></div>
+  <div class="charts">
+    <div class="chart-box"><h4>امتیاز هر جفت</h4>{{ data.charts.reward | safe }}</div>
+    <div class="chart-box"><h4>اقدام‌های اجراشده</h4>{{ data.charts.actions_executed | safe }}</div>
+    <div class="chart-box"><h4>توکن مصرفی</h4>{{ data.charts.tokens_total | safe }}</div>
+  </div>
+  <h3>داده‌ی خام هر اپیزود</h3>
+  <table>
+    <thead><tr><th class="num">جفت</th><th>سیستم</th><th class="num">R</th><th>خروج</th><th class="num">سرنخ</th><th class="num">اقدام (P/R/F)</th><th class="num">نامعتبر (S/L)</th><th class="num">Critic (A/RV/AI)</th><th class="num">توکن (in/out)</th><th class="num">فراخوانی</th><th class="num">ثانیه</th><th>پایان</th></tr></thead>
+    <tbody>
+    {% for e in data.summaries %}
+      <tr class="{{ 'two' if e.system == 'two_agent' else 'base' }}"><td class="num">{{ e.pair }}</td><td>{{ "دوعاملی" if e.system == "two_agent" else "Baseline" }}</td><td class="num"><b>{{ e.reward }}</b></td><td>{{ "✓" if e.reached_exit else "✗" }}</td><td class="num">{{ e.clues }}</td>
+        <td class="num">{{ e.actions_executed }} ({{ e.actions_producer }}/{{ e.actions_revision }}/{{ e.actions_fallback }})</td><td class="num">{{ e.invalid }} ({{ e.invalid_structural }}/{{ e.invalid_legality }})</td>
+        <td class="num">{{ (e.critic_approved ~ "/" ~ e.critic_rejected_valid ~ "/" ~ e.critic_approved_invalid) if e.system == "two_agent" else "—" }}</td>
+        <td class="num">{{ e.tokens_in | num }}/{{ e.tokens_out | num }}</td><td class="num">{{ e.llm_calls }}</td><td class="num">{{ e.runtime_s }}</td><td class="code">{{ e.end_reason }}</td></tr>
+    {% endfor %}
+    </tbody>
+    <caption>P/R/F: اقدام از پیشنهاد اولیه / پس از اصلاح / Fallback. S/L: نامعتبر ساختاری / غیرقانونی. Critic: تأیید / رد اقدام معتبر / تأیید اقدام نامعتبر.</caption>
+  </table>
+{% endmacro %}
+
+{% if local %}
+<section class="major s-ver">
+  <h2><span class="n">۸</span>نتایج: Baseline در برابر سیستم دوعاملی</h2>
+  <p class="lead">مدل <span class="ltr">Qwen2.5-1.5B-Instruct</span>، اجرای لوکال روی GPU، {{ local.aggregate.pairs }} اجرای جفتی.</p>
+  {{ results_block(local, "جدول ۱ — نتایج اصلی") }}
+  <div class="callout">با n = ۵ جفت، کوچک‌ترین p-value دوطرفه‌ی آزمون Wilcoxon برابر <span class="ltr">2/2⁵ = 0.0625</span> است؛ بنابراین هیچ تفاوتی در سطح ۰٫۰۵ قابل ادعا نیست و نتایج به‌صورت توصیفی (اندازه و جهت تفاضل‌های جفتی) تفسیر می‌شوند.</div>
+</section>
+{% endif %}
+
+<!-- ============================================================ 9. analysis -->
+<section class="major s-ox">
+  <h2><span class="n">۹</span>تحلیل نتایج، خطاهای مهم و الگوهای شکست</h2>
+  {% if local %}
+  <table>
+    <thead><tr><th>الگو (مجموع ۵ اپیزود)</th><th class="num">Baseline</th><th class="num">دوعاملی</th></tr></thead>
+    <tbody>{% for f in local.failures %}<tr><td>{{ f.label }}</td><td class="num">{{ f.baseline }}</td><td class="num">{{ f.two_agent }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  {% include "analysis_main.html.j2" ignore missing %}
+</section>
+
+{% if api %}
+<section class="major s-blue">
+  <h2><span class="n">۱۰</span>آزمایش تکمیلی با API (<span class="ltr">gpt-4o-mini</span> از طریق AvalAI)</h2>
+  <p>
+    برای سنجش اثر Critic وقتی مدل قوی‌تر است، همان پروتکل با <span class="ltr">gpt-4o-mini</span> از طریق AvalAI اجرا شد. AvalAI مدل
+    <span class="ltr">Qwen2.5-1.5B</span> را ارائه نمی‌کند، پس این بخش تکمیلی است و در نتیجه‌گیری اصلی وارد نمی‌شود. در API، به‌جای prefill از JSON mode
+    استفاده شد و <span class="ltr mono">top_k</span> و <span class="ltr mono">repetition_penalty</span> جزو Chat Completions نیستند؛ توکن‌ها از فیلد <span class="ltr mono">usage</span> پاسخ‌ها شمرده شدند.
+  </p>
+  {{ results_block(api, "جدول ۲ — نتایج تکمیلی API") }}
+  {% if api.failures %}
+  <table>
+    <thead><tr><th>الگو (مجموع ۵ اپیزود)</th><th class="num">Baseline</th><th class="num">دوعاملی</th></tr></thead>
+    <tbody>{% for f in api.failures %}<tr><td>{{ f.label }}</td><td class="num">{{ f.baseline }}</td><td class="num">{{ f.two_agent }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  {% include "analysis_api.html.j2" ignore missing %}
+</section>
+{% endif %}
+
+<!-- ============================================================ 11. limitations + references -->
+<section class="major s-ink">
+  <h2><span class="n">۱۱</span>محدودیت‌ها</h2>
+  {% include "analysis_limits.html.j2" ignore missing %}
+  <h2 style="margin-top:20px"><span class="n">۱۲</span>منابع</h2>
+  <ol class="refs">
+    <li>Madaan et al., <i>Self-Refine: Iterative Refinement with Self-Feedback</i>, NeurIPS 2023. <a href="https://arxiv.org/abs/2303.17651">arXiv:2303.17651</a> — الگوی پایه‌ی تولید، بازخورد و اصلاح.</li>
+    <li>Shinn et al., <i>Reflexion: Language Agents with Verbal Reinforcement Learning</i>, NeurIPS 2023. <a href="https://arxiv.org/abs/2303.11366">arXiv:2303.11366</a> — بازخورد زبانی برای عامل‌های تصمیم‌گیر در محیط متنی.</li>
+    <li>Gou et al., <i>CRITIC: LLMs Can Self-Correct with Tool-Interactive Critiquing</i>, ICLR 2024. <a href="https://arxiv.org/abs/2305.11738">arXiv:2305.11738</a> — اهمیت بازخورد بیرونی؛ Validator نقش «ابزار» را دارد.</li>
+    <li>Huang et al., <i>Large Language Models Cannot Self-Correct Reasoning Yet</i>, ICLR 2024. <a href="https://arxiv.org/abs/2310.01798">arXiv:2310.01798</a> — خوداصلاحی بدون بازخورد بیرونی کمک نمی‌کند.</li>
+    <li>Zhang et al., <i>Small Language Models Need Strong Verifiers to Self-Correct Reasoning</i>, 2024. <a href="https://arxiv.org/abs/2404.17140">arXiv:2404.17140</a> — مدل‌های کوچک به verifier قوی نیاز دارند.</li>
+    <li>Du et al., <i>Improving Factuality and Reasoning in Language Models through Multiagent Debate</i>, ICML 2024. <a href="https://arxiv.org/abs/2305.14325">arXiv:2305.14325</a> — پایه‌ی نقد و مناظره‌ی چندعاملی.</li>
+    <li>Tam et al., <i>Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of LLMs</i>, 2024. <a href="https://arxiv.org/abs/2408.02442">arXiv:2408.02442</a> — اثر محدودیت قالب بر استدلال.</li>
+    <li>Côté et al., <i>TextWorld: A Learning Environment for Text-based Games</i>, 2018. <a href="https://arxiv.org/abs/1806.11532">arXiv:1806.11532</a>؛ Shridhar et al., <i>ALFWorld</i>, ICLR 2021. <a href="https://arxiv.org/abs/2010.03768">arXiv:2010.03768</a>.</li>
+    <li>LangGraph documentation — Graph API. <a href="https://docs.langchain.com/oss/python/langgraph/graph-api">docs.langchain.com</a>؛ Qwen2.5-1.5B-Instruct model card. <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">huggingface.co</a>؛ AvalAI docs. <a href="https://docs.avalai.ir/en/">docs.avalai.ir</a>.</li>
+  </ol>
+  <h3>استفاده از ابزارهای هوش مصنوعی</h3>
+  <p>در توسعه‌ی این پروژه از Claude (Anthropic) به‌عنوان دستیار برنامه‌نویسی و از یک گزارش Deep Research برای مرور منابع استفاده شد؛ پیوند اشتراکی گفت‌وگوها در README و فایل ضمیمه‌ی ارسال آمده است.</p>
+  <h3>اجرای پروژه</h3>
+<pre>uv sync                                   # CUDA torch; CPU: uv sync --no-group gpu --group cpu
+uv run escape-room play --system two_agent --seed 11
+uv run escape-room experiment             # 5 paired runs, local Qwen2.5-1.5B-Instruct
+uv run escape-room serve & pnpm --dir web dev   # web demo on http://localhost:3000
+docker compose up -d --build              # the same stack in containers (GPU)</pre>
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+/dist/
+*.egg-info/
+
+# Secrets
+.env
+
+# Course material (distributed by the course, not republished here)
+/HW1.pdf
+/MA_HW1.md
+/research-prompt.md
+/research-report.md
+
+# Scratch runs (the submitted experiment results under experiments/results/ ARE committed)
+/experiments/scratch/
+/submission/
+
+# Front-end
+web/node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+web/*.tsbuildinfo
+
+# Tool scratch output and local launch config
+.taste-skill/
+.claude/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Report build cache (embedded into report.html)
+report/.fonts/

@@ -1,0 +1,8 @@
+# Override for machines without an NVIDIA GPU: CPU torch and no device reservation.
+#   docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d --build
+services:
+  api:
+    build:
+      args:
+        TORCH_GROUP: cpu
+    deploy: !reset {}
