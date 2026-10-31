@@ -57,7 +57,7 @@ section { margin-bottom: 22px; }
 .cover .keys { position: absolute; left: 22px; top: 22px; opacity: .9; }
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 6px; }
 .kpi { border-radius: 10px; padding: 10px 12px; border: 1px solid var(--line); }
-.kpi b { display: block; font-size: 22px; font-weight: 900; direction: ltr; text-align: right; }
+.kpi b { display: block; font-size: 18px; white-space: nowrap; font-weight: 900; direction: ltr; text-align: right; }
 .kpi span { font-size: 12px; color: var(--soft); }
 .kpi.k1 { background: var(--brass-t); } .kpi.k2 { background: var(--blue-t); } .kpi.k3 { background: var(--verdigris-t); } .kpi.k4 { background: var(--oxblood-t); }
 
@@ -140,8 +140,8 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   <p class="lead">
     یک سیستم چندعاملی از صفر در LangGraph پیاده‌سازی شد: Producer اقدام بعدی را به‌صورت JSON پیشنهاد می‌دهد، Validator قطعی ساختار و
     قانونی بودن آن را می‌سنجد و Critic با دیدن گزارش Validator آن را نقد می‌کند. اقدام فقط در صورت «معتبر و تأییدشده» بودن اجرا می‌شود؛
-    در غیر این صورت یک فرصت اصلاح و پس از آن Fallback قاعده‌محور داریم. سیستم با Baseline (همان گراف بدون Critic) در ۵ اجرای جفتی با
-    مدل <span class="ltr">Qwen2.5-1.5B-Instruct</span> روی GPU لپ‌تاپ مقایسه شد.
+    در غیر این صورت یک فرصت اصلاح و پس از آن Fallback قاعده‌محور داریم. سیستم با Baseline (همان گراف بدون Critic) در {{ local.aggregate.pairs if local else "" }} اجرای جفتی با
+    مدل <span class="ltr">Qwen3-4B-Instruct-2507</span> مقایسه شد که به‌صورت لوکال روی GPU لپ‌تاپ اجرا می‌شود؛ Producer و Critic در هر دو سیستم همین یک مدل‌اند.
   </p>
   {% if la %}
   <div class="kpis">
@@ -301,7 +301,7 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
     پرامپت هر عامل فقط مشاهده‌ی فعلی، یک خلاصه‌ی <b>قطعی و غیر LLM</b> از دانسته‌ها (اتاق‌های دیده‌شده و inspect‌شده، کلیدهای دیده‌شده، تعداد سرنخ‌ها، درهای بازشده)
     و پنجره‌ی لغزان ۴ اقدام آخر را می‌گیرد. هر جزء این خلاصه از یک مشاهده یا اقدام اجراشده‌ی خود سیستم ساخته می‌شود، پس اطلاعات اتاق دیده‌نشده راهی به آن ندارد.
     آزمون خودکار <code>test_prompts_never_reveal_unvisited_rooms</code> همه‌ی پرامپت‌های یک اپیزود را بررسی می‌کند. پنجره‌ی لغزان و خلاصه‌ی قطعی، طول پرامپت را
-    تقریباً ثابت نگه می‌دارند و برای بودجه‌ی ۳۰ هزار توکنی ضروری‌اند؛ خلاصه‌سازی با LLM عمداً استفاده نشد چون هم توکن مصرف می‌کند و هم ممکن است توهم بسازد.
+    تقریباً ثابت نگه می‌دارند و برای بودجه‌ی توکن اپیزود ضروری‌اند؛ خلاصه‌سازی با LLM عمداً استفاده نشد چون هم توکن مصرف می‌کند و هم ممکن است توهم بسازد.
   </p>
 </section>
 
@@ -341,10 +341,10 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
     <thead><tr><th>مورد</th><th>مقدار</th></tr></thead>
     <tbody>
       <tr><td>مدل</td><td class="code">{{ m.model.model }}</td></tr>
-      <tr><td>روش اجرا</td><td>Hugging Face transformers داخل همان پردازه، <code>model.generate</code> با prefill دستیار</td></tr>
-      <tr><td>سخت‌افزار</td><td class="code">{{ m.model.gpu }} (CUDA {{ m.model.cuda }})، Intel Core i7-9750H، 32 GB RAM</td></tr>
-      <tr><td>dtype و Quantization</td><td><span class="ltr mono">{{ m.model.dtype }}</span>؛ بدون Quantization (مدل ۳٫۱ گیگابایتی کامل روی GPU جا می‌شود)</td></tr>
-      <tr><td>تنظیمات تولید</td><td class="code">temperature={{ m.config.generation.temperature }}, top_p={{ m.config.generation.top_p }}, top_k={{ m.config.generation.top_k }}, repetition_penalty={{ m.config.generation.repetition_penalty }}, max_new_tokens: producer={{ m.config.generation.max_new_tokens.producer }}, critic={{ m.config.generation.max_new_tokens.critic }}</td></tr>
+      <tr><td>روش اجرا</td><td>سرور Ollama (نسخه‌ی <span class="ltr mono">{{ m.model.ollama }}</span>، Docker) روی GPU لپ‌تاپ؛ پرامپت با قالب چت خود مدل (<span class="ltr mono">{{ m.model.tokenizer }}</span>) ساخته و در حالت <span class="ltr mono">raw</span> فرستاده می‌شود تا prefill دستیار ممکن و شمارش توکن ورودی دقیق باشد</td></tr>
+      <tr><td>سخت‌افزار</td><td class="code">{{ m.model.gpu }}, 8 GB VRAM، Intel Core i7-9750H، 32 GB RAM</td></tr>
+      <tr><td>اندازه و Quantization</td><td><span class="ltr mono">{{ m.model.parameters }}</span> پارامتر؛ وزن‌ها با <span class="ltr mono">{{ m.model.quantization }}</span> (GGUF هشت‌بیتی، تقریباً بدون افت کیفیت) تا مدل همراه با KV cache در ۸ گیگابایت VRAM جا شود؛ حالت thinking خاموش (نسخه‌ی Instruct-2507 فقط non-thinking است)</td></tr>
+      <tr><td>تنظیمات تولید</td><td class="code">temperature={{ m.config.generation.temperature }}, top_p={{ m.config.generation.top_p }}, top_k={{ m.config.generation.top_k }}, min_p={{ m.config.generation.min_p }}, repetition_penalty={{ m.config.generation.repetition_penalty }}, max_new_tokens: producer={{ m.config.generation.max_new_tokens.producer }}, critic={{ m.config.generation.max_new_tokens.critic }}, num_ctx={{ m.model.num_ctx }}</td></tr>
       <tr><td>محدودیت‌های اپیزود</td><td class="code">max_actions={{ m.config.game.max_actions }}, token_budget={{ m.config.game.token_budget }}, max_revisions={{ m.config.game.max_revisions }}, fallback_attempts={{ m.config.game.fallback_attempts }}, history_window={{ m.config.game.history_window }}</td></tr>
       <tr><td>seed</td><td><span class="ltr mono">pair seeds = {{ m.protocol.pair_seeds }}</span>؛ seed هر فراخوانی = <span class="ltr mono">sha256(pair_seed|step|role|attempt)</span></td></tr>
       <tr><td>نسخه‌ها</td><td class="code">python {{ m.python }}{% for k, v in m.libraries.items() if v %}, {{ k }} {{ v }}{% endfor %}</td></tr>
@@ -353,10 +353,11 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   </table>
   {% endif %}
   <ul>
-    <li><b>شرایط یکسان در هر جفت:</b> تنظیمات تولید، محیط، نقشه، قوانین، فرمول پاداش، سقف ۳۰ اقدام و بودجه‌ی ۳۰٬۰۰۰ توکن. بین جفت‌ها فقط seed تغییر می‌کند.</li>
+    <li><b>شرایط یکسان در هر جفت:</b> مدل، تنظیمات تولید، محیط، نقشه، قوانین، فرمول پاداش، سقف ۳۰ اقدام و بودجه‌ی توکن. بین جفت‌ها فقط seed تغییر می‌کند.</li>
+    <li><b>جدا بودن تنظیم از آزمون:</b> تنظیمات تولید با جست‌وجوی شبکه‌ای روی seedهای جداگانه انتخاب شد (بخش ۸) و seedهای جفت‌های گزارش‌شده (۷، ۱۷، …، ۹۷) نه در تنظیم و نه در هیچ آزمون توسعه‌ای اجرا نشده بودند.</li>
     <li><b>اعداد تصادفی مشترک:</b> چون seed هر فراخوانی از (جفت، گام، نقش، تلاش) ساخته می‌شود، Producer دو سیستم تا وقتی وضعیت یکسانی دارند پیشنهاد یکسانی می‌دهند و تفاوت فقط از Critic شروع می‌شود.</li>
     <li><b>ترتیب اجرا:</b> در جفت‌های فرد اول دوعاملی و در جفت‌های زوج اول Baseline اجرا شد.</li>
-    <li><b>بودجه:</b> پیش از هر فراخوانی بررسی می‌شود که <span class="ltr mono">used + prompt + max_new_tokens ≤ 30000</span> باشد؛ بنابراین بودجه هرگز رد نمی‌شود. شمارش توکن با tokenizer خود مدل و شامل قالب چت است. Fallback قاعده‌محور صفر توکن مصرف می‌کند.</li>
+    <li><b>بودجه:</b> پیش از هر فراخوانی بررسی می‌شود که <span class="ltr mono">used + prompt + max_new_tokens ≤ token_budget</span> باشد؛ بنابراین بودجه هرگز رد نمی‌شود. شمارش توکن با tokenizer خود مدل و شامل قالب چت است. Fallback قاعده‌محور صفر توکن مصرف می‌کند.</li>
     <li><b>شمارش I:</b> هر پیشنهاد Producer (اولیه یا اصلاح) که Validator رد کند، حتی اگر بعداً اصلاح شود. تلاش‌های Fallback و خروجی ناخوانای Critic جداگانه ثبت می‌شوند.</li>
   </ul>
 </section>
@@ -365,14 +366,14 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
 {% macro results_block(data, title) %}
   {% set a = data.aggregate %}
   <table>
-    <thead><tr><th>معیار</th><th class="num">Baseline</th><th class="num">دوعاملی</th><th class="num">Δ جفتی</th><th class="num">جفت‌های بیشتر برای دوعاملی</th></tr></thead>
+    <thead><tr><th>معیار</th><th class="num">Baseline</th><th class="num">دوعاملی</th><th class="num">Δ جفتی</th><th class="num">جفت‌های بیشتر برای دوعاملی</th><th class="num">p</th></tr></thead>
     <tbody>
-      <tr><td>نرخ موفقیت (رسیدن به خروج)</td><td class="num">{{ (a.systems.baseline.success_rate * 100) | round | int }}%</td><td class="num">{{ (a.systems.two_agent.success_rate * 100) | round | int }}%</td><td class="num">—</td><td class="num">—</td></tr>
-      <tr><td>موفقیت بدون هیچ اقدام Fallback</td><td class="num">{{ (a.systems.baseline.success_without_fallback_rate * 100) | round | int }}%</td><td class="num">{{ (a.systems.two_agent.success_without_fallback_rate * 100) | round | int }}%</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>نرخ موفقیت (رسیدن به خروج)</td><td class="num">{{ (a.systems.baseline.success_rate * 100) | round | int }}%</td><td class="num">{{ (a.systems.two_agent.success_rate * 100) | round | int }}%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>موفقیت بدون هیچ اقدام Fallback</td><td class="num">{{ (a.systems.baseline.success_without_fallback_rate * 100) | round | int }}%</td><td class="num">{{ (a.systems.two_agent.success_without_fallback_rate * 100) | round | int }}%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
       {% for key, label, lower, d in [("reward","امتیاز R",false,1),("actions_executed","اقدام‌های اجراشده",true,1),("clues","سرنخ‌ها",false,1),("invalid","پیشنهاد نامعتبر (I)",true,1),("invalid_rate","نرخ پیشنهاد نامعتبر",true,3),("actions_fallback","اقدام‌های Fallback",true,1),("llm_calls","فراخوانی مدل",true,1),("tokens_total","توکن (ورودی + خروجی)",true,0),("runtime_s","زمان اجرا (ثانیه)",true,1)] %}
-      <tr><td>{{ label }}</td><td class="num">{{ ms(a, "baseline", key, d) }}</td><td class="num">{{ ms(a, "two_agent", key, d) }}</td><td class="num">{{ delta(a, key, lower, d) }}</td><td class="num">{{ a.paired[key].two_agent_higher }} / {{ a.pairs }}</td></tr>
+      <tr><td>{{ label }}</td><td class="num">{{ ms(a, "baseline", key, d) }}</td><td class="num">{{ ms(a, "two_agent", key, d) }}</td><td class="num">{{ delta(a, key, lower, d) }}</td><td class="num">{{ a.paired[key].two_agent_higher }} / {{ a.pairs }}</td><td class="num">{{ a.paired[key].wilcoxon_p if a.paired[key].wilcoxon_p is not none else "—" }}</td></tr>
       {% endfor %}
-      <tr><td>نرخ تجمیعی پیشنهاد نامعتبر (کل نامعتبر ÷ کل پیشنهاد)</td><td class="num">{{ (a.systems.baseline.pooled_invalid_rate * 100) | num }}%</td><td class="num">{{ (a.systems.two_agent.pooled_invalid_rate * 100) | num }}%</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>نرخ تجمیعی پیشنهاد نامعتبر (کل نامعتبر ÷ کل پیشنهاد)</td><td class="num">{{ (a.systems.baseline.pooled_invalid_rate * 100) | num }}%</td><td class="num">{{ (a.systems.two_agent.pooled_invalid_rate * 100) | num }}%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
     </tbody>
     <caption>{{ title }}. میانگین ± انحراف معیار روی {{ a.pairs }} جفت؛ Δ = دوعاملی منهای Baseline (سبز: بهتر برای دوعاملی، قرمز: بدتر).</caption>
   </table>
@@ -397,60 +398,47 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   </table>
 {% endmacro %}
 
+<section class="major s-blue">
+  <h2><span class="n">۸</span>انتخاب مدل و تنظیم پارامترهای تولید</h2>
+  {% include "analysis_model.html.j2" ignore missing %}
+  {% if tuning %}
+  <table class="raw">
+    <thead><tr><th class="num">temperature</th><th class="num">top_p</th><th class="num">میانگین R (هر دو سیستم)</th><th class="num">R دوعاملی</th><th class="num">R Baseline</th><th class="num">خروج دوعاملی</th><th class="num">خروج Baseline</th><th class="num">نامعتبر دوعاملی</th><th class="num">نامعتبر Baseline</th></tr></thead>
+    <tbody>
+    {% for r in tuning %}
+      <tr{% if r.chosen %} class="two"{% endif %}><td class="num">{% if r.chosen %}✓ {% endif %}{{ r.temperature }}</td><td class="num">{{ r.top_p }}</td><td class="num"><b>{{ r.mean_reward | num }}</b></td><td class="num">{{ r.two_agent_reward | num }}</td><td class="num">{{ r.baseline_reward | num }}</td>
+        <td class="num">{{ (r.two_agent_success * 100) | round | int }}%</td><td class="num">{{ (r.baseline_success * 100) | round | int }}%</td>
+        <td class="num">{{ (r.two_agent_invalid_rate * 100) | num }}%</td><td class="num">{{ (r.baseline_invalid_rate * 100) | num }}%</td></tr>
+    {% endfor %}
+    </tbody>
+    <caption>جست‌وجوی شبکه‌ای روی seedهای تنظیم ({{ tuning_seeds | join("، ") }})، هر تنظیم با هر دو سیستم. معیار انتخاب میانگین امتیاز هر دو سیستم است تا انتخاب به نفع یکی از آن‌ها نباشد.</caption>
+  </table>
+  {% endif %}
+</section>
+
 {% if local %}
 <section class="major s-ver">
-  <h2><span class="n">۸</span>نتایج: Baseline در برابر سیستم دوعاملی</h2>
-  <p class="lead">مدل <span class="ltr">Qwen2.5-1.5B-Instruct</span>، اجرای لوکال روی GPU، {{ local.aggregate.pairs }} اجرای جفتی.</p>
+  <h2><span class="n">۹</span>نتایج: Baseline در برابر سیستم دوعاملی</h2>
+  <p class="lead">مدل <span class="ltr">Qwen3-4B-Instruct-2507</span> (Q8_0)، اجرای لوکال روی GPU با Ollama، {{ local.aggregate.pairs }} اجرای جفتی.</p>
   {{ results_block(local, "جدول ۱ — نتایج اصلی") }}
-  <div class="callout">با n = ۵ جفت، کوچک‌ترین p-value دوطرفه‌ی آزمون Wilcoxon برابر <span class="ltr">2/2⁵ = 0.0625</span> است؛ بنابراین هیچ تفاوتی در سطح ۰٫۰۵ قابل ادعا نیست و نتایج به‌صورت توصیفی (اندازه و جهت تفاضل‌های جفتی) تفسیر می‌شوند.</div>
+  <div class="callout">ستون p: آزمون رتبه‌ای علامت‌دار Wilcoxon، دقیق و دوطرفه، روی تفاضل‌های جفتی (جفت‌های با تفاضل صفر کنار گذاشته می‌شوند). با ۵ جفت کوچک‌ترین p ممکن
+    <span class="ltr">2/2⁵ = 0.0625</span> است و هیچ تفاوتی در سطح ۰٫۰۵ قابل ادعا نیست؛ برای همین ارزیابی نهایی با {{ local.aggregate.pairs }} جفت اجرا شد.</div>
 </section>
 {% endif %}
 
 <!-- ============================================================ 9. analysis -->
 <section class="major s-ox">
-  <h2><span class="n">۹</span>تحلیل نتایج، خطاهای مهم و الگوهای شکست</h2>
+  <h2><span class="n">۱۰</span>تحلیل نتایج، خطاهای مهم و الگوهای شکست</h2>
   {% if local %}
   <table>
-    <thead><tr><th>الگو (مجموع ۵ اپیزود)</th><th class="num">Baseline</th><th class="num">دوعاملی</th></tr></thead>
+    <thead><tr><th>الگو (مجموع {{ local.aggregate.pairs }} اپیزود هر سیستم)</th><th class="num">Baseline</th><th class="num">دوعاملی</th></tr></thead>
     <tbody>{% for f in local.failures %}<tr><td>{{ f.label }}</td><td class="num">{{ f.baseline }}</td><td class="num">{{ f.two_agent }}</td></tr>{% endfor %}</tbody>
-  </table>
-  {% endif %}
-  {% if pilot and local %}
-  <h3>اجرای آزمایشی (pilot) و هزینه‌ی توکن Critic</h3>
-  <table>
-    <thead><tr><th>اجرا</th><th class="num">موفقیت</th><th class="num">R میانگین</th><th class="num">اقدام</th><th class="num">توکن به‌ازای هر اقدام</th><th>علت پایان (۵ اپیزود)</th></tr></thead>
-    <tbody>
-    {% for label, data, system in [("pilot — دوعاملی (Critic حدود ۶۵۰ توکن)", pilot, "two_agent"), ("pilot — Baseline", pilot, "baseline"), ("نهایی — دوعاملی (Critic حدود ۳۵۰ توکن)", local, "two_agent"), ("نهایی — Baseline", local, "baseline")] %}
-      {% set st = data.aggregate.systems[system] %}
-      <tr class="{{ 'two' if system == 'two_agent' else 'base' }}"><td>{{ label }}</td><td class="num">{{ (st.success_rate * 100) | round | int }}%</td><td class="num">{{ st.reward.mean | num }}</td><td class="num">{{ st.actions_executed.mean | num }}</td>
-        <td class="num">{{ (st.tokens_total.mean / st.actions_executed.mean) | round | int }}</td>
-        <td class="code">{% for reason, items in data.summaries | selectattr("system", "equalto", system) | groupby("end_reason") %}{{ reason }}×{{ items | length }}{{ ", " if not loop.last }}{% endfor %}</td></tr>
-    {% endfor %}
-    </tbody>
-    <caption>تنها تفاوت pilot و اجرای نهایی، پرامپت Critic است (DECISIONS D16)؛ پرامپت Producer یکسان است و اپیزودهای Baseline دقیقاً تکرار شدند.</caption>
   </table>
   {% endif %}
   {% include "analysis_main.html.j2" ignore missing %}
 </section>
 
-{% if api %}
-<section class="major s-blue">
-  <h2><span class="n">۱۰</span>آزمایش تکمیلی با API (<span class="ltr">gpt-4o-mini</span> از طریق AvalAI)</h2>
-  <p>
-    برای سنجش اثر Critic وقتی مدل قوی‌تر است، همان پروتکل با <span class="ltr">gpt-4o-mini</span> از طریق AvalAI اجرا شد. AvalAI مدل
-    <span class="ltr">Qwen2.5-1.5B</span> را ارائه نمی‌کند، پس این بخش تکمیلی است و در نتیجه‌گیری اصلی وارد نمی‌شود. در API، به‌جای prefill از JSON mode
-    استفاده شد و <span class="ltr mono">top_k</span> و <span class="ltr mono">repetition_penalty</span> جزو Chat Completions نیستند؛ توکن‌ها از فیلد <span class="ltr mono">usage</span> پاسخ‌ها شمرده شدند.
-  </p>
-  {{ results_block(api, "جدول ۲ — نتایج تکمیلی API") }}
-  {% if api.failures %}
-  <table>
-    <thead><tr><th>الگو (مجموع ۵ اپیزود)</th><th class="num">Baseline</th><th class="num">دوعاملی</th></tr></thead>
-    <tbody>{% for f in api.failures %}<tr><td>{{ f.label }}</td><td class="num">{{ f.baseline }}</td><td class="num">{{ f.two_agent }}</td></tr>{% endfor %}</tbody>
-  </table>
-  {% endif %}
-  {% include "analysis_api.html.j2" ignore missing %}
-</section>
-{% endif %}
+
 
 <!-- ============================================================ 11. limitations + references -->
 <section class="major s-ink">
@@ -466,7 +454,7 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
     <li>Du et al., <i>Improving Factuality and Reasoning in Language Models through Multiagent Debate</i>, ICML 2024. <a href="https://arxiv.org/abs/2305.14325">arXiv:2305.14325</a> — پایه‌ی نقد و مناظره‌ی چندعاملی.</li>
     <li>Tam et al., <i>Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of LLMs</i>, 2024. <a href="https://arxiv.org/abs/2408.02442">arXiv:2408.02442</a> — اثر محدودیت قالب بر استدلال.</li>
     <li>Côté et al., <i>TextWorld: A Learning Environment for Text-based Games</i>, 2018. <a href="https://arxiv.org/abs/1806.11532">arXiv:1806.11532</a>؛ Shridhar et al., <i>ALFWorld</i>, ICLR 2021. <a href="https://arxiv.org/abs/2010.03768">arXiv:2010.03768</a>.</li>
-    <li>LangGraph documentation — Graph API. <a href="https://docs.langchain.com/oss/python/langgraph/graph-api">docs.langchain.com</a>؛ Qwen2.5-1.5B-Instruct model card. <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">huggingface.co</a>؛ AvalAI docs. <a href="https://docs.avalai.ir/en/">docs.avalai.ir</a>.</li>
+    <li>LangGraph documentation — Graph API. <a href="https://docs.langchain.com/oss/python/langgraph/graph-api">docs.langchain.com</a>؛ Qwen3-4B-Instruct-2507 model card. <a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">huggingface.co</a>؛ AvalAI docs. <a href="https://docs.avalai.ir/en/">docs.avalai.ir</a>.</li>
   </ol>
   <h3>استفاده از ابزارهای هوش مصنوعی (Deep Research)</h3>
   <p>پیش از پیاده‌سازی، برای مرور منابع، نسخه‌ی کتابخانه‌ها و گزینه‌های طراحی یک Deep Research انجام شد. پرامپت آن و گزارش حاصل بدون تغییر ضمیمه شده‌اند:
@@ -474,7 +462,9 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   <h3>اجرای پروژه</h3>
 <pre>uv sync                                   # CUDA torch; CPU: uv sync --no-group gpu --group cpu
 uv run escape-room play --system two_agent --seed 11
-uv run escape-room experiment             # 5 paired runs, local Qwen2.5-1.5B-Instruct
+docker compose up -d ollama               # local Qwen3-4B-Instruct-2507 server on the GPU
+uv run escape-room tune                   # grid search on the tuning seeds
+uv run escape-room experiment             # 5 paired runs
 uv run escape-room serve & pnpm --dir web dev   # web demo on http://localhost:3000
 docker compose up -d --build              # the same stack in containers (GPU)</pre>
 </section>

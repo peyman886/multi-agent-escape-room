@@ -1,4 +1,4 @@
-"""Remote inference through any OpenAI-compatible Chat Completions endpoint (AvalAI by default).
+"""Remote inference through any OpenAI-compatible Chat Completions endpoint (optional provider).
 
 Chat APIs cannot continue a prefilled assistant turn, so JSON mode replaces the prefill. Token counts come
 from the ``usage`` block of each response.

@@ -59,3 +59,8 @@ The checklist is ordered by dependency. Tick an item only when it is done **and*
   Critic suggests `inspect` in 87/105 rejections. API runs regenerated with the final Critic (both 5/5).
 - 2026-10-31 — Report (HTML + PDF, 19 pages) built from the results; Docker images built, GPU visible in the api container.
 - 2026-10-31 — Demo recorded (demo.mp4, 2:28, live GPU episode + replay + results); submission zip built and verified.
+- 2026-11-01 — Switched both agents to Qwen3-4B-Instruct-2507 (Ollama, Q8_0) per the course staff (D17); budget 60k
+  for both systems (D20); prompt roles separated (D18); sampling tuned on seeds 101/202/303 (D19).
+- 2026-11-01 — Development fixes on the tuning seeds, one reverted (D21). Final evaluation, 10 fresh pairs (seeds 7–97):
+  two-agent 10/10 escapes, R 114.5; baseline 0/10, R −115 (Wilcoxon p = 0.002). Tuning grid: 18/18 vs 4/18.
+- 2026-11-01 — Report, web app, docs, README and demo regenerated from the new results.

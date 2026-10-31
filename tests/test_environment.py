@@ -106,3 +106,11 @@ def test_collected_key_leaves_the_room_and_enters_the_inventory() -> None:
         act(env, a)
     obs = env.observe()
     assert obs.inventory == ["brass_key"] and [o.id for o in obs.objects] == ["clue_library"]
+
+
+def test_exact_wilcoxon() -> None:
+    from escape_room.metrics import wilcoxon_p
+
+    assert wilcoxon_p([1, 2, 3, 4, 5]) == 0.0625  # the smallest two-sided p with five pairs
+    assert wilcoxon_p([3] * 10) == round(2 / 2**10, 4)
+    assert wilcoxon_p([0, 0]) is None

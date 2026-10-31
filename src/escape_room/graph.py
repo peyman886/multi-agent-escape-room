@@ -29,7 +29,7 @@ from escape_room.fallback_policy import FallbackPolicy
 from escape_room.llm import BudgetExhaustedError, call_seed
 from escape_room.memory import VisibleMemory
 from escape_room.producer import Producer
-from escape_room.prompts import AgentContext, Feedback, RecentAction
+from escape_room.prompts import AgentContext, Feedback, PastAction
 from escape_room.recorder import EpisodeRecorder
 from escape_room.validator import ValidationReport, Validator
 
@@ -262,12 +262,13 @@ class CycleNodes:
     # ------------------------------------------------------------------ helpers
 
     def _context(self, state: EpisodeState) -> AgentContext:
-        window = self.s.game.history_window
-        recent = state["history"][-window:] if window else []
         return AgentContext(
             observation=state["observation"],
             memory=state["memory"],
-            recent=tuple(RecentAction(t["step"], t["action_text"], t["message"]) for t in recent),
+            history=tuple(
+                PastAction(t["step"], t["action_text"], t["message"], t["observation"]["location"])
+                for t in state["history"]
+            ),
             step=state["step"],
         )
 

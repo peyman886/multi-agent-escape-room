@@ -38,6 +38,7 @@ class GenerationConfig(_Strict):
     temperature: float = Field(0.3, ge=0)
     top_p: float = Field(0.8, gt=0, le=1)
     top_k: int = Field(20, ge=0)
+    min_p: float = Field(0.0, ge=0, le=1)
     repetition_penalty: float = Field(1.0, gt=0)
     max_new_tokens: MaxNewTokens = MaxNewTokens()
 
@@ -49,6 +50,14 @@ class TransformersProvider(_Strict):
     device: Literal["auto", "cuda", "cpu"] = "auto"
 
 
+class OllamaProvider(_Strict):
+    kind: Literal["ollama"]
+    model: str  # Ollama tag
+    tokenizer: str  # Hugging Face id of the same model: its chat template renders and counts the prompt
+    base_url: str = "http://localhost:11434"  # OLLAMA_BASE_URL overrides it (e.g. inside Docker)
+    num_ctx: int = Field(4096, gt=0)
+
+
 class OpenAIProvider(_Strict):
     kind: Literal["openai"]
     model: str
@@ -57,7 +66,9 @@ class OpenAIProvider(_Strict):
     json_mode: bool = True
 
 
-ProviderConfig = Annotated[TransformersProvider | OpenAIProvider, Field(discriminator="kind")]
+ProviderConfig = Annotated[
+    TransformersProvider | OllamaProvider | OpenAIProvider, Field(discriminator="kind")
+]
 
 
 class ExperimentConfig(_Strict):
@@ -66,11 +77,19 @@ class ExperimentConfig(_Strict):
     results_dir: str = "experiments/results"
 
 
+class TuningConfig(_Strict):
+    """Grid search over sampling settings, on seeds kept apart from the reported pairs."""
+
+    seeds: list[int] = Field(min_length=1)
+    grid: dict[Literal["temperature", "top_p", "top_k", "min_p"], list[float]]
+
+
 class AppConfig(_Strict):
     game: GameConfig
     generation: GenerationConfig
     providers: dict[str, ProviderConfig]
     experiment: ExperimentConfig
+    tuning: TuningConfig | None = None
 
     def provider(self, name: str | None = None) -> tuple[str, ProviderConfig]:
         key = name or self.experiment.default_provider

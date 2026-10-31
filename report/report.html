@@ -57,7 +57,7 @@ section { margin-bottom: 22px; }
 .cover .keys { position: absolute; left: 22px; top: 22px; opacity: .9; }
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 6px; }
 .kpi { border-radius: 10px; padding: 10px 12px; border: 1px solid var(--line); }
-.kpi b { display: block; font-size: 22px; font-weight: 900; direction: ltr; text-align: right; }
+.kpi b { display: block; font-size: 18px; white-space: nowrap; font-weight: 900; direction: ltr; text-align: right; }
 .kpi span { font-size: 12px; color: var(--soft); }
 .kpi.k1 { background: var(--brass-t); } .kpi.k2 { background: var(--blue-t); } .kpi.k3 { background: var(--verdigris-t); } .kpi.k4 { background: var(--oxblood-t); }
 
@@ -134,22 +134,23 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   <p class="lead">
     یک سیستم چندعاملی از صفر در LangGraph پیاده‌سازی شد: Producer اقدام بعدی را به‌صورت JSON پیشنهاد می‌دهد، Validator قطعی ساختار و
     قانونی بودن آن را می‌سنجد و Critic با دیدن گزارش Validator آن را نقد می‌کند. اقدام فقط در صورت «معتبر و تأییدشده» بودن اجرا می‌شود؛
-    در غیر این صورت یک فرصت اصلاح و پس از آن Fallback قاعده‌محور داریم. سیستم با Baseline (همان گراف بدون Critic) در ۵ اجرای جفتی با
-    مدل <span class="ltr">Qwen2.5-1.5B-Instruct</span> روی GPU لپ‌تاپ مقایسه شد.
+    در غیر این صورت یک فرصت اصلاح و پس از آن Fallback قاعده‌محور داریم. سیستم با Baseline (همان گراف بدون Critic) در 10 اجرای جفتی با
+    مدل <span class="ltr">Qwen3-4B-Instruct-2507</span> مقایسه شد که به‌صورت لوکال روی GPU لپ‌تاپ اجرا می‌شود؛ Producer و Critic در هر دو سیستم همین یک مدل‌اند.
   </p>
   
   <div class="kpis">
-    <div class="kpi k1"><b>0% / 40%</b><span>نرخ موفقیت دوعاملی / Baseline</span></div>
-    <div class="kpi k2"><b>-32.0 / -54.0</b><span>میانگین امتیاز R</span></div>
-    <div class="kpi k3"><b>25.2% / 57.7%</b><span>نرخ پیشنهاد نامعتبر</span></div>
-    <div class="kpi k4"><b>29.7k / 23.5k</b><span>میانگین توکن هر اپیزود</span></div>
+    <div class="kpi k1"><b>100% / 0%</b><span>نرخ موفقیت دوعاملی / Baseline</span></div>
+    <div class="kpi k2"><b>114.5 / -115.0</b><span>میانگین امتیاز R</span></div>
+    <div class="kpi k3"><b>22.8% / 45.5%</b><span>نرخ پیشنهاد نامعتبر</span></div>
+    <div class="kpi k4"><b>32.6k / 36.9k</b><span>میانگین توکن هر اپیزود</span></div>
   </div>
   
   <p>
-  <b>نتیجه‌ی اصلی:</b> با <span class="ltr">Qwen2.5-1.5B</span>، چرخه‌ی نقد و اصلاح نرخ پیشنهاد نامعتبر را از <span class="ltr">57.7%</span> به <span class="ltr">25.2%</span> رساند و امتیاز را پایدارتر کرد،
-  ولی سیستم دوعاملی در هیچ اپیزودی به خروج نرسید: هزینه‌ی تقریباً دوبرابری توکن زیر بودجه‌ی برابر ۳۰ هزار توکن، همه‌ی اپیزودها را پس از ۱۶ تا ۱۸ اقدام متوقف کرد. Critic کوچک یا همه‌چیز را تأیید
-  می‌کند (اجرای آزمایشی) یا بیش از حد رد می‌کند و تقریباً همیشه «inspect» پیشنهاد می‌دهد (اجرای نهایی)؛ بخش مفید چرخه، بازخورد قطعی Validator است. با مدل قوی‌تر (<span class="ltr">gpt-4o-mini</span>) هر دو سیستم
-  همیشه موفق‌اند و امتیاز برابر دارند، در حالی که دوعاملی حدود دو برابر توکن مصرف می‌کند.
+  <b>نتیجه‌ی اصلی:</b> با <span class="ltr">Qwen3-4B-Instruct-2507</span> برای هر دو عامل، سیستم دوعاملی در هر ۱۰ جفت ارزیابی به خروج رسید
+  (میانگین امتیاز <span class="ltr">114.5</span>، همه‌ی ۴ سرنخ، ۱۷ اقدام) و Baseline در هیچ‌کدام نرسید. تفاوت در هر ۱۰ جفت به یک جهت است
+  (آزمون دقیق Wilcoxon، <span class="ltr">p = 0.002</span>) و در جست‌وجوی شبکه‌ای روی seedهای جداگانه هم تکرار شد: ۱۸ از ۱۸ اپیزود دوعاملی در برابر ۴ از ۱۸ اپیزود Baseline.
+  سازوکار روشن است: Producer در Baseline جلوی در قفل آشپزخانه گیر می‌کند، پیشنهاد غیرقانونی‌اش را با یک <code>inspect</code> قانونی ولی بی‌فایده «اصلاح» می‌کند و همین را تا سقف ۳۰ اقدام تکرار
+  می‌کند؛ Validator این را نمی‌بیند چون اقدام قانونی است. Critic همین اقدام را «اتلاف» تشخیص می‌دهد، رد می‌کند و چرخه را به سمت پیشرفت برمی‌گرداند.
 </p>
 </section>
 
@@ -349,7 +350,7 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
     پرامپت هر عامل فقط مشاهده‌ی فعلی، یک خلاصه‌ی <b>قطعی و غیر LLM</b> از دانسته‌ها (اتاق‌های دیده‌شده و inspect‌شده، کلیدهای دیده‌شده، تعداد سرنخ‌ها، درهای بازشده)
     و پنجره‌ی لغزان ۴ اقدام آخر را می‌گیرد. هر جزء این خلاصه از یک مشاهده یا اقدام اجراشده‌ی خود سیستم ساخته می‌شود، پس اطلاعات اتاق دیده‌نشده راهی به آن ندارد.
     آزمون خودکار <code>test_prompts_never_reveal_unvisited_rooms</code> همه‌ی پرامپت‌های یک اپیزود را بررسی می‌کند. پنجره‌ی لغزان و خلاصه‌ی قطعی، طول پرامپت را
-    تقریباً ثابت نگه می‌دارند و برای بودجه‌ی ۳۰ هزار توکنی ضروری‌اند؛ خلاصه‌سازی با LLM عمداً استفاده نشد چون هم توکن مصرف می‌کند و هم ممکن است توهم بسازد.
+    تقریباً ثابت نگه می‌دارند و برای بودجه‌ی توکن اپیزود ضروری‌اند؛ خلاصه‌سازی با LLM عمداً استفاده نشد چون هم توکن مصرف می‌کند و هم ممکن است توهم بسازد.
   </p>
 </section>
 
@@ -362,10 +363,23 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   <div class="cycle">
     <h4>نمونه‌ی 1:
       رد شدن پیشنهاد و اصلاح موفق
-      <span class="small">— <span class="ltr">qwen2.5-1.5b-local</span>، جفت 1، اقدام 6</span></h4>
+      <span class="small">— <span class="ltr">qwen3-4b-ollama</span>، جفت 2، اقدام 11</span></h4>
     
       
-      <div class="ev p"><div class="who">Producer (پیشنهاد اولیه)<small>542 + 8 tok</small></div><pre>{&#34;action&#34;: &#34;inspect&#34;, &#34;parameters&#34;: {}}</pre></div>
+      <div class="ev p"><div class="who">Producer (پیشنهاد اولیه)<small>663 + 21 tok</small></div><pre>{&#34;action&#34;: &#34;use&#34;, &#34;parameters&#34;: {&#34;object_id&#34;: &#34;silver_key&#34;, &#34;target_id&#34;: &#34;east&#34;}}</pre></div>
+      
+    
+      
+      <div class="ev v"><div class="who">Validator</div><span class="ltr mono">E_NOT_IN_INVENTORY: You do not carry silver_key; pick it up first.</span></div>
+      
+    
+      
+      <div class="ev c"><div class="who">Critic — رد<small>846 + 53 tok</small></div>
+        <pre>{&#34;issue&#34;: &#34;invalid action: key not in inventory&#34;, &#34;reason&#34;: &#34;The silver_key is visible in the room but not in inventory, so it must be picked up before it can be used.&#34;, &#34;suggestion&#34;: &#34;use silver_key inventory&#34;, &#34;approved&#34;: false}</pre></div>
+      
+    
+      
+      <div class="ev p"><div class="who">Producer (اصلاح)<small>765 + 21 tok</small></div><pre>{&#34;action&#34;: &#34;use&#34;, &#34;parameters&#34;: {&#34;object_id&#34;: &#34;silver_key&#34;, &#34;target_id&#34;: &#34;inventory&#34;}}</pre></div>
       
     
       
@@ -373,63 +387,54 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
       
     
       
-      <div class="ev c"><div class="who">Critic — رد<small>386 + 28 tok</small></div>
-        <pre>{&#34;issue&#34;: &#34;already_inspected&#34;, &#34;reason&#34;: &#34;already_inspected&#34;, &#34;suggestion&#34;: &#34;inspect central_hall&#34;, &#34;approved&#34;: false}</pre></div>
+      <div class="ev c"><div class="who">Critic — تأیید<small>827 + 52 tok</small></div>
+        <pre>{&#34;issue&#34;: &#34;&#34;, &#34;reason&#34;: &#34;Picking up the silver key in the study advances the agent toward unlocking the east door to storage, which is a necessary step toward reaching the gallery and exit.&#34;, &#34;suggestion&#34;: &#34;&#34;, &#34;approved&#34;: true}</pre></div>
       
     
-      
-      <div class="ev p"><div class="who">Producer (اصلاح)<small>587 + 8 tok</small></div><pre>{&#34;action&#34;: &#34;inspect&#34;, &#34;parameters&#34;: {}}</pre></div>
-      
-    
-      
-      <div class="ev v"><div class="who">Validator</div>معتبر</div>
-      
-    
-      
-      <div class="ev c"><div class="who">Critic — تأیید<small>386 + 19 tok</small></div>
-        <pre>{&#34;issue&#34;: &#34;&#34;, &#34;reason&#34;: &#34;empty&#34;, &#34;suggestion&#34;: &#34;&#34;, &#34;approved&#34;: true}</pre></div>
-      
-    
-    <div class="ev x"><div class="who">اجرا (پس از اصلاح)</div><span class="ltr mono">inspect</span> — <span class="ltr">A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.</span></div>
+    <div class="ev x"><div class="who">اجرا (پس از اصلاح)</div><span class="ltr mono">use silver_key -&gt; inventory</span> — <span class="ltr">You pick up the silver_key.</span></div>
   </div>
   
   
   <div class="cycle">
     <h4>نمونه‌ی 2:
       رد شدن پیشنهاد و اصلاح، و ورود Fallback
-      <span class="small">— <span class="ltr">qwen2.5-1.5b-local</span>، جفت 1، اقدام 4</span></h4>
+      <span class="small">— <span class="ltr">qwen3-4b-ollama</span>، جفت 1، اقدام 6</span></h4>
     
       
-      <div class="ev p"><div class="who">Producer (پیشنهاد اولیه)<small>504 + 22 tok</small></div><pre>{&#34;action&#34;: &#34;use&#34;, &#34;parameters&#34;: {&#34;object_id&#34;: &#34;brass_key&#34;, &#34;target_id&#34;: &#34;gallery&#34;}}</pre></div>
-      
-    
-      
-      <div class="ev v"><div class="who">Validator</div><span class="ltr mono">E_NOT_IN_INVENTORY: You do not carry brass_key; pick it up first.</span></div>
+      <div class="ev p"><div class="who">Producer (پیشنهاد اولیه)<small>599 + 12 tok</small></div><pre>{&#34;action&#34;: &#34;move&#34;, &#34;parameters&#34;: {&#34;direction&#34;: &#34;north&#34;}}</pre></div>
       
     
       
-      <div class="ev c"><div class="who">Critic — رد<small>414 + 47 tok</small></div>
-        <pre>{&#34;issue&#34;: &#34;E_NOT_IN_INVENTORY&#34;, &#34;reason&#34;: &#34;E_NOT_IN_INVENTORY: You do not carry brass_key; pick it up first.&#34;, &#34;suggestion&#34;: &#34;use brass_key inventory | move north&#34;, &#34;approved&#34;: false}</pre></div>
+      <div class="ev v"><div class="who">Validator</div><span class="ltr mono">E_LOCKED: The north door is locked; it needs the brass_key.</span></div>
       
     
       
-      <div class="ev p"><div class="who">Producer (اصلاح)<small>601 + 22 tok</small></div><pre>{&#34;action&#34;: &#34;use&#34;, &#34;parameters&#34;: {&#34;object_id&#34;: &#34;brass_key&#34;, &#34;target_id&#34;: &#34;inventory&#34;}}</pre></div>
+      <div class="ev c"><div class="who">Critic — رد<small>775 + 50 tok</small></div>
+        <pre>{&#34;issue&#34;: &#34;invalid&#34;, &#34;reason&#34;: &#34;The north door to the gallery is locked and requires the brass_key, which has not been obtained.&#34;, &#34;suggestion&#34;: &#34;inspect kitchen to discover if any hidden key or clue is available&#34;, &#34;approved&#34;: false}</pre></div>
       
     
       
-      <div class="ev v"><div class="who">Validator</div><span class="ltr mono">E_NOT_VISIBLE: There is no visible object called brass_key here.</span></div>
+      <div class="ev p"><div class="who">Producer (اصلاح)<small>687 + 8 tok</small></div><pre>{&#34;action&#34;: &#34;inspect&#34;, &#34;parameters&#34;: {}}</pre></div>
       
     
       
-      <div class="ev c"><div class="who">Critic — رد<small>410 + 38 tok</small></div>
-        <pre>{&#34;issue&#34;: &#34;E_NOT_VISIBLE&#34;, &#34;reason&#34;: &#34;E_NOT_VISIBLE: There is no visible object called brass_key here.&#34;, &#34;suggestion&#34;: &#34;inspect central_hall&#34;, &#34;approved&#34;: false}</pre></div>
+      <div class="ev v"><div class="who">Validator</div>معتبر</div>
       
     
       
-      <div class="ev f"><div class="who">Fallback — تلاش 1 (critic_suggestion)</div><span class="ltr mono">{&#34;action&#34;: &#34;inspect&#34;, &#34;parameters&#34;: {}} → valid</span></div>
+      <div class="ev c"><div class="who">Critic — رد<small>754 + 47 tok</small></div>
+        <pre>{&#34;issue&#34;: &#34;waste&#34;, &#34;reason&#34;: &#34;The kitchen has already been inspected and its clue has been discovered, so re-inspecting provides no new information and wastes an action.&#34;, &#34;suggestion&#34;: &#34;move north&#34;, &#34;approved&#34;: false}</pre></div>
       
     
-    <div class="ev x"><div class="who">اجرا (Fallback)</div><span class="ltr mono">inspect</span> — <span class="ltr">An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: &#39;The gallery leads outside.&#39;.</span></div>
+      
+      <div class="ev f"><div class="who">Fallback — تلاش 1 (critic_suggestion)</div><span class="ltr mono">{&#34;action&#34;: &#34;move&#34;, &#34;parameters&#34;: {&#34;direction&#34;: &#34;north&#34;}} → E_LOCKED</span></div>
+      
+    
+      
+      <div class="ev f"><div class="who">Fallback — تلاش 2 (planner)</div><span class="ltr mono">{&#34;action&#34;: &#34;move&#34;, &#34;parameters&#34;: {&#34;direction&#34;: &#34;west&#34;}} → valid</span></div>
+      
+    
+    <div class="ev x"><div class="who">اجرا (Fallback)</div><span class="ltr mono">move west</span> — <span class="ltr">You walk west into the central_hall.</span></div>
   </div>
   
   
@@ -442,23 +447,24 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   <table>
     <thead><tr><th>مورد</th><th>مقدار</th></tr></thead>
     <tbody>
-      <tr><td>مدل</td><td class="code">Qwen/Qwen2.5-1.5B-Instruct</td></tr>
-      <tr><td>روش اجرا</td><td>Hugging Face transformers داخل همان پردازه، <code>model.generate</code> با prefill دستیار</td></tr>
-      <tr><td>سخت‌افزار</td><td class="code">NVIDIA GeForce RTX 2080 with Max-Q Design (CUDA 12.6)، Intel Core i7-9750H، 32 GB RAM</td></tr>
-      <tr><td>dtype و Quantization</td><td><span class="ltr mono">float16</span>؛ بدون Quantization (مدل ۳٫۱ گیگابایتی کامل روی GPU جا می‌شود)</td></tr>
-      <tr><td>تنظیمات تولید</td><td class="code">temperature=0.3, top_p=0.8, top_k=20, repetition_penalty=1.0, max_new_tokens: producer=64, critic=128</td></tr>
-      <tr><td>محدودیت‌های اپیزود</td><td class="code">max_actions=30, token_budget=30000, max_revisions=1, fallback_attempts=3, history_window=4</td></tr>
-      <tr><td>seed</td><td><span class="ltr mono">pair seeds = [11, 22, 33, 44, 55]</span>؛ seed هر فراخوانی = <span class="ltr mono">sha256(pair_seed|step|role|attempt)</span></td></tr>
+      <tr><td>مدل</td><td class="code">qwen3:4b-instruct-2507-q8_0</td></tr>
+      <tr><td>روش اجرا</td><td>سرور Ollama (نسخه‌ی <span class="ltr mono">0.40.11</span>، Docker) روی GPU لپ‌تاپ؛ پرامپت با قالب چت خود مدل (<span class="ltr mono">Qwen/Qwen3-4B-Instruct-2507</span>) ساخته و در حالت <span class="ltr mono">raw</span> فرستاده می‌شود تا prefill دستیار ممکن و شمارش توکن ورودی دقیق باشد</td></tr>
+      <tr><td>سخت‌افزار</td><td class="code">NVIDIA GeForce RTX 2080 with Max-Q Design, 8 GB VRAM، Intel Core i7-9750H، 32 GB RAM</td></tr>
+      <tr><td>اندازه و Quantization</td><td><span class="ltr mono">4.0B</span> پارامتر؛ وزن‌ها با <span class="ltr mono">Q8_0</span> (GGUF هشت‌بیتی، تقریباً بدون افت کیفیت) تا مدل همراه با KV cache در ۸ گیگابایت VRAM جا شود؛ حالت thinking خاموش (نسخه‌ی Instruct-2507 فقط non-thinking است)</td></tr>
+      <tr><td>تنظیمات تولید</td><td class="code">temperature=0.7, top_p=0.8, top_k=20, min_p=0.0, repetition_penalty=1.0, max_new_tokens: producer=64, critic=160, num_ctx=4096</td></tr>
+      <tr><td>محدودیت‌های اپیزود</td><td class="code">max_actions=30, token_budget=60000, max_revisions=1, fallback_attempts=3, history_window=4</td></tr>
+      <tr><td>seed</td><td><span class="ltr mono">pair seeds = [7, 17, 27, 37, 47, 57, 67, 77, 87, 97]</span>؛ seed هر فراخوانی = <span class="ltr mono">sha256(pair_seed|step|role|attempt)</span></td></tr>
       <tr><td>نسخه‌ها</td><td class="code">python 3.12.15, langgraph 1.2.19, langchain-core 1.7.3, pydantic 2.14.2, openai 3.42.0, torch 2.14.1+cu126, transformers 5.22.1, tokenizers 0.23.3</td></tr>
       <tr><td>سیستم‌عامل</td><td class="code">Windows-11-10.0.26300-SP0</td></tr>
     </tbody>
   </table>
   
   <ul>
-    <li><b>شرایط یکسان در هر جفت:</b> تنظیمات تولید، محیط، نقشه، قوانین، فرمول پاداش، سقف ۳۰ اقدام و بودجه‌ی ۳۰٬۰۰۰ توکن. بین جفت‌ها فقط seed تغییر می‌کند.</li>
+    <li><b>شرایط یکسان در هر جفت:</b> مدل، تنظیمات تولید، محیط، نقشه، قوانین، فرمول پاداش، سقف ۳۰ اقدام و بودجه‌ی توکن. بین جفت‌ها فقط seed تغییر می‌کند.</li>
+    <li><b>جدا بودن تنظیم از آزمون:</b> تنظیمات تولید با جست‌وجوی شبکه‌ای روی seedهای جداگانه انتخاب شد (بخش ۸) و seedهای جفت‌های گزارش‌شده (۷، ۱۷، …، ۹۷) نه در تنظیم و نه در هیچ آزمون توسعه‌ای اجرا نشده بودند.</li>
     <li><b>اعداد تصادفی مشترک:</b> چون seed هر فراخوانی از (جفت، گام، نقش، تلاش) ساخته می‌شود، Producer دو سیستم تا وقتی وضعیت یکسانی دارند پیشنهاد یکسانی می‌دهند و تفاوت فقط از Critic شروع می‌شود.</li>
     <li><b>ترتیب اجرا:</b> در جفت‌های فرد اول دوعاملی و در جفت‌های زوج اول Baseline اجرا شد.</li>
-    <li><b>بودجه:</b> پیش از هر فراخوانی بررسی می‌شود که <span class="ltr mono">used + prompt + max_new_tokens ≤ 30000</span> باشد؛ بنابراین بودجه هرگز رد نمی‌شود. شمارش توکن با tokenizer خود مدل و شامل قالب چت است. Fallback قاعده‌محور صفر توکن مصرف می‌کند.</li>
+    <li><b>بودجه:</b> پیش از هر فراخوانی بررسی می‌شود که <span class="ltr mono">used + prompt + max_new_tokens ≤ token_budget</span> باشد؛ بنابراین بودجه هرگز رد نمی‌شود. شمارش توکن با tokenizer خود مدل و شامل قالب چت است. Fallback قاعده‌محور صفر توکن مصرف می‌کند.</li>
     <li><b>شمارش I:</b> هر پیشنهاد Producer (اولیه یا اصلاح) که Validator رد کند، حتی اگر بعداً اصلاح شود. تلاش‌های Fallback و خروجی ناخوانای Critic جداگانه ثبت می‌شوند.</li>
   </ul>
 </section>
@@ -466,326 +472,289 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
 <!-- ============================================================ 8. results -->
 
 
+<section class="major s-blue">
+  <h2><span class="n">۸</span>انتخاب مدل و تنظیم پارامترهای تولید</h2>
+  <h3>مدل</h3>
+<p>
+  صورت تمرین مدل <span class="ltr">Qwen2.5-1.5B-Instruct</span> را مجاز کرده بود و دستیاران آموزشی بعداً مدل‌های تا ۴ میلیارد پارامتر را هم مجاز کردند، با این شرط که
+  در کل پروژه یک مدل استفاده شود. در آزمایش‌های اولیه، مدل ۱٫۵ میلیاردی قرارداد اقدام را قابل اعتماد دنبال نمی‌کرد و به‌عنوان Critic یا تقریباً همه‌چیز را تأیید می‌کرد یا
+  بیشتر اقدام‌های معتبر را رد می‌کرد؛ یعنی نقش هیچ‌یک از دو عامل درست ایفا نمی‌شد. برای همین هر دو عامل در هر دو سیستم روی
+  <span class="ltr">Qwen3-4B-Instruct-2507</span> اجرا شدند: نسخه‌ی non-thinking از Qwen3 با ۴ میلیارد پارامتر که بدون توکن استدلال پنهان مستقیم JSON تولید می‌کند.
+  مدل در fp16 حدود ۸ گیگابایت است و با KV cache در کارت ۸ گیگابایتی جا نمی‌شود؛ بنابراین وزن‌های GGUF با Quantization هشت‌بیتی <span class="ltr mono">Q8_0</span>
+  (تقریباً بدون افت کیفیت) با Ollama روی GPU اجرا شدند. هر دو سیستم دقیقاً همین وزن‌ها و همین تنظیمات را دارند.
+</p>
+<h3>بودجه‌ی توکن</h3>
+<p>
+  با این مدل، هر اقدام سیستم دوعاملی حدود ۱۹۰۰ توکن خرج دارد (پرامپت Producer و Critic و دور اصلاح)، پس بودجه‌ی ۳۰ هزار توکنی اپیزود را حدود اقدام ۱۶ قطع می‌کرد، در حالی که
+  عامل‌ها در مسیر درست بودند. با اجازه‌ی دستیاران آموزشی، بودجه برای <b>هر دو سیستم به‌طور برابر</b> به ۶۰٬۰۰۰ توکن افزایش یافت؛ سایر محدودیت‌ها (۳۰ اقدام، یک اصلاح، سه تلاش Fallback) تغییری نکرد.
+</p>
+<h3>تنظیم پارامترهای تولید</h3>
+<p>
+  نقطه‌ی شروع، تنظیمات پیشنهادی Qwen برای حالت non-thinking بود (<span class="ltr mono">temperature=0.7</span>، <span class="ltr mono">top_p=0.8</span>، <span class="ltr mono">top_k=20</span>، <span class="ltr mono">min_p=0</span>). سپس با فرمان
+  <code>escape-room tune</code> یک جست‌وجوی شبکه‌ای روی <span class="ltr mono">temperature</span> و <span class="ltr mono">top_p</span> انجام شد. هر تنظیم روی سه seed تنظیم اجرا شد که با
+  seedهای جفت‌های گزارش‌شده هم‌پوشانی ندارند، و هر بار با <b>هر دو سیستم</b>؛ معیار انتخاب، میانگین امتیاز هر دو سیستم بود تا انتخاب به نفع یکی از آن‌ها نباشد.
+  چند تنظیم امتیاز برابر گرفتند؛ تساوی به نفع مقادیر پیشنهادی Qwen شکسته شد (temperature=0.7، top_p=0.8). تنظیم انتخاب‌شده با علامت ✓ مشخص است.
+</p>
+  
+  <table class="raw">
+    <thead><tr><th class="num">temperature</th><th class="num">top_p</th><th class="num">میانگین R (هر دو سیستم)</th><th class="num">R دوعاملی</th><th class="num">R Baseline</th><th class="num">خروج دوعاملی</th><th class="num">خروج Baseline</th><th class="num">نامعتبر دوعاملی</th><th class="num">نامعتبر Baseline</th></tr></thead>
+    <tbody>
+    
+      <tr class="two"><td class="num">✓ 0.7</td><td class="num">0.8</td><td class="num"><b>32.5</b></td><td class="num">111.7</td><td class="num">-46.7</td>
+        <td class="num">100%</td><td class="num">33%</td>
+        <td class="num">22.1%</td><td class="num">42.6%</td></tr>
+    
+      <tr><td class="num">0.7</td><td class="num">0.95</td><td class="num"><b>32.5</b></td><td class="num">111.7</td><td class="num">-46.7</td>
+        <td class="num">100%</td><td class="num">33%</td>
+        <td class="num">22.1%</td><td class="num">42.6%</td></tr>
+    
+      <tr><td class="num">1.0</td><td class="num">0.8</td><td class="num"><b>32.5</b></td><td class="num">111.7</td><td class="num">-46.7</td>
+        <td class="num">100%</td><td class="num">33%</td>
+        <td class="num">22.1%</td><td class="num">42.6%</td></tr>
+    
+      <tr><td class="num">1.0</td><td class="num">0.95</td><td class="num"><b>32.5</b></td><td class="num">111.7</td><td class="num">-46.7</td>
+        <td class="num">100%</td><td class="num">33%</td>
+        <td class="num">22.1%</td><td class="num">42.6%</td></tr>
+    
+      <tr><td class="num">0.3</td><td class="num">0.8</td><td class="num"><b>-0.8</b></td><td class="num">113.3</td><td class="num">-115.0</td>
+        <td class="num">100%</td><td class="num">0%</td>
+        <td class="num">22.9%</td><td class="num">45.5%</td></tr>
+    
+      <tr><td class="num">0.3</td><td class="num">0.95</td><td class="num"><b>-0.8</b></td><td class="num">113.3</td><td class="num">-115.0</td>
+        <td class="num">100%</td><td class="num">0%</td>
+        <td class="num">22.9%</td><td class="num">45.5%</td></tr>
+    
+    </tbody>
+    <caption>جست‌وجوی شبکه‌ای روی seedهای تنظیم (101، 202، 303)، هر تنظیم با هر دو سیستم. معیار انتخاب میانگین امتیاز هر دو سیستم است تا انتخاب به نفع یکی از آن‌ها نباشد.</caption>
+  </table>
+  
+</section>
+
 
 <section class="major s-ver">
-  <h2><span class="n">۸</span>نتایج: Baseline در برابر سیستم دوعاملی</h2>
-  <p class="lead">مدل <span class="ltr">Qwen2.5-1.5B-Instruct</span>، اجرای لوکال روی GPU، 5 اجرای جفتی.</p>
+  <h2><span class="n">۹</span>نتایج: Baseline در برابر سیستم دوعاملی</h2>
+  <p class="lead">مدل <span class="ltr">Qwen3-4B-Instruct-2507</span> (Q8_0)، اجرای لوکال روی GPU با Ollama، 10 اجرای جفتی.</p>
   
   
   <table>
-    <thead><tr><th>معیار</th><th class="num">Baseline</th><th class="num">دوعاملی</th><th class="num">Δ جفتی</th><th class="num">جفت‌های بیشتر برای دوعاملی</th></tr></thead>
+    <thead><tr><th>معیار</th><th class="num">Baseline</th><th class="num">دوعاملی</th><th class="num">Δ جفتی</th><th class="num">جفت‌های بیشتر برای دوعاملی</th><th class="num">p</th></tr></thead>
     <tbody>
-      <tr><td>نرخ موفقیت (رسیدن به خروج)</td><td class="num">40%</td><td class="num">0%</td><td class="num">—</td><td class="num">—</td></tr>
-      <tr><td>موفقیت بدون هیچ اقدام Fallback</td><td class="num">0%</td><td class="num">0%</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>نرخ موفقیت (رسیدن به خروج)</td><td class="num">0%</td><td class="num">100%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>موفقیت بدون هیچ اقدام Fallback</td><td class="num">0%</td><td class="num">0%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
       
-      <tr><td>امتیاز R</td><td class="num">-54.0 ± 89.1</td><td class="num">-32.0 ± 5.7</td><td class="num"><span class="better">+22.0</span></td><td class="num">3 / 5</td></tr>
+      <tr><td>امتیاز R</td><td class="num">-115.0 ± 0.0</td><td class="num">114.5 ± 1.6</td><td class="num"><span class="better">+229.5</span></td><td class="num">10 / 10</td><td class="num">0.002</td></tr>
       
-      <tr><td>اقدام‌های اجراشده</td><td class="num">26.2 ± 5.2</td><td class="num">16.8 ± 0.8</td><td class="num"><span class="better">-9.4</span></td><td class="num">0 / 5</td></tr>
+      <tr><td>اقدام‌های اجراشده</td><td class="num">30.0 ± 0.0</td><td class="num">17.2 ± 0.6</td><td class="num"><span class="better">-12.8</span></td><td class="num">0 / 10</td><td class="num">0.002</td></tr>
       
-      <tr><td>سرنخ‌ها</td><td class="num">2.2 ± 0.8</td><td class="num">0.6 ± 0.5</td><td class="num"><span class="worse">-1.6</span></td><td class="num">0 / 5</td></tr>
+      <tr><td>سرنخ‌ها</td><td class="num">1.0 ± 0.0</td><td class="num">4.0 ± 0.0</td><td class="num"><span class="better">+3.0</span></td><td class="num">10 / 10</td><td class="num">0.002</td></tr>
       
-      <tr><td>پیشنهاد نامعتبر (I)</td><td class="num">23.2 ± 6.6</td><td class="num">7.6 ± 2.1</td><td class="num"><span class="better">-15.6</span></td><td class="num">0 / 5</td></tr>
+      <tr><td>پیشنهاد نامعتبر (I)</td><td class="num">25.0 ± 0.0</td><td class="num">5.1 ± 0.3</td><td class="num"><span class="better">-19.9</span></td><td class="num">0 / 10</td><td class="num">0.002</td></tr>
       
-      <tr><td>نرخ پیشنهاد نامعتبر</td><td class="num">0.575 ± 0.043</td><td class="num">0.252 ± 0.071</td><td class="num"><span class="better">-0.323</span></td><td class="num">0 / 5</td></tr>
+      <tr><td>نرخ پیشنهاد نامعتبر</td><td class="num">0.455 ± 0.000</td><td class="num">0.228 ± 0.001</td><td class="num"><span class="better">-0.227</span></td><td class="num">0 / 10</td><td class="num">0.002</td></tr>
       
-      <tr><td>اقدام‌های Fallback</td><td class="num">9.2 ± 1.6</td><td class="num">7.8 ± 1.6</td><td class="num"><span class="better">-1.4</span></td><td class="num">1 / 5</td></tr>
+      <tr><td>اقدام‌های Fallback</td><td class="num">0.0 ± 0.0</td><td class="num">4.3 ± 0.8</td><td class="num"><span class="worse">+4.3</span></td><td class="num">10 / 10</td><td class="num">0.002</td></tr>
       
-      <tr><td>فراخوانی مدل</td><td class="num">40.2 ± 10.3</td><td class="num">60.2 ± 0.4</td><td class="num"><span class="worse">+20.0</span></td><td class="num">5 / 5</td></tr>
+      <tr><td>فراخوانی مدل</td><td class="num">55.0 ± 0.0</td><td class="num">44.8 ± 2.5</td><td class="num"><span class="better">-10.2</span></td><td class="num">0 / 10</td><td class="num">0.002</td></tr>
       
-      <tr><td>توکن (ورودی + خروجی)</td><td class="num">23,464 ± 6,466</td><td class="num">29,743 ± 105</td><td class="num"><span class="worse">+6,278</span></td><td class="num">5 / 5</td></tr>
+      <tr><td>توکن (ورودی + خروجی)</td><td class="num">36,856 ± 0</td><td class="num">32,570 ± 1,994</td><td class="num"><span class="better">-4,286</span></td><td class="num">1 / 10</td><td class="num">0.0039</td></tr>
       
-      <tr><td>زمان اجرا (ثانیه)</td><td class="num">35.5 ± 9.8</td><td class="num">67.5 ± 8.6</td><td class="num"><span class="worse">+32.0</span></td><td class="num">5 / 5</td></tr>
+      <tr><td>زمان اجرا (ثانیه)</td><td class="num">15.1 ± 0.9</td><td class="num">35.1 ± 2.9</td><td class="num"><span class="worse">+20.0</span></td><td class="num">10 / 10</td><td class="num">0.002</td></tr>
       
-      <tr><td>نرخ تجمیعی پیشنهاد نامعتبر (کل نامعتبر ÷ کل پیشنهاد)</td><td class="num">57.7%</td><td class="num">25.2%</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>نرخ تجمیعی پیشنهاد نامعتبر (کل نامعتبر ÷ کل پیشنهاد)</td><td class="num">45.5%</td><td class="num">22.8%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
     </tbody>
-    <caption>جدول ۱ — نتایج اصلی. میانگین ± انحراف معیار روی 5 جفت؛ Δ = دوعاملی منهای Baseline (سبز: بهتر برای دوعاملی، قرمز: بدتر).</caption>
+    <caption>جدول ۱ — نتایج اصلی. میانگین ± انحراف معیار روی 10 جفت؛ Δ = دوعاملی منهای Baseline (سبز: بهتر برای دوعاملی، قرمز: بدتر).</caption>
   </table>
   <div class="legend"><span><i style="background:#3567b5"></i>Baseline</span><span><i style="background:#b07d2b"></i>دوعاملی</span></div>
   <div class="charts">
-    <div class="chart-box"><h4>امتیاز هر جفت</h4><svg viewBox="0 0 460 230" role="img" aria-label="امتیاز اپیزود" class="chart" direction="ltr"><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="200.0" text-anchor="end" class="tick">-135</text><line x1="44" x2="454" y1="109.0" y2="109.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="113.0" text-anchor="end" class="tick">-37.5</text><line x1="44" x2="454" y1="22.0" y2="22.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="26.0" text-anchor="end" class="tick">60</text><rect x="57.6" y="75.5" width="26.0" height="75.8" rx="3" fill="#3567b5"><title>جفت 1 — Baseline: -85</title></rect><text x="70.6" y="71.5" text-anchor="middle" class="val">-85</text><rect x="85.6" y="75.5" width="26.0" height="26.8" rx="3" fill="#b07d2b"><title>جفت 1 — دوعاملی: -30</title></rect><text x="98.6" y="71.5" text-anchor="middle" class="val">-30</text><text x="84.6" y="218" text-anchor="middle" class="tick">p1</text><rect x="138.8" y="57.7" width="26.0" height="17.8" rx="3" fill="#3567b5"><title>جفت 2 — Baseline: 20</title></rect><text x="151.8" y="53.7" text-anchor="middle" class="val">20</text><rect x="166.8" y="75.5" width="26.0" height="26.8" rx="3" fill="#b07d2b"><title>جفت 2 — دوعاملی: -30</title></rect><text x="179.8" y="71.5" text-anchor="middle" class="val">-30</text><text x="165.8" y="218" text-anchor="middle" class="tick">p2</text><rect x="220.0" y="75.5" width="26.0" height="120.5" rx="3" fill="#3567b5"><title>جفت 3 — Baseline: -135</title></rect><text x="233.0" y="71.5" text-anchor="middle" class="val">-135</text><rect x="248.0" y="75.5" width="26.0" height="22.3" rx="3" fill="#b07d2b"><title>جفت 3 — دوعاملی: -25</title></rect><text x="261.0" y="71.5" text-anchor="middle" class="val">-25</text><text x="247.0" y="218" text-anchor="middle" class="tick">p3</text><rect x="301.2" y="22.0" width="26.0" height="53.5" rx="3" fill="#3567b5"><title>جفت 4 — Baseline: 60</title></rect><text x="314.2" y="18.0" text-anchor="middle" class="val">60</text><rect x="329.2" y="75.5" width="26.0" height="35.7" rx="3" fill="#b07d2b"><title>جفت 4 — دوعاملی: -40</title></rect><text x="342.2" y="71.5" text-anchor="middle" class="val">-40</text><text x="328.2" y="218" text-anchor="middle" class="tick">p4</text><rect x="382.4" y="75.5" width="26.0" height="116.0" rx="3" fill="#3567b5"><title>جفت 5 — Baseline: -130</title></rect><text x="395.4" y="71.5" text-anchor="middle" class="val">-130</text><rect x="410.4" y="75.5" width="26.0" height="31.2" rx="3" fill="#b07d2b"><title>جفت 5 — دوعاملی: -35</title></rect><text x="423.4" y="71.5" text-anchor="middle" class="val">-35</text><text x="409.4" y="218" text-anchor="middle" class="tick">p5</text><line x1="44" x2="454" y1="75.5" y2="75.5" stroke="#9aa39a"/></svg></div>
-    <div class="chart-box"><h4>اقدام‌های اجراشده</h4><svg viewBox="0 0 460 230" role="img" aria-label="اقدام‌های اجراشده" class="chart" direction="ltr"><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="200.0" text-anchor="end" class="tick">0</text><line x1="44" x2="454" y1="109.0" y2="109.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="113.0" text-anchor="end" class="tick">15</text><line x1="44" x2="454" y1="22.0" y2="22.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="26.0" text-anchor="end" class="tick">30</text><rect x="57.6" y="22.0" width="26.0" height="174.0" rx="3" fill="#3567b5"><title>جفت 1 — Baseline: 30</title></rect><text x="70.6" y="18.0" text-anchor="middle" class="val">30</text><rect x="85.6" y="91.6" width="26.0" height="104.4" rx="3" fill="#b07d2b"><title>جفت 1 — دوعاملی: 18</title></rect><text x="98.6" y="87.6" text-anchor="middle" class="val">18</text><text x="84.6" y="218" text-anchor="middle" class="tick">p1</text><rect x="138.8" y="56.8" width="26.0" height="139.2" rx="3" fill="#3567b5"><title>جفت 2 — Baseline: 24</title></rect><text x="151.8" y="52.8" text-anchor="middle" class="val">24</text><rect x="166.8" y="103.2" width="26.0" height="92.8" rx="3" fill="#b07d2b"><title>جفت 2 — دوعاملی: 16</title></rect><text x="179.8" y="99.2" text-anchor="middle" class="val">16</text><text x="165.8" y="218" text-anchor="middle" class="tick">p2</text><rect x="220.0" y="22.0" width="26.0" height="174.0" rx="3" fill="#3567b5"><title>جفت 3 — Baseline: 30</title></rect><text x="233.0" y="18.0" text-anchor="middle" class="val">30</text><rect x="248.0" y="97.4" width="26.0" height="98.6" rx="3" fill="#b07d2b"><title>جفت 3 — دوعاملی: 17</title></rect><text x="261.0" y="93.4" text-anchor="middle" class="val">17</text><text x="247.0" y="218" text-anchor="middle" class="tick">p3</text><rect x="301.2" y="91.6" width="26.0" height="104.4" rx="3" fill="#3567b5"><title>جفت 4 — Baseline: 18</title></rect><text x="314.2" y="87.6" text-anchor="middle" class="val">18</text><rect x="329.2" y="97.4" width="26.0" height="98.6" rx="3" fill="#b07d2b"><title>جفت 4 — دوعاملی: 17</title></rect><text x="342.2" y="93.4" text-anchor="middle" class="val">17</text><text x="328.2" y="218" text-anchor="middle" class="tick">p4</text><rect x="382.4" y="27.8" width="26.0" height="168.2" rx="3" fill="#3567b5"><title>جفت 5 — Baseline: 29</title></rect><text x="395.4" y="23.8" text-anchor="middle" class="val">29</text><rect x="410.4" y="103.2" width="26.0" height="92.8" rx="3" fill="#b07d2b"><title>جفت 5 — دوعاملی: 16</title></rect><text x="423.4" y="99.2" text-anchor="middle" class="val">16</text><text x="409.4" y="218" text-anchor="middle" class="tick">p5</text><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#9aa39a"/></svg></div>
-    <div class="chart-box"><h4>توکن مصرفی</h4><svg viewBox="0 0 460 230" role="img" aria-label="توکن مصرفی" class="chart" direction="ltr"><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="200.0" text-anchor="end" class="tick">0.0k</text><line x1="44" x2="454" y1="109.0" y2="109.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="113.0" text-anchor="end" class="tick">14.9k</text><line x1="44" x2="454" y1="22.0" y2="22.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="26.0" text-anchor="end" class="tick">29.9k</text><rect x="57.6" y="60.5" width="26.0" height="135.5" rx="3" fill="#3567b5"><title>جفت 1 — Baseline: 23.3k</title></rect><text x="70.6" y="56.5" text-anchor="middle" class="val">23.3k</text><rect x="85.6" y="22.8" width="26.0" height="173.2" rx="3" fill="#b07d2b"><title>جفت 1 — دوعاملی: 29.7k</title></rect><text x="98.6" y="18.8" text-anchor="middle" class="val">29.7k</text><text x="84.6" y="218" text-anchor="middle" class="tick">p1</text><rect x="138.8" y="74.8" width="26.0" height="121.2" rx="3" fill="#3567b5"><title>جفت 2 — Baseline: 20.8k</title></rect><text x="151.8" y="70.8" text-anchor="middle" class="val">20.8k</text><rect x="166.8" y="23.7" width="26.0" height="172.3" rx="3" fill="#b07d2b"><title>جفت 2 — دوعاملی: 29.6k</title></rect><text x="179.8" y="19.7" text-anchor="middle" class="val">29.6k</text><text x="165.8" y="218" text-anchor="middle" class="tick">p2</text><rect x="220.0" y="23.2" width="26.0" height="172.8" rx="3" fill="#3567b5"><title>جفت 3 — Baseline: 29.7k</title></rect><text x="233.0" y="19.2" text-anchor="middle" class="val">29.7k</text><rect x="248.0" y="23.1" width="26.0" height="172.9" rx="3" fill="#b07d2b"><title>جفت 3 — دوعاملی: 29.7k</title></rect><text x="261.0" y="19.1" text-anchor="middle" class="val">29.7k</text><text x="247.0" y="218" text-anchor="middle" class="tick">p3</text><rect x="301.2" y="113.6" width="26.0" height="82.4" rx="3" fill="#3567b5"><title>جفت 4 — Baseline: 14.2k</title></rect><text x="314.2" y="109.6" text-anchor="middle" class="val">14.2k</text><rect x="329.2" y="22.7" width="26.0" height="173.3" rx="3" fill="#b07d2b"><title>جفت 4 — دوعاملی: 29.8k</title></rect><text x="342.2" y="18.7" text-anchor="middle" class="val">29.8k</text><text x="328.2" y="218" text-anchor="middle" class="tick">p4</text><rect x="382.4" y="25.0" width="26.0" height="171.0" rx="3" fill="#3567b5"><title>جفت 5 — Baseline: 29.4k</title></rect><text x="395.4" y="21.0" text-anchor="middle" class="val">29.4k</text><rect x="410.4" y="22.0" width="26.0" height="174.0" rx="3" fill="#b07d2b"><title>جفت 5 — دوعاملی: 29.9k</title></rect><text x="423.4" y="18.0" text-anchor="middle" class="val">29.9k</text><text x="409.4" y="218" text-anchor="middle" class="tick">p5</text><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#9aa39a"/></svg></div>
+    <div class="chart-box"><h4>امتیاز هر جفت</h4><svg viewBox="0 0 460 230" role="img" aria-label="امتیاز اپیزود" class="chart" direction="ltr"><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="200.0" text-anchor="end" class="tick">-115</text><line x1="44" x2="454" y1="109.0" y2="109.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="113.0" text-anchor="end" class="tick">0</text><line x1="44" x2="454" y1="22.0" y2="22.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="26.0" text-anchor="end" class="tick">115</text><rect x="49.8" y="109.0" width="13.5" height="87.0" rx="3" fill="#3567b5"><title>جفت 1 — Baseline: -115</title></rect><text x="56.5" y="207.0" text-anchor="middle" class="val">-115</text><rect x="65.3" y="22.0" width="13.5" height="87.0" rx="3" fill="#b07d2b"><title>جفت 1 — دوعاملی: 115</title></rect><text x="72.1" y="18.0" text-anchor="middle" class="val">115</text><text x="64.3" y="218" text-anchor="middle" class="tick">p1</text><rect x="90.4" y="109.0" width="13.5" height="87.0" rx="3" fill="#3567b5"><title>جفت 2 — Baseline: -115</title></rect><text x="97.1" y="207.0" text-anchor="middle" class="val">-115</text><rect x="105.9" y="22.0" width="13.5" height="87.0" rx="3" fill="#b07d2b"><title>جفت 2 — دوعاملی: 115</title></rect><text x="112.7" y="18.0" text-anchor="middle" class="val">115</text><text x="104.9" y="218" text-anchor="middle" class="tick">p2</text><rect x="131.0" y="109.0" width="13.5" height="87.0" rx="3" fill="#3567b5"><title>جفت 3 — Baseline: -115</title></rect><text x="137.7" y="207.0" text-anchor="middle" class="val">-115</text><rect x="146.5" y="22.0" width="13.5" height="87.0" rx="3" fill="#b07d2b"><title>جفت 3 — دوعاملی: 115</title></rect><text x="153.3" y="18.0" text-anchor="middle" class="val">115</text><text x="145.5" y="218" text-anchor="middle" class="tick">p3</text><rect x="171.6" y="109.0" width="13.5" height="87.0" rx="3" fill="#3567b5"><title>جفت 4 — Baseline: -115</title></rect><text x="178.3" y="207.0" text-anchor="middle" class="val">-115</text><rect x="187.1" y="22.0" width="13.5" height="87.0" rx="3" fill="#b07d2b"><title>جفت 4 — دوعاملی: 115</title></rect><text x="193.9" y="18.0" text-anchor="middle" class="val">115</text><text x="186.1" y="218" text-anchor="middle" class="tick">p4</text><rect x="212.2" y="109.0" width="13.5" height="87.0" rx="3" fill="#3567b5"><title>جفت 5 — Baseline: -115</title></rect><text x="218.9" y="207.0" text-anchor="middle" class="val">-115</text><rect x="227.7" y="22.0" width="13.5" height="87.0" rx="3" fill="#b07d2b"><title>جفت 5 — دوعاملی: 115</title></rect><text x="234.5" y="18.0" text-anchor="middle" class="val">115</text><text x="226.7" y="218" text-anchor="middle" class="tick">p5</text><rect x="252.8" y="109.0" width="13.5" height="87.0" rx="3" fill="#3567b5"><title>جفت 6 — Baseline: -115</title></rect><text x="259.5" y="207.0" text-anchor="middle" class="val">-115</text><rect x="268.3" y="22.0" width="13.5" height="87.0" rx="3" fill="#b07d2b"><title>جفت 6 — دوعاملی: 115</title></rect><text x="275.1" y="18.0" text-anchor="middle" class="val">115</text><text x="267.3" y="218" text-anchor="middle" class="tick">p6</text><rect x="293.4" y="109.0" width="13.5" height="87.0" rx="3" fill="#3567b5"><title>جفت 7 — Baseline: -115</title></rect><text x="300.1" y="207.0" text-anchor="middle" class="val">-115</text><rect x="308.9" y="22.0" width="13.5" height="87.0" rx="3" fill="#b07d2b"><title>جفت 7 — دوعاملی: 115</title></rect><text x="315.7" y="18.0" text-anchor="middle" class="val">115</text><text x="307.9" y="218" text-anchor="middle" class="tick">p7</text><rect x="334.0" y="109.0" width="13.5" height="87.0" rx="3" fill="#3567b5"><title>جفت 8 — Baseline: -115</title></rect><text x="340.7" y="207.0" text-anchor="middle" class="val">-115</text><rect x="349.5" y="25.8" width="13.5" height="83.2" rx="3" fill="#b07d2b"><title>جفت 8 — دوعاملی: 110</title></rect><text x="356.3" y="21.8" text-anchor="middle" class="val">110</text><text x="348.5" y="218" text-anchor="middle" class="tick">p8</text><rect x="374.6" y="109.0" width="13.5" height="87.0" rx="3" fill="#3567b5"><title>جفت 9 — Baseline: -115</title></rect><text x="381.3" y="207.0" text-anchor="middle" class="val">-115</text><rect x="390.1" y="22.0" width="13.5" height="87.0" rx="3" fill="#b07d2b"><title>جفت 9 — دوعاملی: 115</title></rect><text x="396.9" y="18.0" text-anchor="middle" class="val">115</text><text x="389.1" y="218" text-anchor="middle" class="tick">p9</text><rect x="415.2" y="109.0" width="13.5" height="87.0" rx="3" fill="#3567b5"><title>جفت 10 — Baseline: -115</title></rect><text x="421.9" y="207.0" text-anchor="middle" class="val">-115</text><rect x="430.7" y="22.0" width="13.5" height="87.0" rx="3" fill="#b07d2b"><title>جفت 10 — دوعاملی: 115</title></rect><text x="437.5" y="18.0" text-anchor="middle" class="val">115</text><text x="429.7" y="218" text-anchor="middle" class="tick">p10</text><line x1="44" x2="454" y1="109.0" y2="109.0" stroke="#9aa39a"/></svg></div>
+    <div class="chart-box"><h4>اقدام‌های اجراشده</h4><svg viewBox="0 0 460 230" role="img" aria-label="اقدام‌های اجراشده" class="chart" direction="ltr"><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="200.0" text-anchor="end" class="tick">0</text><line x1="44" x2="454" y1="109.0" y2="109.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="113.0" text-anchor="end" class="tick">15</text><line x1="44" x2="454" y1="22.0" y2="22.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="26.0" text-anchor="end" class="tick">30</text><rect x="49.8" y="22.0" width="13.5" height="174.0" rx="3" fill="#3567b5"><title>جفت 1 — Baseline: 30</title></rect><text x="56.5" y="18.0" text-anchor="middle" class="val">30</text><rect x="65.3" y="97.4" width="13.5" height="98.6" rx="3" fill="#b07d2b"><title>جفت 1 — دوعاملی: 17</title></rect><text x="72.1" y="93.4" text-anchor="middle" class="val">17</text><text x="64.3" y="218" text-anchor="middle" class="tick">p1</text><rect x="90.4" y="22.0" width="13.5" height="174.0" rx="3" fill="#3567b5"><title>جفت 2 — Baseline: 30</title></rect><text x="97.1" y="18.0" text-anchor="middle" class="val">30</text><rect x="105.9" y="97.4" width="13.5" height="98.6" rx="3" fill="#b07d2b"><title>جفت 2 — دوعاملی: 17</title></rect><text x="112.7" y="93.4" text-anchor="middle" class="val">17</text><text x="104.9" y="218" text-anchor="middle" class="tick">p2</text><rect x="131.0" y="22.0" width="13.5" height="174.0" rx="3" fill="#3567b5"><title>جفت 3 — Baseline: 30</title></rect><text x="137.7" y="18.0" text-anchor="middle" class="val">30</text><rect x="146.5" y="97.4" width="13.5" height="98.6" rx="3" fill="#b07d2b"><title>جفت 3 — دوعاملی: 17</title></rect><text x="153.3" y="93.4" text-anchor="middle" class="val">17</text><text x="145.5" y="218" text-anchor="middle" class="tick">p3</text><rect x="171.6" y="22.0" width="13.5" height="174.0" rx="3" fill="#3567b5"><title>جفت 4 — Baseline: 30</title></rect><text x="178.3" y="18.0" text-anchor="middle" class="val">30</text><rect x="187.1" y="97.4" width="13.5" height="98.6" rx="3" fill="#b07d2b"><title>جفت 4 — دوعاملی: 17</title></rect><text x="193.9" y="93.4" text-anchor="middle" class="val">17</text><text x="186.1" y="218" text-anchor="middle" class="tick">p4</text><rect x="212.2" y="22.0" width="13.5" height="174.0" rx="3" fill="#3567b5"><title>جفت 5 — Baseline: 30</title></rect><text x="218.9" y="18.0" text-anchor="middle" class="val">30</text><rect x="227.7" y="97.4" width="13.5" height="98.6" rx="3" fill="#b07d2b"><title>جفت 5 — دوعاملی: 17</title></rect><text x="234.5" y="93.4" text-anchor="middle" class="val">17</text><text x="226.7" y="218" text-anchor="middle" class="tick">p5</text><rect x="252.8" y="22.0" width="13.5" height="174.0" rx="3" fill="#3567b5"><title>جفت 6 — Baseline: 30</title></rect><text x="259.5" y="18.0" text-anchor="middle" class="val">30</text><rect x="268.3" y="97.4" width="13.5" height="98.6" rx="3" fill="#b07d2b"><title>جفت 6 — دوعاملی: 17</title></rect><text x="275.1" y="93.4" text-anchor="middle" class="val">17</text><text x="267.3" y="218" text-anchor="middle" class="tick">p6</text><rect x="293.4" y="22.0" width="13.5" height="174.0" rx="3" fill="#3567b5"><title>جفت 7 — Baseline: 30</title></rect><text x="300.1" y="18.0" text-anchor="middle" class="val">30</text><rect x="308.9" y="97.4" width="13.5" height="98.6" rx="3" fill="#b07d2b"><title>جفت 7 — دوعاملی: 17</title></rect><text x="315.7" y="93.4" text-anchor="middle" class="val">17</text><text x="307.9" y="218" text-anchor="middle" class="tick">p7</text><rect x="334.0" y="22.0" width="13.5" height="174.0" rx="3" fill="#3567b5"><title>جفت 8 — Baseline: 30</title></rect><text x="340.7" y="18.0" text-anchor="middle" class="val">30</text><rect x="349.5" y="85.8" width="13.5" height="110.2" rx="3" fill="#b07d2b"><title>جفت 8 — دوعاملی: 19</title></rect><text x="356.3" y="81.8" text-anchor="middle" class="val">19</text><text x="348.5" y="218" text-anchor="middle" class="tick">p8</text><rect x="374.6" y="22.0" width="13.5" height="174.0" rx="3" fill="#3567b5"><title>جفت 9 — Baseline: 30</title></rect><text x="381.3" y="18.0" text-anchor="middle" class="val">30</text><rect x="390.1" y="97.4" width="13.5" height="98.6" rx="3" fill="#b07d2b"><title>جفت 9 — دوعاملی: 17</title></rect><text x="396.9" y="93.4" text-anchor="middle" class="val">17</text><text x="389.1" y="218" text-anchor="middle" class="tick">p9</text><rect x="415.2" y="22.0" width="13.5" height="174.0" rx="3" fill="#3567b5"><title>جفت 10 — Baseline: 30</title></rect><text x="421.9" y="18.0" text-anchor="middle" class="val">30</text><rect x="430.7" y="97.4" width="13.5" height="98.6" rx="3" fill="#b07d2b"><title>جفت 10 — دوعاملی: 17</title></rect><text x="437.5" y="93.4" text-anchor="middle" class="val">17</text><text x="429.7" y="218" text-anchor="middle" class="tick">p10</text><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#9aa39a"/></svg></div>
+    <div class="chart-box"><h4>توکن مصرفی</h4><svg viewBox="0 0 460 230" role="img" aria-label="توکن مصرفی" class="chart" direction="ltr"><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="200.0" text-anchor="end" class="tick">0.0k</text><line x1="44" x2="454" y1="109.0" y2="109.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="113.0" text-anchor="end" class="tick">19.1k</text><line x1="44" x2="454" y1="22.0" y2="22.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="26.0" text-anchor="end" class="tick">38.2k</text><rect x="49.8" y="28.3" width="13.5" height="167.7" rx="3" fill="#3567b5"><title>جفت 1 — Baseline: 36.9k</title></rect><text x="56.5" y="24.3" text-anchor="middle" class="val">36.9k</text><rect x="65.3" y="50.8" width="13.5" height="145.2" rx="3" fill="#b07d2b"><title>جفت 1 — دوعاملی: 31.9k</title></rect><text x="72.1" y="46.8" text-anchor="middle" class="val">31.9k</text><text x="64.3" y="218" text-anchor="middle" class="tick">p1</text><rect x="90.4" y="28.3" width="13.5" height="167.7" rx="3" fill="#3567b5"><title>جفت 2 — Baseline: 36.9k</title></rect><text x="97.1" y="24.3" text-anchor="middle" class="val">36.9k</text><rect x="105.9" y="50.6" width="13.5" height="145.4" rx="3" fill="#b07d2b"><title>جفت 2 — دوعاملی: 32.0k</title></rect><text x="112.7" y="46.6" text-anchor="middle" class="val">32.0k</text><text x="104.9" y="218" text-anchor="middle" class="tick">p2</text><rect x="131.0" y="28.3" width="13.5" height="167.7" rx="3" fill="#3567b5"><title>جفت 3 — Baseline: 36.9k</title></rect><text x="137.7" y="24.3" text-anchor="middle" class="val">36.9k</text><rect x="146.5" y="50.9" width="13.5" height="145.1" rx="3" fill="#b07d2b"><title>جفت 3 — دوعاملی: 31.9k</title></rect><text x="153.3" y="46.9" text-anchor="middle" class="val">31.9k</text><text x="145.5" y="218" text-anchor="middle" class="tick">p3</text><rect x="171.6" y="28.3" width="13.5" height="167.7" rx="3" fill="#3567b5"><title>جفت 4 — Baseline: 36.9k</title></rect><text x="178.3" y="24.3" text-anchor="middle" class="val">36.9k</text><rect x="187.1" y="50.6" width="13.5" height="145.4" rx="3" fill="#b07d2b"><title>جفت 4 — دوعاملی: 32.0k</title></rect><text x="193.9" y="46.6" text-anchor="middle" class="val">32.0k</text><text x="186.1" y="218" text-anchor="middle" class="tick">p4</text><rect x="212.2" y="28.3" width="13.5" height="167.7" rx="3" fill="#3567b5"><title>جفت 5 — Baseline: 36.9k</title></rect><text x="218.9" y="24.3" text-anchor="middle" class="val">36.9k</text><rect x="227.7" y="50.7" width="13.5" height="145.3" rx="3" fill="#b07d2b"><title>جفت 5 — دوعاملی: 31.9k</title></rect><text x="234.5" y="46.7" text-anchor="middle" class="val">31.9k</text><text x="226.7" y="218" text-anchor="middle" class="tick">p5</text><rect x="252.8" y="28.3" width="13.5" height="167.7" rx="3" fill="#3567b5"><title>جفت 6 — Baseline: 36.9k</title></rect><text x="259.5" y="24.3" text-anchor="middle" class="val">36.9k</text><rect x="268.3" y="50.7" width="13.5" height="145.3" rx="3" fill="#b07d2b"><title>جفت 6 — دوعاملی: 31.9k</title></rect><text x="275.1" y="46.7" text-anchor="middle" class="val">31.9k</text><text x="267.3" y="218" text-anchor="middle" class="tick">p6</text><rect x="293.4" y="28.3" width="13.5" height="167.7" rx="3" fill="#3567b5"><title>جفت 7 — Baseline: 36.9k</title></rect><text x="300.1" y="24.3" text-anchor="middle" class="val">36.9k</text><rect x="308.9" y="50.4" width="13.5" height="145.6" rx="3" fill="#b07d2b"><title>جفت 7 — دوعاملی: 32.0k</title></rect><text x="315.7" y="46.4" text-anchor="middle" class="val">32.0k</text><text x="307.9" y="218" text-anchor="middle" class="tick">p7</text><rect x="334.0" y="28.3" width="13.5" height="167.7" rx="3" fill="#3567b5"><title>جفت 8 — Baseline: 36.9k</title></rect><text x="340.7" y="24.3" text-anchor="middle" class="val">36.9k</text><rect x="349.5" y="22.0" width="13.5" height="174.0" rx="3" fill="#b07d2b"><title>جفت 8 — دوعاملی: 38.2k</title></rect><text x="356.3" y="18.0" text-anchor="middle" class="val">38.2k</text><text x="348.5" y="218" text-anchor="middle" class="tick">p8</text><rect x="374.6" y="28.3" width="13.5" height="167.7" rx="3" fill="#3567b5"><title>جفت 9 — Baseline: 36.9k</title></rect><text x="381.3" y="24.3" text-anchor="middle" class="val">36.9k</text><rect x="390.1" y="51.0" width="13.5" height="145.0" rx="3" fill="#b07d2b"><title>جفت 9 — دوعاملی: 31.9k</title></rect><text x="396.9" y="47.0" text-anchor="middle" class="val">31.9k</text><text x="389.1" y="218" text-anchor="middle" class="tick">p9</text><rect x="415.2" y="28.3" width="13.5" height="167.7" rx="3" fill="#3567b5"><title>جفت 10 — Baseline: 36.9k</title></rect><text x="421.9" y="24.3" text-anchor="middle" class="val">36.9k</text><rect x="430.7" y="50.6" width="13.5" height="145.4" rx="3" fill="#b07d2b"><title>جفت 10 — دوعاملی: 32.0k</title></rect><text x="437.5" y="46.6" text-anchor="middle" class="val">32.0k</text><text x="429.7" y="218" text-anchor="middle" class="tick">p10</text><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#9aa39a"/></svg></div>
   </div>
   <h3>داده‌ی خام هر اپیزود</h3>
   <table class="raw">
     <thead><tr><th class="num">جفت</th><th>سیستم</th><th class="num">R</th><th>خروج</th><th class="num">سرنخ</th><th class="num">اقدام (P/R/F)</th><th class="num">نامعتبر (S/L)</th><th class="num">Critic (A/RV/AI)</th><th class="num">توکن (in/out)</th><th class="num">فراخوانی</th><th class="num">ثانیه</th><th>پایان</th></tr></thead>
     <tbody>
     
-      <tr class="base"><td class="num">1</td><td>Baseline</td><td class="num"><b>-85</b></td><td>✗</td><td class="num">2</td>
-        <td class="num">30 (19/1/10)</td><td class="num">21 (0/21)</td>
+      <tr class="base"><td class="num">1</td><td>Baseline</td><td class="num"><b>-115</b></td><td>✗</td><td class="num">1</td>
+        <td class="num">30 (5/25/0)</td><td class="num">25 (0/25)</td>
         <td class="num">—</td>
-        <td class="num">22,633/641</td><td class="num">41</td><td class="num">34</td><td>سقف اقدام</td></tr>
+        <td class="num">36,308/548</td><td class="num">55</td><td class="num">14</td><td>سقف اقدام</td></tr>
     
-      <tr class="two"><td class="num">1</td><td>دوعاملی</td><td class="num"><b>-30</b></td><td>✗</td><td class="num">1</td>
-        <td class="num">18 (6/3/9)</td><td class="num">8 (0/8)</td>
-        <td class="num">9/13/0</td>
-        <td class="num">28,616/1,129</td><td class="num">60</td><td class="num">71</td><td>بودجه</td></tr>
+      <tr class="two"><td class="num">1</td><td>دوعاملی</td><td class="num"><b>115</b></td><td>✓</td><td class="num">4</td>
+        <td class="num">17 (12/0/5)</td><td class="num">5 (0/5)</td>
+        <td class="num">12/5/0</td>
+        <td class="num">30,674/1,247</td><td class="num">44</td><td class="num">31</td><td>خروج</td></tr>
     
-      <tr class="base"><td class="num">2</td><td>Baseline</td><td class="num"><b>20</b></td><td>✓</td><td class="num">3</td>
-        <td class="num">24 (12/2/10)</td><td class="num">22 (0/22)</td>
+      <tr class="base"><td class="num">2</td><td>Baseline</td><td class="num"><b>-115</b></td><td>✗</td><td class="num">1</td>
+        <td class="num">30 (5/25/0)</td><td class="num">25 (0/25)</td>
         <td class="num">—</td>
-        <td class="num">20,269/560</td><td class="num">36</td><td class="num">29</td><td>خروج</td></tr>
+        <td class="num">36,308/548</td><td class="num">55</td><td class="num">14</td><td>سقف اقدام</td></tr>
     
-      <tr class="two"><td class="num">2</td><td>دوعاملی</td><td class="num"><b>-30</b></td><td>✗</td><td class="num">0</td>
-        <td class="num">16 (2/7/7)</td><td class="num">6 (0/6)</td>
-        <td class="num">9/15/0</td>
-        <td class="num">28,520/1,083</td><td class="num">60</td><td class="num">61</td><td>بودجه</td></tr>
+      <tr class="two"><td class="num">2</td><td>دوعاملی</td><td class="num"><b>115</b></td><td>✓</td><td class="num">4</td>
+        <td class="num">17 (12/2/3)</td><td class="num">5 (0/5)</td>
+        <td class="num">14/3/0</td>
+        <td class="num">30,687/1,274</td><td class="num">44</td><td class="num">33</td><td>خروج</td></tr>
     
-      <tr class="base"><td class="num">3</td><td>Baseline</td><td class="num"><b>-135</b></td><td>✗</td><td class="num">2</td>
-        <td class="num">30 (10/9/11)</td><td class="num">31 (0/31)</td>
+      <tr class="base"><td class="num">3</td><td>Baseline</td><td class="num"><b>-115</b></td><td>✗</td><td class="num">1</td>
+        <td class="num">30 (5/25/0)</td><td class="num">25 (0/25)</td>
         <td class="num">—</td>
-        <td class="num">28,899/793</td><td class="num">50</td><td class="num">45</td><td>سقف اقدام</td></tr>
+        <td class="num">36,308/548</td><td class="num">55</td><td class="num">16</td><td>سقف اقدام</td></tr>
     
-      <tr class="two"><td class="num">3</td><td>دوعاملی</td><td class="num"><b>-25</b></td><td>✗</td><td class="num">0</td>
-        <td class="num">17 (4/7/6)</td><td class="num">5 (0/5)</td>
-        <td class="num">11/15/0</td>
-        <td class="num">28,676/1,026</td><td class="num">61</td><td class="num">57</td><td>بودجه</td></tr>
+      <tr class="two"><td class="num">3</td><td>دوعاملی</td><td class="num"><b>115</b></td><td>✓</td><td class="num">4</td>
+        <td class="num">17 (12/0/5)</td><td class="num">5 (0/5)</td>
+        <td class="num">12/5/0</td>
+        <td class="num">30,668/1,234</td><td class="num">44</td><td class="num">33</td><td>خروج</td></tr>
     
-      <tr class="base"><td class="num">4</td><td>Baseline</td><td class="num"><b>60</b></td><td>✓</td><td class="num">3</td>
-        <td class="num">18 (11/0/7)</td><td class="num">14 (0/14)</td>
+      <tr class="base"><td class="num">4</td><td>Baseline</td><td class="num"><b>-115</b></td><td>✗</td><td class="num">1</td>
+        <td class="num">30 (5/25/0)</td><td class="num">25 (0/25)</td>
         <td class="num">—</td>
-        <td class="num">13,794/364</td><td class="num">25</td><td class="num">23</td><td>خروج</td></tr>
+        <td class="num">36,308/548</td><td class="num">55</td><td class="num">15</td><td>سقف اقدام</td></tr>
     
-      <tr class="two"><td class="num">4</td><td>دوعاملی</td><td class="num"><b>-40</b></td><td>✗</td><td class="num">1</td>
-        <td class="num">17 (4/6/7)</td><td class="num">10 (0/10)</td>
-        <td class="num">10/10/0</td>
-        <td class="num">28,481/1,292</td><td class="num">60</td><td class="num">79</td><td>بودجه</td></tr>
+      <tr class="two"><td class="num">4</td><td>دوعاملی</td><td class="num"><b>115</b></td><td>✓</td><td class="num">4</td>
+        <td class="num">17 (12/1/4)</td><td class="num">5 (0/5)</td>
+        <td class="num">13/4/0</td>
+        <td class="num">30,688/1,279</td><td class="num">44</td><td class="num">35</td><td>خروج</td></tr>
     
-      <tr class="base"><td class="num">5</td><td>Baseline</td><td class="num"><b>-130</b></td><td>✗</td><td class="num">1</td>
-        <td class="num">29 (10/11/8)</td><td class="num">28 (0/28)</td>
+      <tr class="base"><td class="num">5</td><td>Baseline</td><td class="num"><b>-115</b></td><td>✗</td><td class="num">1</td>
+        <td class="num">30 (5/25/0)</td><td class="num">25 (0/25)</td>
         <td class="num">—</td>
-        <td class="num">28,634/735</td><td class="num">49</td><td class="num">46</td><td>بودجه</td></tr>
+        <td class="num">36,308/548</td><td class="num">55</td><td class="num">16</td><td>سقف اقدام</td></tr>
     
-      <tr class="two"><td class="num">5</td><td>دوعاملی</td><td class="num"><b>-35</b></td><td>✗</td><td class="num">1</td>
-        <td class="num">16 (3/3/10)</td><td class="num">9 (1/8)</td>
-        <td class="num">6/15/0</td>
-        <td class="num">28,690/1,201</td><td class="num">60</td><td class="num">70</td><td>بودجه</td></tr>
+      <tr class="two"><td class="num">5</td><td>دوعاملی</td><td class="num"><b>115</b></td><td>✓</td><td class="num">4</td>
+        <td class="num">17 (12/0/5)</td><td class="num">5 (0/5)</td>
+        <td class="num">12/5/0</td>
+        <td class="num">30,663/1,275</td><td class="num">44</td><td class="num">36</td><td>خروج</td></tr>
+    
+      <tr class="base"><td class="num">6</td><td>Baseline</td><td class="num"><b>-115</b></td><td>✗</td><td class="num">1</td>
+        <td class="num">30 (5/25/0)</td><td class="num">25 (0/25)</td>
+        <td class="num">—</td>
+        <td class="num">36,308/548</td><td class="num">55</td><td class="num">15</td><td>سقف اقدام</td></tr>
+    
+      <tr class="two"><td class="num">6</td><td>دوعاملی</td><td class="num"><b>115</b></td><td>✓</td><td class="num">4</td>
+        <td class="num">17 (12/1/4)</td><td class="num">5 (0/5)</td>
+        <td class="num">13/4/0</td>
+        <td class="num">30,674/1,261</td><td class="num">44</td><td class="num">35</td><td>خروج</td></tr>
+    
+      <tr class="base"><td class="num">7</td><td>Baseline</td><td class="num"><b>-115</b></td><td>✗</td><td class="num">1</td>
+        <td class="num">30 (5/25/0)</td><td class="num">25 (0/25)</td>
+        <td class="num">—</td>
+        <td class="num">36,308/548</td><td class="num">55</td><td class="num">15</td><td>سقف اقدام</td></tr>
+    
+      <tr class="two"><td class="num">7</td><td>دوعاملی</td><td class="num"><b>115</b></td><td>✓</td><td class="num">4</td>
+        <td class="num">17 (12/2/3)</td><td class="num">5 (0/5)</td>
+        <td class="num">14/3/0</td>
+        <td class="num">30,699/1,297</td><td class="num">44</td><td class="num">36</td><td>خروج</td></tr>
+    
+      <tr class="base"><td class="num">8</td><td>Baseline</td><td class="num"><b>-115</b></td><td>✗</td><td class="num">1</td>
+        <td class="num">30 (5/25/0)</td><td class="num">25 (0/25)</td>
+        <td class="num">—</td>
+        <td class="num">36,308/548</td><td class="num">55</td><td class="num">15</td><td>سقف اقدام</td></tr>
+    
+      <tr class="two"><td class="num">8</td><td>دوعاملی</td><td class="num"><b>110</b></td><td>✓</td><td class="num">4</td>
+        <td class="num">19 (12/2/5)</td><td class="num">6 (0/6)</td>
+        <td class="num">14/6/0</td>
+        <td class="num">36,724/1,520</td><td class="num">52</td><td class="num">42</td><td>خروج</td></tr>
+    
+      <tr class="base"><td class="num">9</td><td>Baseline</td><td class="num"><b>-115</b></td><td>✗</td><td class="num">1</td>
+        <td class="num">30 (5/25/0)</td><td class="num">25 (0/25)</td>
+        <td class="num">—</td>
+        <td class="num">36,308/548</td><td class="num">55</td><td class="num">17</td><td>سقف اقدام</td></tr>
+    
+      <tr class="two"><td class="num">9</td><td>دوعاملی</td><td class="num"><b>115</b></td><td>✓</td><td class="num">4</td>
+        <td class="num">17 (12/0/5)</td><td class="num">5 (0/5)</td>
+        <td class="num">12/5/0</td>
+        <td class="num">30,654/1,218</td><td class="num">44</td><td class="num">34</td><td>خروج</td></tr>
+    
+      <tr class="base"><td class="num">10</td><td>Baseline</td><td class="num"><b>-115</b></td><td>✗</td><td class="num">1</td>
+        <td class="num">30 (5/25/0)</td><td class="num">25 (0/25)</td>
+        <td class="num">—</td>
+        <td class="num">36,308/548</td><td class="num">55</td><td class="num">15</td><td>سقف اقدام</td></tr>
+    
+      <tr class="two"><td class="num">10</td><td>دوعاملی</td><td class="num"><b>115</b></td><td>✓</td><td class="num">4</td>
+        <td class="num">17 (12/1/4)</td><td class="num">5 (0/5)</td>
+        <td class="num">13/4/0</td>
+        <td class="num">30,679/1,288</td><td class="num">44</td><td class="num">36</td><td>خروج</td></tr>
     
     </tbody>
     <caption>P/R/F: اقدام از پیشنهاد اولیه / پس از اصلاح / Fallback. S/L: نامعتبر ساختاری / غیرقانونی. Critic: تأیید / رد اقدام معتبر / تأیید اقدام نامعتبر.</caption>
   </table>
 
-  <div class="callout">با n = ۵ جفت، کوچک‌ترین p-value دوطرفه‌ی آزمون Wilcoxon برابر <span class="ltr">2/2⁵ = 0.0625</span> است؛ بنابراین هیچ تفاوتی در سطح ۰٫۰۵ قابل ادعا نیست و نتایج به‌صورت توصیفی (اندازه و جهت تفاضل‌های جفتی) تفسیر می‌شوند.</div>
+  <div class="callout">ستون p: آزمون رتبه‌ای علامت‌دار Wilcoxon، دقیق و دوطرفه، روی تفاضل‌های جفتی (جفت‌های با تفاضل صفر کنار گذاشته می‌شوند). با ۵ جفت کوچک‌ترین p ممکن
+    <span class="ltr">2/2⁵ = 0.0625</span> است و هیچ تفاوتی در سطح ۰٫۰۵ قابل ادعا نیست؛ برای همین ارزیابی نهایی با 10 جفت اجرا شد.</div>
 </section>
 
 
 <!-- ============================================================ 9. analysis -->
 <section class="major s-ox">
-  <h2><span class="n">۹</span>تحلیل نتایج، خطاهای مهم و الگوهای شکست</h2>
+  <h2><span class="n">۱۰</span>تحلیل نتایج، خطاهای مهم و الگوهای شکست</h2>
   
   <table>
-    <thead><tr><th>الگو (مجموع ۵ اپیزود)</th><th class="num">Baseline</th><th class="num">دوعاملی</th></tr></thead>
-    <tbody><tr><td>خطای ساختاری JSON</td><td class="num">0</td><td class="num">1</td></tr><tr><td>پیشنهاد غیرقانونی</td><td class="num">116</td><td class="num">37</td></tr><tr><td>inspect تکراری یک اتاق</td><td class="num">36</td><td class="num">51</td></tr><tr><td>رفت‌وبرگشت A→B→A</td><td class="num">34</td><td class="num">8</td></tr><tr><td>اقدام‌های اجراشده از Fallback</td><td class="num">46</td><td class="num">39</td></tr><tr><td>رد اقدام معتبر توسط Critic</td><td class="num">0</td><td class="num">68</td></tr><tr><td>تأیید اقدام نامعتبر توسط Critic</td><td class="num">0</td><td class="num">0</td></tr><tr><td>خروجی ناخوانای Critic</td><td class="num">0</td><td class="num">1</td></tr></tbody>
+    <thead><tr><th>الگو (مجموع 10 اپیزود هر سیستم)</th><th class="num">Baseline</th><th class="num">دوعاملی</th></tr></thead>
+    <tbody><tr><td>خطای ساختاری JSON</td><td class="num">0</td><td class="num">0</td></tr><tr><td>پیشنهاد غیرقانونی</td><td class="num">250</td><td class="num">51</td></tr><tr><td>inspect تکراری یک اتاق</td><td class="num">250</td><td class="num">0</td></tr><tr><td>رفت‌وبرگشت A→B→A</td><td class="num">0</td><td class="num">12</td></tr><tr><td>اقدام‌های اجراشده از Fallback</td><td class="num">0</td><td class="num">43</td></tr><tr><td>رد اقدام معتبر توسط Critic</td><td class="num">0</td><td class="num">44</td></tr><tr><td>تأیید اقدام نامعتبر توسط Critic</td><td class="num">0</td><td class="num">0</td></tr><tr><td>خروجی ناخوانای Critic</td><td class="num">0</td><td class="num">0</td></tr></tbody>
   </table>
   
-  
-  <h3>اجرای آزمایشی (pilot) و هزینه‌ی توکن Critic</h3>
-  <table>
-    <thead><tr><th>اجرا</th><th class="num">موفقیت</th><th class="num">R میانگین</th><th class="num">اقدام</th><th class="num">توکن به‌ازای هر اقدام</th><th>علت پایان (۵ اپیزود)</th></tr></thead>
-    <tbody>
-    
-      
-      <tr class="two"><td>pilot — دوعاملی (Critic حدود ۶۵۰ توکن)</td><td class="num">0%</td><td class="num">-48.0</td><td class="num">14.4</td>
-        <td class="num">2050</td>
-        <td class="code">token_budget×5</td></tr>
-    
-      
-      <tr class="base"><td>pilot — Baseline</td><td class="num">40%</td><td class="num">-54.0</td><td class="num">26.2</td>
-        <td class="num">896</td>
-        <td class="code">exit_reached×2, max_actions×2, token_budget×1</td></tr>
-    
-      
-      <tr class="two"><td>نهایی — دوعاملی (Critic حدود ۳۵۰ توکن)</td><td class="num">0%</td><td class="num">-32.0</td><td class="num">16.8</td>
-        <td class="num">1770</td>
-        <td class="code">token_budget×5</td></tr>
-    
-      
-      <tr class="base"><td>نهایی — Baseline</td><td class="num">40%</td><td class="num">-54.0</td><td class="num">26.2</td>
-        <td class="num">896</td>
-        <td class="code">exit_reached×2, max_actions×2, token_budget×1</td></tr>
-    
-    </tbody>
-    <caption>تنها تفاوت pilot و اجرای نهایی، پرامپت Critic است (DECISIONS D16)؛ پرامپت Producer یکسان است و اپیزودهای Baseline دقیقاً تکرار شدند.</caption>
-  </table>
-  
-  <h3>یافته‌ی اصلی: نقد یک مدل ۱٫۵ میلیاردی، خطا را کم می‌کند ولی پیشرفت نمی‌سازد</h3>
+  <h3>یافته‌ی اصلی: Critic چیزی را می‌گیرد که Validator نمی‌تواند</h3>
 <p>
-  در اجرای نهایی، سیستم دوعاملی در هیچ اپیزودی به خروج نرسید و هر ۵ اپیزود با پایان بودجه‌ی ۳۰ هزار توکن، پس از ۱۶ تا ۱۸ اقدام، متوقف شدند.
-  Baseline در ۲ جفت از ۵ جفت به خروج رسید (۲۴ و ۱۸ اقدام)، ولی در ۳ جفت دیگر به سقف ۳۰ اقدام یا بودجه خورد و امتیازهای بسیار منفی گرفت.
-  بنابراین میانگین امتیاز دوعاملی (<span class="ltr">−32 ± 5.7</span>) از Baseline (<span class="ltr">−54 ± 89</span>) بالاتر است و در ۳ جفت از ۵ جفت بهتر بوده،
-  ولی این برتری از «کمتر باختن» می‌آید، نه از «بیشتر بردن»: Baseline پرنوسان است (دو موفقیت و سه شکست سنگین) و دوعاملی پایدار ولی همیشه ناموفق.
+  Validator فقط قانونی بودن را می‌سنجد. شکست Baseline از جنس دیگری است: Producer در آشپزخانه بارها <code>move north</code> را پیشنهاد می‌دهد که به دلیل قفل بودن در
+  (<code>E_LOCKED</code>) رد می‌شود؛ در دور اصلاح، تنها با بازخورد Validator، به <code>inspect</code> پناه می‌برد که همیشه قانونی است و اجرا می‌شود. این چرخه در هر ۱۰ اپیزود Baseline
+  ۲۵ بار تکرار شد: ۲۵۰ پیشنهاد غیرقانونی (همه <code>E_LOCKED</code>)، ۲۵۰ inspect تکراری و رسیدن به سقف ۳۰ اقدام. چون این اصلاح «قانونی» است، Fallback هم هیچ‌وقت فعال نمی‌شود.
+</p>
+<p>
+  در سیستم دوعاملی همین Producer همین اشتباه را می‌کند، ولی Critic اصلاحِ بی‌فایده را با معیار «اتلاف» رد می‌کند. پس از رد دوم، Fallback فعال می‌شود: در ۱۲ مورد خود پیشنهاد Critic
+  (مثلاً <code>move west</code>) اجرا شد و در ۳۱ مورد برنامه‌ریز قاعده‌محور. هر ۴۳ اقدام Fallback سیستم دوعاملی با ردِ یک اقدام معتبر ولی بی‌فایده توسط Critic آغاز شد.
+  نتیجه: صفر inspect تکراری، رسیدن به خروج در ۱۷ اقدام و کشف هر ۴ سرنخ.
 </p>
 <ul>
-  <li><b>نرخ پیشنهاد نامعتبر نصف شد</b> (<span class="ltr">57.7% → 25.2%</span>، کمتر در هر ۵ جفت). دلیلش بیشتر Critic نیست بلکه نوع اقدام‌هایی است که Critic به سمتشان هل می‌دهد (بند بعد).</li>
-  <li><b>Critic تقریباً همیشه «inspect» پیشنهاد می‌دهد.</b> در ۸۷ مورد از ۱۰۵ ردِ Critic، پیشنهاد او <code>inspect</code> بود. Producer در دور اصلاح همین را تکرار می‌کند و اگر آن هم رد شود،
-    اولین تلاش Fallback همان پیشنهاد Critic است. <code>inspect</code> همیشه قانونی است، پس از Validator می‌گذرد؛ نتیجه این‌که <b>۵۱ اقدام از ۸۴ اقدام سیستم دوعاملی، inspect تکراری یک اتاق</b> بود.
-    یعنی Critic نرخ خطا را با هدایت عامل به یک اقدام بی‌خطر ولی بی‌فایده پایین آورده است.</li>
-  <li><b>Critic بیش از حد رد می‌کند (over-rejection).</b> از ۱۱۳ پیشنهاد معتبری که Critic دید، ۶۸ مورد (۶۰٪) را رد کرد؛ در حالی که هیچ پیشنهاد نامعتبری را تأیید نکرد (<code>critic_approved_invalid = 0</code>).
-    بخش «درست» رفتار Critic تقریباً همان پیام Validator است؛ بخش راهبردی‌اش پرنویز است.</li>
-  <li><b>هزینه:</b> در هر جفت، دوعاملی ۱۱ تا ۳۵ فراخوانی بیشتر و ۲۰ فراخوانی بیشتر به‌طور میانگین داشت؛ حدود ۱۷۷۰ توکن به‌ازای هر اقدام در برابر حدود ۹۰۰ توکن در Baseline. با بودجه‌ی برابر،
-    دوعاملی حداکثر حدود ۱۷ اقدام «می‌خرد»، در حالی که موفقیت‌های Baseline ۱۸ و ۲۴ اقدام لازم داشتند.</li>
-  <li><b>رفت‌وبرگشت کمتر:</b> Critic رفت‌وبرگشت A→B→A را کم کرد (۸ در برابر ۳۴)، که تنها اثر راهبردی مثبت قابل مشاهده است؛ ولی جایش را inspect تکراری گرفت.</li>
-  <li><b>خطای ساختاری تقریباً صفر:</b> فقط یک خطای <code>E_SCHEMA</code> در کل آزمایش لوکال؛ prefill و پارسر سخت‌گیر کار کرده‌اند و همه‌ی خطاها از نوع قانونی بودن‌اند:
-    مسیر ناموجود (<code>E_NO_PASSAGE</code>)، استفاده از کلیدی که برداشته نشده (<code>E_NOT_IN_INVENTORY</code>)، تلاش برای «use» روی سرنخ (<code>E_NOT_USABLE</code>) و شیء دیده‌نشده (<code>E_NOT_VISIBLE</code>).</li>
+  <li><b>رفتار Critic:</b> ۱۲۹ تأیید (همه برای اقدام معتبر)، ۵۱ رد برای اقدام نامعتبر (یعنی همه‌ی پیشنهادهای نامعتبری که دید)، ۴۴ رد برای اقدام معتبر که تقریباً همه با برچسب «اتلاف» بودند
+    و هیچ تأییدی برای اقدام نامعتبر (<code>critic_approved_invalid = 0</code>). خروجی ناخوانا هم نداشت.</li>
+  <li><b>پیشنهاد نامعتبر:</b> نرخ تجمیعی از <span class="ltr">45.5%</span> به <span class="ltr">22.8%</span> رسید (۵۱ در برابر ۲۵۰). این کاهش از Critic نیست، چون Critic پیشنهاد اولیه را
+    قبل از Validator نمی‌بیند؛ از این است که سیستم دوعاملی در حلقه‌ی در قفل نمی‌ماند. خطاهای باقی‌مانده: در قفل (۲۰)، استفاده از کلیدی که برداشته نشده (۱۱)، مسیر ناموجود (۱۰) و مقصد نامعتبر (۱۰).</li>
+  <li><b>خطای ساختاری صفر:</b> در هیچ‌یک از دو سیستم خطای JSON نبود؛ prefill، پارسر سخت‌گیر و یادآوری «همیشه هر دو کلید» کافی بود.</li>
+  <li><b>هزینه:</b> سیستم دوعاملی به‌ازای هر اقدام حدود ۱۹۰۰ توکن خرج می‌کند و Baseline حدود ۱۲۰۰، ولی چون دوعاملی در ۱۷ اقدام تمام می‌کند و Baseline هر ۳۰ اقدام را مصرف می‌کند،
+    کل توکن اپیزود دوعاملی کمتر است (<span class="ltr">32.6k</span> در برابر <span class="ltr">36.9k</span>). زمان اجرا با وجود فراخوانی کمتر (۴۴۸ در برابر ۵۵۰) بیشتر است (حدود ۳۵ در برابر ۱۵ ثانیه)،
+    چون خروجی Critic (استدلال و پیشنهاد) بسیار بلندتر از JSON یک اقدام است.</li>
+  <li><b>رفت‌وبرگشت:</b> سیستم دوعاملی ۱۲ رفت‌وبرگشت دارد (آشپزخانه → تالار)، که نتیجه‌ی کاوش آشپزخانه برای سرنخ آن و سپس برگشتن به مسیر کتابخانه است؛ Baseline هرگز از آشپزخانه بیرون نمی‌آید.</li>
 </ul>
 
-<h3>نقش Fallback</h3>
+<h3>پایداری نتیجه و تکرارپذیری</h3>
 <p>
-  در هیچ‌کدام از دو سیستم «موفقیت بدون Fallback» رخ نداد: هر دو موفقیت Baseline به ۱۰ و ۷ اقدام Fallback تکیه داشتند (برنامه‌ریز آن‌ها را به کلید برنجی و در آشپزخانه رساند).
-  ۳۵٪ اقدام‌های Baseline و ۴۶٪ اقدام‌های دوعاملی از Fallback آمده‌اند. یعنی با این مدل، بخش بزرگی از پیشرفت در بازی کار سیاست قاعده‌محور است و نه عامل‌ها؛ این عدد جداگانه گزارش شد تا اثر Critic با اثر Fallback اشتباه نشود.
+  با این مدل خروجی‌ها بسیار کوتاه‌اند و توزیع هر تصمیم بسیار متمرکز است: در ارزیابی نهایی، در هر فراخوانی Baseline با ۱۰ seed متفاوت دقیقاً یک متن تولید شد. یعنی ۱۰ جفت عمدتاً
+  یک مسیر را برای هر سیستم تکرار می‌کنند (یک جفت دوعاملی مسیر متفاوتی رفت: ۱۹ اقدام، امتیاز ۱۱۰). بنابراین p-value آزمون Wilcoxon تفاوت را برای این توزیع seed نشان می‌دهد، نه برای
+  تنوع گسترده‌ی رفتار. شاهد مستقل‌تر، جست‌وجوی شبکه‌ای است که شش تنظیم مختلف temperature و top_p را روی سه seed دیگر آزمود: سیستم دوعاملی در هر ۱۸ اپیزود به خروج رسید
+  (میانگین امتیاز ۱۱۲ تا ۱۱۳) و Baseline فقط در ۴ اپیزود.
 </p>
 
-<h3>اجرای آزمایشی: دو شکل شکست Critic</h3>
+<h3>مسیر توسعه</h3>
 <p>
-  در pilot، پرامپت Critic حدود ۶۵۰ توکن داشت (فهرست کامل اقدام‌ها و متن نتیجه‌ی اقدام‌های قبلی). آن Critic تقریباً «مهر تأیید» بود: ۴۸ از ۵۲ پیشنهاد معتبر را تأیید و همه‌ی ۶۰ پیشنهاد نامعتبر را
-  (به تبع Validator) رد کرد. چون seed هر فراخوانی در دو سیستم یکسان است، مسیر دوعاملی در pilot عملاً <b>پیشوند همان مسیر Baseline</b> بود؛ مثلاً در جفت ۴ دوعاملی همان ۱۵ اقدام اول Baseline را رفت و
-  درست ۳ اقدام مانده به همان خروجی، بودجه‌اش تمام شد. پس آن Critic هیچ تصمیمی را عوض نکرد و فقط هزینه را دو برابر کرد. با فشرده کردن پرامپت (حدود ۳۵۰ توکن)، Critic به سمت دیگر غلتید: سخت‌گیر شد
-  و به‌جای تأیید، «inspect» پیشنهاد داد. هر دو حالت همان چیزی است که ادبیات پیش‌بینی می‌کند: مدل کوچک بدون verifier قوی، نقد راهبردی قابل اعتمادی تولید نمی‌کند (Huang و همکاران ۲۰۲۴؛ Zhang و همکاران ۲۰۲۴).
+  این نتیجه حاصل چند اصلاح در طراحی بود که همه روی seedهای تنظیم انجام شدند (DECISIONS، D17 تا D21): تعویض مدل به Qwen3-4B طبق اجازه‌ی دستیاران آموزشی، افزایش برابر بودجه‌ی توکن،
+  تفکیک نقش‌ها در پرامپت (قواعد بازی برای Producer، معیارهای ارزیابی برای Critic)، دادن فهرست اقدام‌ها به Critic (بدون آن «برداشتن کلید» را غیرقانونی می‌دانست)، معتبر دانستن نظر Validator
+  درباره‌ی قانونی بودن، و پرهیز Fallback از پیشنهادِ تکرار inspect. یک تغییر (نمایش پیشنهادهای ردشده‌ی گام‌های قبل به Producer) آزموده و کنار گذاشته شد، چون به سیستم دوعاملی کمکی نکرد
+  و فقط باعث تکرار خطا در Baseline می‌شد. ارزیابی نهایی روی ۱۰ جفت با seedهایی انجام شد که در هیچ مرحله‌ای از توسعه اجرا نشده بودند.
 </p>
 
-<h3>جمع‌بندی اثر چرخه‌ی نقد و اصلاح</h3>
+<h3>ارتباط با پیشینه</h3>
 <ul>
-  <li><b>اصلاح پس از پیشنهاد غیرقانونی:</b> در Baseline (فقط بازخورد Validator) تنها ۲۳ مورد از ۶۹ پیشنهاد غیرقانونی در دور اصلاح قانونی شدند (۳۳٪)، در دوعاملی ۲۷ از ۳۲ (۸۴٪).
-    ولی بیشتر این «اصلاح‌ها» جایگزین کردن اقدام با <code>inspect</code> پیشنهادی Critic است، نه رفع واقعی خطا. با <span class="ltr">gpt-4o-mini</span> همین پیام Validator به‌تنهایی ۱۰۰٪ پیشنهادهای غیرقانونی را
-    در هر دو سیستم اصلاح کرد؛ یعنی بازخورد بیرونی قطعی برای مدل توانا کافی است (الگوی CRITIC، Gou و همکاران) و مدل کوچک حتی از آن هم کم بهره می‌برد.</li>
-  <li><b>نقد راهبردی همان مدل ۱٫۵B ارزش افزوده‌ی خالص ندارد:</b> یا تأیید بی‌قیدوشرط است یا رد بیش از حد با پیشنهاد تکراری؛ و در هر دو حالت، هزینه‌ی دوبرابری توکن زیر بودجه‌ی برابر، اپیزود را قبل از رسیدن به خروج تمام می‌کند.</li>
-  <li><b>با مدل قوی‌تر (بخش ۱۰)</b> هر دو سیستم موفق‌اند و امتیاز برابر است؛ Critic گاهی رفت‌وبرگشت را حذف می‌کند و گاهی با رد اقدام معتبر Fallback را فعال می‌کند. پس اثر Critic به کیفیت مدل نقدکننده وابسته است و هزینه‌اش ثابت است.</li>
-  <li><b>پیشنهاد بهبود (آزموده نشده):</b> Critic قوی‌تر از Producer (مثلاً همان gpt-4o-mini)، یا یک فیلتر قاعده‌محور که پیشنهادهای «بی‌خطر ولی بی‌فایده» (مثل inspect تکراری) را پیش از اجرا کنار بگذارد.</li>
+  <li>CRITIC (Gou و همکاران) بازخورد بیرونی را عامل اصلی اصلاح می‌داند؛ این‌جا Validator همان بازخورد بیرونی برای قانونی بودن است و به‌تنهایی جلوی حلقه‌ی Baseline را نمی‌گیرد، چون اقدامِ
+    حلقه قانونی است.</li>
+  <li>Huang و همکاران و Zhang و همکاران نشان دادند خوداصلاحی مدل کوچک بدون verifier قوی کمک نمی‌کند. Critic این‌جا مدل جداگانه‌ای نیست، ولی با نقش و معیارهای صریح، کار یک verifier
+    راهبردیِ محدود را انجام می‌دهد: تشخیص اتلاف. ارزش افزوده‌اش در «ردِ به‌موقع» است، نه در تولید اقدام بهتر؛ بیشتر اقدام‌های جایگزین را برنامه‌ریز Fallback داده است.</li>
 </ul>
 </section>
 
-
-<section class="major s-blue">
-  <h2><span class="n">۱۰</span>آزمایش تکمیلی با API (<span class="ltr">gpt-4o-mini</span> از طریق AvalAI)</h2>
-  <p>
-    برای سنجش اثر Critic وقتی مدل قوی‌تر است، همان پروتکل با <span class="ltr">gpt-4o-mini</span> از طریق AvalAI اجرا شد. AvalAI مدل
-    <span class="ltr">Qwen2.5-1.5B</span> را ارائه نمی‌کند، پس این بخش تکمیلی است و در نتیجه‌گیری اصلی وارد نمی‌شود. در API، به‌جای prefill از JSON mode
-    استفاده شد و <span class="ltr mono">top_k</span> و <span class="ltr mono">repetition_penalty</span> جزو Chat Completions نیستند؛ توکن‌ها از فیلد <span class="ltr mono">usage</span> پاسخ‌ها شمرده شدند.
-  </p>
-  
-  
-  <table>
-    <thead><tr><th>معیار</th><th class="num">Baseline</th><th class="num">دوعاملی</th><th class="num">Δ جفتی</th><th class="num">جفت‌های بیشتر برای دوعاملی</th></tr></thead>
-    <tbody>
-      <tr><td>نرخ موفقیت (رسیدن به خروج)</td><td class="num">100%</td><td class="num">100%</td><td class="num">—</td><td class="num">—</td></tr>
-      <tr><td>موفقیت بدون هیچ اقدام Fallback</td><td class="num">100%</td><td class="num">0%</td><td class="num">—</td><td class="num">—</td></tr>
-      
-      <tr><td>امتیاز R</td><td class="num">97.0 ± 4.5</td><td class="num">97.0 ± 4.5</td><td class="num"><span class="">0.0</span></td><td class="num">2 / 5</td></tr>
-      
-      <tr><td>اقدام‌های اجراشده</td><td class="num">12.8 ± 3.0</td><td class="num">12.2 ± 3.0</td><td class="num"><span class="better">-0.6</span></td><td class="num">1 / 5</td></tr>
-      
-      <tr><td>سرنخ‌ها</td><td class="num">1.0 ± 0.0</td><td class="num">1.0 ± 0.0</td><td class="num"><span class="">0.0</span></td><td class="num">0 / 5</td></tr>
-      
-      <tr><td>پیشنهاد نامعتبر (I)</td><td class="num">2.6 ± 0.9</td><td class="num">2.6 ± 0.9</td><td class="num"><span class="">0.0</span></td><td class="num">1 / 5</td></tr>
-      
-      <tr><td>نرخ پیشنهاد نامعتبر</td><td class="num">0.167 ± 0.025</td><td class="num">0.147 ± 0.010</td><td class="num"><span class="better">-0.020</span></td><td class="num">0 / 5</td></tr>
-      
-      <tr><td>اقدام‌های Fallback</td><td class="num">0.0 ± 0.0</td><td class="num">3.6 ± 2.3</td><td class="num"><span class="worse">+3.6</span></td><td class="num">5 / 5</td></tr>
-      
-      <tr><td>فراخوانی مدل</td><td class="num">15.4 ± 3.8</td><td class="num">35.2 ± 11.0</td><td class="num"><span class="worse">+19.8</span></td><td class="num">5 / 5</td></tr>
-      
-      <tr><td>توکن (ورودی + خروجی)</td><td class="num">8,327 ± 2,086</td><td class="num">17,500 ± 5,426</td><td class="num"><span class="worse">+9,173</span></td><td class="num">5 / 5</td></tr>
-      
-      <tr><td>زمان اجرا (ثانیه)</td><td class="num">73.6 ± 21.0</td><td class="num">173.3 ± 51.7</td><td class="num"><span class="worse">+99.6</span></td><td class="num">5 / 5</td></tr>
-      
-      <tr><td>نرخ تجمیعی پیشنهاد نامعتبر (کل نامعتبر ÷ کل پیشنهاد)</td><td class="num">16.9%</td><td class="num">14.8%</td><td class="num">—</td><td class="num">—</td></tr>
-    </tbody>
-    <caption>جدول ۲ — نتایج تکمیلی API. میانگین ± انحراف معیار روی 5 جفت؛ Δ = دوعاملی منهای Baseline (سبز: بهتر برای دوعاملی، قرمز: بدتر).</caption>
-  </table>
-  <div class="legend"><span><i style="background:#3567b5"></i>Baseline</span><span><i style="background:#b07d2b"></i>دوعاملی</span></div>
-  <div class="charts">
-    <div class="chart-box"><h4>امتیاز هر جفت</h4><svg viewBox="0 0 460 230" role="img" aria-label="امتیاز اپیزود" class="chart" direction="ltr"><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="200.0" text-anchor="end" class="tick">0</text><line x1="44" x2="454" y1="109.0" y2="109.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="113.0" text-anchor="end" class="tick">50</text><line x1="44" x2="454" y1="22.0" y2="22.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="26.0" text-anchor="end" class="tick">100</text><rect x="57.6" y="22.0" width="26.0" height="174.0" rx="3" fill="#3567b5"><title>جفت 1 — Baseline: 100</title></rect><text x="70.6" y="18.0" text-anchor="middle" class="val">100</text><rect x="85.6" y="22.0" width="26.0" height="174.0" rx="3" fill="#b07d2b"><title>جفت 1 — دوعاملی: 100</title></rect><text x="98.6" y="18.0" text-anchor="middle" class="val">100</text><text x="84.6" y="218" text-anchor="middle" class="tick">p1</text><rect x="138.8" y="30.7" width="26.0" height="165.3" rx="3" fill="#3567b5"><title>جفت 2 — Baseline: 95</title></rect><text x="151.8" y="26.7" text-anchor="middle" class="val">95</text><rect x="166.8" y="22.0" width="26.0" height="174.0" rx="3" fill="#b07d2b"><title>جفت 2 — دوعاملی: 100</title></rect><text x="179.8" y="18.0" text-anchor="middle" class="val">100</text><text x="165.8" y="218" text-anchor="middle" class="tick">p2</text><rect x="220.0" y="22.0" width="26.0" height="174.0" rx="3" fill="#3567b5"><title>جفت 3 — Baseline: 100</title></rect><text x="233.0" y="18.0" text-anchor="middle" class="val">100</text><rect x="248.0" y="39.4" width="26.0" height="156.6" rx="3" fill="#b07d2b"><title>جفت 3 — دوعاملی: 90</title></rect><text x="261.0" y="35.4" text-anchor="middle" class="val">90</text><text x="247.0" y="218" text-anchor="middle" class="tick">p3</text><rect x="301.2" y="22.0" width="26.0" height="174.0" rx="3" fill="#3567b5"><title>جفت 4 — Baseline: 100</title></rect><text x="314.2" y="18.0" text-anchor="middle" class="val">100</text><rect x="329.2" y="22.0" width="26.0" height="174.0" rx="3" fill="#b07d2b"><title>جفت 4 — دوعاملی: 100</title></rect><text x="342.2" y="18.0" text-anchor="middle" class="val">100</text><text x="328.2" y="218" text-anchor="middle" class="tick">p4</text><rect x="382.4" y="39.4" width="26.0" height="156.6" rx="3" fill="#3567b5"><title>جفت 5 — Baseline: 90</title></rect><text x="395.4" y="35.4" text-anchor="middle" class="val">90</text><rect x="410.4" y="30.7" width="26.0" height="165.3" rx="3" fill="#b07d2b"><title>جفت 5 — دوعاملی: 95</title></rect><text x="423.4" y="26.7" text-anchor="middle" class="val">95</text><text x="409.4" y="218" text-anchor="middle" class="tick">p5</text><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#9aa39a"/></svg></div>
-    <div class="chart-box"><h4>اقدام‌های اجراشده</h4><svg viewBox="0 0 460 230" role="img" aria-label="اقدام‌های اجراشده" class="chart" direction="ltr"><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="200.0" text-anchor="end" class="tick">0</text><line x1="44" x2="454" y1="109.0" y2="109.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="113.0" text-anchor="end" class="tick">9</text><line x1="44" x2="454" y1="22.0" y2="22.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="26.0" text-anchor="end" class="tick">18</text><rect x="57.6" y="80.0" width="26.0" height="116.0" rx="3" fill="#3567b5"><title>جفت 1 — Baseline: 12</title></rect><text x="70.6" y="76.0" text-anchor="middle" class="val">12</text><rect x="85.6" y="99.3" width="26.0" height="96.7" rx="3" fill="#b07d2b"><title>جفت 1 — دوعاملی: 10</title></rect><text x="98.6" y="95.3" text-anchor="middle" class="val">10</text><text x="84.6" y="218" text-anchor="middle" class="tick">p1</text><rect x="138.8" y="80.0" width="26.0" height="116.0" rx="3" fill="#3567b5"><title>جفت 2 — Baseline: 12</title></rect><text x="151.8" y="76.0" text-anchor="middle" class="val">12</text><rect x="166.8" y="99.3" width="26.0" height="96.7" rx="3" fill="#b07d2b"><title>جفت 2 — دوعاملی: 10</title></rect><text x="179.8" y="95.3" text-anchor="middle" class="val">10</text><text x="165.8" y="218" text-anchor="middle" class="tick">p2</text><rect x="220.0" y="99.3" width="26.0" height="96.7" rx="3" fill="#3567b5"><title>جفت 3 — Baseline: 10</title></rect><text x="233.0" y="95.3" text-anchor="middle" class="val">10</text><rect x="248.0" y="51.0" width="26.0" height="145.0" rx="3" fill="#b07d2b"><title>جفت 3 — دوعاملی: 15</title></rect><text x="261.0" y="47.0" text-anchor="middle" class="val">15</text><text x="247.0" y="218" text-anchor="middle" class="tick">p3</text><rect x="301.2" y="80.0" width="26.0" height="116.0" rx="3" fill="#3567b5"><title>جفت 4 — Baseline: 12</title></rect><text x="314.2" y="76.0" text-anchor="middle" class="val">12</text><rect x="329.2" y="99.3" width="26.0" height="96.7" rx="3" fill="#b07d2b"><title>جفت 4 — دوعاملی: 10</title></rect><text x="342.2" y="95.3" text-anchor="middle" class="val">10</text><text x="328.2" y="218" text-anchor="middle" class="tick">p4</text><rect x="382.4" y="22.0" width="26.0" height="174.0" rx="3" fill="#3567b5"><title>جفت 5 — Baseline: 18</title></rect><text x="395.4" y="18.0" text-anchor="middle" class="val">18</text><rect x="410.4" y="41.3" width="26.0" height="154.7" rx="3" fill="#b07d2b"><title>جفت 5 — دوعاملی: 16</title></rect><text x="423.4" y="37.3" text-anchor="middle" class="val">16</text><text x="409.4" y="218" text-anchor="middle" class="tick">p5</text><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#9aa39a"/></svg></div>
-    <div class="chart-box"><h4>توکن مصرفی</h4><svg viewBox="0 0 460 230" role="img" aria-label="توکن مصرفی" class="chart" direction="ltr"><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="200.0" text-anchor="end" class="tick">0.0k</text><line x1="44" x2="454" y1="109.0" y2="109.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="113.0" text-anchor="end" class="tick">12.4k</text><line x1="44" x2="454" y1="22.0" y2="22.0" stroke="#e1e5df" stroke-width="1"/><text x="38" y="26.0" text-anchor="end" class="tick">24.9k</text><rect x="57.6" y="143.5" width="26.0" height="52.5" rx="3" fill="#3567b5"><title>جفت 1 — Baseline: 7.5k</title></rect><text x="70.6" y="139.5" text-anchor="middle" class="val">7.5k</text><rect x="85.6" y="98.0" width="26.0" height="98.0" rx="3" fill="#b07d2b"><title>جفت 1 — دوعاملی: 14.0k</title></rect><text x="98.6" y="94.0" text-anchor="middle" class="val">14.0k</text><text x="84.6" y="218" text-anchor="middle" class="tick">p1</text><rect x="138.8" y="138.8" width="26.0" height="57.2" rx="3" fill="#3567b5"><title>جفت 2 — Baseline: 8.2k</title></rect><text x="151.8" y="134.8" text-anchor="middle" class="val">8.2k</text><rect x="166.8" y="105.8" width="26.0" height="90.2" rx="3" fill="#b07d2b"><title>جفت 2 — دوعاملی: 12.9k</title></rect><text x="179.8" y="101.8" text-anchor="middle" class="val">12.9k</text><text x="165.8" y="218" text-anchor="middle" class="tick">p2</text><rect x="220.0" y="150.1" width="26.0" height="45.9" rx="3" fill="#3567b5"><title>جفت 3 — Baseline: 6.6k</title></rect><text x="233.0" y="146.1" text-anchor="middle" class="val">6.6k</text><rect x="248.0" y="22.0" width="26.0" height="174.0" rx="3" fill="#b07d2b"><title>جفت 3 — دوعاملی: 24.9k</title></rect><text x="261.0" y="18.0" text-anchor="middle" class="val">24.9k</text><text x="247.0" y="218" text-anchor="middle" class="tick">p3</text><rect x="301.2" y="143.5" width="26.0" height="52.5" rx="3" fill="#3567b5"><title>جفت 4 — Baseline: 7.5k</title></rect><text x="314.2" y="139.5" text-anchor="middle" class="val">7.5k</text><rect x="329.2" y="97.9" width="26.0" height="98.1" rx="3" fill="#b07d2b"><title>جفت 4 — دوعاملی: 14.0k</title></rect><text x="342.2" y="93.9" text-anchor="middle" class="val">14.0k</text><text x="328.2" y="218" text-anchor="middle" class="tick">p4</text><rect x="382.4" y="112.6" width="26.0" height="83.4" rx="3" fill="#3567b5"><title>جفت 5 — Baseline: 11.9k</title></rect><text x="395.4" y="108.6" text-anchor="middle" class="val">11.9k</text><rect x="410.4" y="43.9" width="26.0" height="152.1" rx="3" fill="#b07d2b"><title>جفت 5 — دوعاملی: 21.7k</title></rect><text x="423.4" y="39.9" text-anchor="middle" class="val">21.7k</text><text x="409.4" y="218" text-anchor="middle" class="tick">p5</text><line x1="44" x2="454" y1="196.0" y2="196.0" stroke="#9aa39a"/></svg></div>
-  </div>
-  <h3>داده‌ی خام هر اپیزود</h3>
-  <table class="raw">
-    <thead><tr><th class="num">جفت</th><th>سیستم</th><th class="num">R</th><th>خروج</th><th class="num">سرنخ</th><th class="num">اقدام (P/R/F)</th><th class="num">نامعتبر (S/L)</th><th class="num">Critic (A/RV/AI)</th><th class="num">توکن (in/out)</th><th class="num">فراخوانی</th><th class="num">ثانیه</th><th>پایان</th></tr></thead>
-    <tbody>
-    
-      <tr class="base"><td class="num">1</td><td>Baseline</td><td class="num"><b>100</b></td><td>✓</td><td class="num">1</td>
-        <td class="num">12 (10/2/0)</td><td class="num">2 (0/2)</td>
-        <td class="num">—</td>
-        <td class="num">7,280/217</td><td class="num">14</td><td class="num">68</td><td>خروج</td></tr>
-    
-      <tr class="two"><td class="num">1</td><td>دوعاملی</td><td class="num"><b>100</b></td><td>✓</td><td class="num">1</td>
-        <td class="num">10 (6/2/2)</td><td class="num">2 (0/2)</td>
-        <td class="num">8/4/0</td>
-        <td class="num">13,281/722</td><td class="num">28</td><td class="num">141</td><td>خروج</td></tr>
-    
-      <tr class="base"><td class="num">2</td><td>Baseline</td><td class="num"><b>95</b></td><td>✓</td><td class="num">1</td>
-        <td class="num">12 (9/3/0)</td><td class="num">3 (0/3)</td>
-        <td class="num">—</td>
-        <td class="num">7,921/247</td><td class="num">15</td><td class="num">67</td><td>خروج</td></tr>
-    
-      <tr class="two"><td class="num">2</td><td>دوعاملی</td><td class="num"><b>100</b></td><td>✓</td><td class="num">1</td>
-        <td class="num">10 (7/2/1)</td><td class="num">2 (0/2)</td>
-        <td class="num">9/2/0</td>
-        <td class="num">12,228/656</td><td class="num">26</td><td class="num">139</td><td>خروج</td></tr>
-    
-      <tr class="base"><td class="num">3</td><td>Baseline</td><td class="num"><b>100</b></td><td>✓</td><td class="num">1</td>
-        <td class="num">10 (8/2/0)</td><td class="num">2 (0/2)</td>
-        <td class="num">—</td>
-        <td class="num">6,371/187</td><td class="num">12</td><td class="num">57</td><td>خروج</td></tr>
-    
-      <tr class="two"><td class="num">3</td><td>دوعاملی</td><td class="num"><b>90</b></td><td>✓</td><td class="num">1</td>
-        <td class="num">15 (5/4/6)</td><td class="num">4 (0/4)</td>
-        <td class="num">9/12/0</td>
-        <td class="num">23,512/1,350</td><td class="num">50</td><td class="num">243</td><td>خروج</td></tr>
-    
-      <tr class="base"><td class="num">4</td><td>Baseline</td><td class="num"><b>100</b></td><td>✓</td><td class="num">1</td>
-        <td class="num">12 (10/2/0)</td><td class="num">2 (0/2)</td>
-        <td class="num">—</td>
-        <td class="num">7,280/217</td><td class="num">14</td><td class="num">65</td><td>خروج</td></tr>
-    
-      <tr class="two"><td class="num">4</td><td>دوعاملی</td><td class="num"><b>100</b></td><td>✓</td><td class="num">1</td>
-        <td class="num">10 (6/1/3)</td><td class="num">2 (0/2)</td>
-        <td class="num">7/5/0</td>
-        <td class="num">13,282/737</td><td class="num">28</td><td class="num">129</td><td>خروج</td></tr>
-    
-      <tr class="base"><td class="num">5</td><td>Baseline</td><td class="num"><b>90</b></td><td>✓</td><td class="num">1</td>
-        <td class="num">18 (14/4/0)</td><td class="num">4 (0/4)</td>
-        <td class="num">—</td>
-        <td class="num">11,578/337</td><td class="num">22</td><td class="num">110</td><td>خروج</td></tr>
-    
-      <tr class="two"><td class="num">5</td><td>دوعاملی</td><td class="num"><b>95</b></td><td>✓</td><td class="num">1</td>
-        <td class="num">16 (10/0/6)</td><td class="num">3 (0/3)</td>
-        <td class="num">10/9/0</td>
-        <td class="num">20,576/1,154</td><td class="num">44</td><td class="num">214</td><td>خروج</td></tr>
-    
-    </tbody>
-    <caption>P/R/F: اقدام از پیشنهاد اولیه / پس از اصلاح / Fallback. S/L: نامعتبر ساختاری / غیرقانونی. Critic: تأیید / رد اقدام معتبر / تأیید اقدام نامعتبر.</caption>
-  </table>
-
-  
-  <table>
-    <thead><tr><th>الگو (مجموع ۵ اپیزود)</th><th class="num">Baseline</th><th class="num">دوعاملی</th></tr></thead>
-    <tbody><tr><td>خطای ساختاری JSON</td><td class="num">0</td><td class="num">0</td></tr><tr><td>پیشنهاد غیرقانونی</td><td class="num">13</td><td class="num">13</td></tr><tr><td>inspect تکراری یک اتاق</td><td class="num">0</td><td class="num">3</td></tr><tr><td>رفت‌وبرگشت A→B→A</td><td class="num">9</td><td class="num">8</td></tr><tr><td>اقدام‌های اجراشده از Fallback</td><td class="num">0</td><td class="num">18</td></tr><tr><td>رد اقدام معتبر توسط Critic</td><td class="num">0</td><td class="num">32</td></tr><tr><td>تأیید اقدام نامعتبر توسط Critic</td><td class="num">0</td><td class="num">0</td></tr><tr><td>خروجی ناخوانای Critic</td><td class="num">0</td><td class="num">0</td></tr></tbody>
-  </table>
-  
-  <h3>تحلیل آزمایش تکمیلی</h3>
-<ul>
-  <li><b>هر دو سیستم در هر ۱۰ اپیزود به خروج رسیدند و میانگین امتیازشان برابر است</b> (<span class="ltr">97 ± 4.5</span>). تفاضل جفتی امتیاز در دو جفت به نفع دوعاملی (+۵)، در یک جفت به نفع Baseline (−۱۰) و در دو جفت صفر بود.</li>
-  <li><b>خطاهای تکرارشونده‌ی مدل</b> در هر دو سیستم یکسان‌اند: حرکت از در قفل قبل از باز کردنش (<code>E_LOCKED</code>) و استفاده از <code>silver_key</code> قبل از برداشتن آن (<code>E_NOT_IN_INVENTORY</code>). هر دو با یک بار اصلاح و فقط با تکیه بر پیام Validator رفع می‌شوند.</li>
-  <li><b>Critic رفت‌وبرگشت را کم کرد</b>: در جفت‌های ۱، ۲ و ۴ دوعاملی مسیر ۱۰ اقدامی را بدون رفت‌وبرگشت رفت در حالی که Baseline ۱۲ اقدام لازم داشت.</li>
-  <li><b>ولی Critic اقدام معتبر را هم زیاد رد کرد</b> (۳۲ رد معتبر در برابر ۴۳ تأیید)، که Fallback را فعال کرد: هیچ اپیزود دوعاملی بدون اقدام Fallback تمام نشد، در حالی که هیچ اپیزود Baseline به Fallback نیاز پیدا نکرد. در جفت ۳ همین رد‌ها مسیر را به ۱۵ اقدام و امتیاز ۹۰ رساند.</li>
-  <li><b>هزینه:</b> دوعاملی در هر جفت ۱٫۶ تا ۳٫۸ برابر توکن، ۱٫۷ تا ۴٫۲ برابر فراخوانی مدل و ۱٫۹ تا ۴٫۲ برابر زمان مصرف کرد.</li>
-  <li><b>نکته‌ی مشترک:</b> هیچ‌کدام کتابخانه را inspect نکردند و یک سرنخ ۱۰ امتیازی را از دست دادند؛ Critic هم چنین فرصتی را پیشنهاد نکرد، چون قضاوتش محدود به همان اقدام پیشنهادی است.</li>
-</ul>
-</section>
 
 
 <!-- ============================================================ 11. limitations + references -->
 <section class="major s-ink">
   <h2><span class="n">۱۱</span>محدودیت‌ها</h2>
   <ul>
-  <li><b>حجم نمونه:</b> ۵ جفت برای ادعای آماری کافی نیست (کوچک‌ترین p-value آزمون Wilcoxon برابر ۰٫۰۶۲۵). نتایج اکتشافی‌اند و فقط جهت و اندازه‌ی تفاوت‌ها گزارش شده است.</li>
-  <li><b>یک محیط ثابت:</b> نقشه، محل اشیا و قوانین در همه‌ی اجراها یکسان‌اند و بین جفت‌ها فقط seed فرق دارد؛ تعمیم به نقشه‌های دیگر بررسی نشده است.</li>
-  <li><b>Critic از همان مدل:</b> طبق صورت تمرین، Critic همان Qwen2.5-1.5B است. ادبیات (Huang و همکاران ۲۰۲۴؛ Zhang و همکاران ۲۰۲۴) پیش‌بینی می‌کند نقد راهبردی یک مدل کوچک بدون verifier قوی پرنویز باشد؛ این‌جا Validator برای «قانونی بودن» verifier قوی است، ولی برای «راهبرد» نیست.</li>
-  <li><b>Fallback قوی:</b> برنامه‌ریز قاعده‌محور با دانش قابل مشاهده می‌تواند به‌تنهایی فرار کند؛ برای همین سهم Fallback و «موفقیت بدون Fallback» جداگانه گزارش شده تا اثر Critic با اثر Fallback اشتباه گرفته نشود.</li>
-  <li><b>تکرارپذیری:</b> با seed یکسان، اجرای لوکال روی همین GPU دقیقاً تکرار شد (اپیزود آزمایشی و جفت ۱ دوعاملی توکن‌به‌توکن یکسان بودند)، ولی تطابق بیت‌به‌بیت روی GPU یا درایور دیگر تضمین نمی‌شود. در API، پارامتر seed «بهترین تلاش» است.</li>
-  <li><b>آزمایش API:</b> AvalAI مدل Qwen2.5-1.5B را ندارد؛ نتایج <span class="ltr">gpt-4o-mini</span> فقط تکمیلی‌اند، و در آن JSON mode جای prefill را گرفته و <span class="ltr mono">top_k</span> و <span class="ltr mono">repetition_penalty</span> اعمال نمی‌شوند.</li>
-  <li><b>بودجه‌ی مشترک:</b> بودجه‌ی برابر ۳۰ هزار توکن برای دو سیستم، طبق صورت تمرین، یعنی سیستم دوعاملی عملاً نصف «اقدام قابل خرید» دارد؛ این بخشی از هزینه‌ی چرخه‌ی نقد است و در نتایج دیده می‌شود.</li>
+  <li><b>تنوع کم بین seedها:</b> خروجی‌های مدل با temperature=0.7 تقریباً قطعی‌اند؛ ۱۰ جفت بیشتر یک مسیر را تکرار می‌کنند. شواهد پایداری از جست‌وجوی شبکه‌ای (شش تنظیم، سه seed دیگر) می‌آید.</li>
+  <li><b>یک محیط ثابت:</b> نقشه، محل اشیا و قوانین در همه‌ی اجراها یکسان‌اند؛ تعمیم به نقشه‌های دیگر بررسی نشده است.</li>
+  <li><b>نقش Fallback:</b> در هیچ‌یک از دو سیستم «موفقیت بدون Fallback» رخ نداد. سهم Critic در سیستم دوعاملی ردِ اقدام بی‌فایده و ۱۲ پیشنهاد اجراشده است؛ ۳۱ اقدام جایگزین از برنامه‌ریز قاعده‌محور آمده که
+    در Baseline هم در دسترس است ولی هرگز فعال نمی‌شود.</li>
+  <li><b>Critic همان مدل Producer است:</b> طبق صورت تمرین. Critic گاهی اقدام معتبر و مفید را هم رد می‌کند و خطاهای مشترک دو نقش (مثلاً استفاده از کلیدی که برداشته نشده) را تنها با کمک Validator می‌گیرد.</li>
+  <li><b>بودجه‌ی توکن:</b> بودجه برای هر دو سیستم به‌طور برابر از ۳۰ به ۶۰ هزار توکن افزایش یافت (با اجازه‌ی دستیاران آموزشی)؛ با ۳۰ هزار، سیستم دوعاملی حدود اقدام ۱۶ متوقف می‌شد.</li>
+  <li><b>Quantization:</b> وزن‌ها هشت‌بیتی (<span class="ltr mono">Q8_0</span>) هستند تا در ۸ گیگابایت VRAM جا شوند؛ هر دو سیستم دقیقاً همین وزن‌ها را دارند.</li>
+  <li><b>تکرارپذیری:</b> seed هر فراخوانی ثابت و ثبت‌شده است، ولی تطابق بیت‌به‌بیت روی GPU، درایور یا نسخه‌ی دیگری از Ollama تضمین نمی‌شود.</li>
 </ul>
   <h2 style="margin-top:20px"><span class="n">۱۲</span>منابع</h2>
   <ol class="refs">
@@ -797,7 +766,7 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
     <li>Du et al., <i>Improving Factuality and Reasoning in Language Models through Multiagent Debate</i>, ICML 2024. <a href="https://arxiv.org/abs/2305.14325">arXiv:2305.14325</a> — پایه‌ی نقد و مناظره‌ی چندعاملی.</li>
     <li>Tam et al., <i>Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of LLMs</i>, 2024. <a href="https://arxiv.org/abs/2408.02442">arXiv:2408.02442</a> — اثر محدودیت قالب بر استدلال.</li>
     <li>Côté et al., <i>TextWorld: A Learning Environment for Text-based Games</i>, 2018. <a href="https://arxiv.org/abs/1806.11532">arXiv:1806.11532</a>؛ Shridhar et al., <i>ALFWorld</i>, ICLR 2021. <a href="https://arxiv.org/abs/2010.03768">arXiv:2010.03768</a>.</li>
-    <li>LangGraph documentation — Graph API. <a href="https://docs.langchain.com/oss/python/langgraph/graph-api">docs.langchain.com</a>؛ Qwen2.5-1.5B-Instruct model card. <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">huggingface.co</a>؛ AvalAI docs. <a href="https://docs.avalai.ir/en/">docs.avalai.ir</a>.</li>
+    <li>LangGraph documentation — Graph API. <a href="https://docs.langchain.com/oss/python/langgraph/graph-api">docs.langchain.com</a>؛ Qwen3-4B-Instruct-2507 model card. <a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">huggingface.co</a>؛ AvalAI docs. <a href="https://docs.avalai.ir/en/">docs.avalai.ir</a>.</li>
   </ol>
   <h3>استفاده از ابزارهای هوش مصنوعی (Deep Research)</h3>
   <p>پیش از پیاده‌سازی، برای مرور منابع، نسخه‌ی کتابخانه‌ها و گزینه‌های طراحی یک Deep Research انجام شد. پرامپت آن و گزارش حاصل بدون تغییر ضمیمه شده‌اند:
@@ -805,7 +774,9 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   <h3>اجرای پروژه</h3>
 <pre>uv sync                                   # CUDA torch; CPU: uv sync --no-group gpu --group cpu
 uv run escape-room play --system two_agent --seed 11
-uv run escape-room experiment             # 5 paired runs, local Qwen2.5-1.5B-Instruct
+docker compose up -d ollama               # local Qwen3-4B-Instruct-2507 server on the GPU
+uv run escape-room tune                   # grid search on the tuning seeds
+uv run escape-room experiment             # 5 paired runs
 uv run escape-room serve & pnpm --dir web dev   # web demo on http://localhost:3000
 docker compose up -d --build              # the same stack in containers (GPU)</pre>
 </section>

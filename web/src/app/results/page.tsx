@@ -3,7 +3,15 @@ import Link from "next/link";
 import { SlopeChart } from "@/components/SlopeChart";
 import type { Summary } from "@/lib/episode";
 import { END_REASON_FA } from "@/lib/episode";
-import { type Aggregate, type Stats, listEpisodes, listResultSets, readAggregate, readManifest } from "@/lib/results";
+import {
+  type Aggregate,
+  type Stats,
+  listEpisodes,
+  listResultSets,
+  readAggregate,
+  readManifest,
+  readTuning,
+} from "@/lib/results";
 
 export const metadata: Metadata = { title: "نتایج آزمایش" };
 export const dynamic = "force-dynamic";
@@ -27,7 +35,12 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
   if (!set) {
     return <p className="sheet mt-6 p-6 text-ink-soft">هنوز نتیجه‌ای ثبت نشده است.</p>;
   }
-  const [aggregate, manifest, episodes] = await Promise.all([readAggregate(set), readManifest(set), listEpisodes(set)]);
+  const [aggregate, manifest, episodes, tuning] = await Promise.all([
+    readAggregate(set),
+    readManifest(set),
+    listEpisodes(set),
+    readTuning(),
+  ]);
   if (!aggregate) {
     return (
       <p className="sheet mt-6 p-6 text-ink-soft">
@@ -58,12 +71,6 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
         )}
       </header>
 
-      {set.endsWith("-pilot") && (
-        <p className="mb-4 rounded-md bg-brass-tint px-4 py-3 text-[14px]">
-          این اجرای آزمایشی (pilot) با نسخه‌ی اولیه‌ی پرامپت Critic است که حدود ۶۵۰ توکن داشت. نتیجه‌اش (پایان بودجه‌ی توکن در هر ۵ اپیزود
-          دوعاملی) دلیل فشرده کردن پرامپت Critic بود؛ نتایج اصلی در مجموعه‌ی <span dir="ltr">qwen2.5-1.5b-local</span> است.
-        </p>
-      )}
       <section className="sheet overflow-x-auto p-2">
         <table className="data-table">
           <thead>
@@ -73,6 +80,7 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
               <th className="num">دوعاملی (میانگین ± انحراف معیار)</th>
               <th className="num">Δ جفتی (دوعاملی − Baseline)</th>
               <th>جفت‌هایی که مقدار دوعاملی بیشتر بود</th>
+              <th className="num">p (Wilcoxon)</th>
             </tr>
           </thead>
           <tbody>
@@ -82,6 +90,7 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
               <td className="num">{pct(aggregate.systems.two_agent?.success_rate)}</td>
               <td className="num">—</td>
               <td>—</td>
+              <td className="num">—</td>
             </tr>
             <tr>
               <td>موفقیت بدون هیچ اقدام Fallback</td>
@@ -89,6 +98,7 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
               <td className="num">{pct(aggregate.systems.two_agent?.success_without_fallback_rate)}</td>
               <td className="num">—</td>
               <td>—</td>
+              <td className="num">—</td>
             </tr>
             {ROWS.map((r) => (
               <tr key={r.key}>
@@ -97,12 +107,13 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
                 <td className="num">{meanStd(aggregate, "two_agent", r.key, r.fmt)}</td>
                 <td className="num">{diff(aggregate, r.key, r.fmt)}</td>
                 <td>{aggregate.paired[r.key] ? `${aggregate.paired[r.key].two_agent_higher} از ${aggregate.pairs}` : "—"}</td>
+                <td className="num">{aggregate.paired[r.key]?.wilcoxon_p ?? "—"}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <p className="px-3 py-2 text-[13px] text-ink-soft">
-          با n = ۵ جفت، کوچک‌ترین p-value دوطرفه‌ی آزمون Wilcoxon برابر ۰٫۰۶۲۵ است؛ پس نتایج توصیفی گزارش می‌شوند و ادعای معناداری آماری نمی‌شود.
+          p: آزمون رتبه‌ای علامت‌دار Wilcoxon دقیق و دوطرفه روی تفاضل‌های جفتی (جفت‌های با تفاضل صفر کنار گذاشته می‌شوند). با ۵ جفت کوچک‌ترین p ممکن ۰٫۰۶۲۵ است؛ برای همین ۱۰ جفت اجرا شد.
         </p>
       </section>
 
@@ -150,12 +161,53 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
         </div>
       </section>
 
+      {tuning && tuning.length > 0 && (
+        <section className="mt-10">
+          <h2 className="display text-[28px]">تنظیم پارامترهای تولید</h2>
+          <p className="mt-1 max-w-[72ch] text-ink-soft">
+            جست‌وجوی شبکه‌ای روی seedهای جداگانه‌ی تنظیم، هر تنظیم با هر دو سیستم؛ معیار انتخاب میانگین امتیاز هر دو سیستم است.
+          </p>
+          <div className="sheet mt-3 overflow-x-auto">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th className="num">temperature</th>
+                  <th className="num">top_p</th>
+                  <th className="num">میانگین R هر دو</th>
+                  <th className="num">R دوعاملی</th>
+                  <th className="num">R Baseline</th>
+                  <th className="num">خروج دوعاملی</th>
+                  <th className="num">خروج Baseline</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tuning.map((r) => {
+                  const chosen =
+                    manifest?.config.generation.temperature === r.temperature && manifest?.config.generation.top_p === r.top_p;
+                  return (
+                    <tr key={r.label} className={chosen ? "bg-brass-tint" : undefined}>
+                      <td className="num">{r.temperature}</td>
+                      <td className="num">{r.top_p}</td>
+                      <td className="num font-bold">{r.mean_reward.toFixed(1)}</td>
+                      <td className="num">{r.two_agent_reward.toFixed(1)}</td>
+                      <td className="num">{r.baseline_reward.toFixed(1)}</td>
+                      <td className="num">{Math.round(r.two_agent_success * 100)}%</td>
+                      <td className="num">{Math.round(r.baseline_success * 100)}%</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       <section className="mt-10 grid gap-6 lg:grid-cols-2">
         <div>
           <h2 className="display text-[28px]">الگوهای خطا</h2>
           <table className="data-table mt-3">
             <thead>
-              <tr><th>الگو (مجموع ۵ اپیزود)</th><th className="num">Baseline</th><th className="num">دوعاملی</th></tr>
+              <tr><th>الگو (مجموع اپیزودهای هر سیستم)</th><th className="num">Baseline</th><th className="num">دوعاملی</th></tr>
             </thead>
             <tbody>
               {FAILURES.map(([key, label]) => (

@@ -10,7 +10,7 @@ import { PendingCycle, TurnCard } from "./TurnCard";
 type Provider = { name: string; model: string; kind: string; ready: boolean; note: string; default: boolean };
 type Phase = "idle" | "running" | "done" | "error";
 
-const BUDGET = 30_000;
+const DEFAULT_BUDGET = 60_000; // until the episode_start event reports the configured budget
 // The browser talks to the Python API directly: a proxy in between would buffer the event stream.
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -41,6 +41,7 @@ export function LivePlay() {
   const knowledge = useMemo(() => knowledgeAfter(turns), [turns]);
   const summary = events.find((e) => e.kind === "episode_end")?.summary as Summary | undefined;
   const tokensUsed = [...events].reverse().find((e) => typeof e.tokens_used === "number")?.tokens_used ?? 0;
+  const budget = Number(events.find((e) => e.kind === "episode_start")?.token_budget ?? DEFAULT_BUDGET);
 
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -100,7 +101,7 @@ export function LivePlay() {
             <select value={provider} onChange={(e) => setProvider(e.target.value)} className="input" disabled={!providers?.length}>
               {providers?.map((p) => (
                 <option key={p.name} value={p.name} disabled={!p.ready}>
-                  {p.model} ({p.kind === "transformers" ? "لوکال GPU" : "API"}){p.ready ? "" : " — در دسترس نیست"}
+                  {p.model} ({p.kind === "openai" ? "API" : "لوکال GPU"}){p.ready ? "" : " — در دسترس نیست"}
                 </option>
               ))}
             </select>
@@ -127,7 +128,7 @@ export function LivePlay() {
           <MansionMap knowledge={knowledge} className="w-full" />
         </div>
         <MapLegend />
-        <StatusPanel knowledge={knowledge} tokensUsed={tokensUsed} budget={BUDGET} />
+        <StatusPanel knowledge={knowledge} tokensUsed={tokensUsed} budget={budget} />
         {summary && (
           <p className="mt-3 rounded-md bg-ink px-4 py-3 text-sheet">
             پایان اپیزود: {END_REASON_FA[summary.end_reason] ?? summary.end_reason}. امتیاز{" "}

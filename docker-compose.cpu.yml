@@ -1,8 +1,5 @@
-# Override for machines without an NVIDIA GPU: CPU torch and no device reservation.
+# Override for machines without an NVIDIA GPU: Ollama runs the model on the CPU (slower).
 #   docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d --build
 services:
-  api:
-    build:
-      args:
-        TORCH_GROUP: cpu
+  ollama:
     deploy: !reset {}

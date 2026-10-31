@@ -14,7 +14,14 @@ export type SystemStats = {
   success_without_fallback_rate: number;
   pooled_invalid_rate: number;
 } & Record<string, Stats | number>;
-export type Paired = { diffs: number[]; mean_diff: number; two_agent_higher: number; ties: number; baseline_higher: number };
+export type Paired = {
+  diffs: number[];
+  mean_diff: number;
+  two_agent_higher: number;
+  ties: number;
+  baseline_higher: number;
+  wilcoxon_p?: number | null;
+};
 export type Aggregate = { systems: Record<string, SystemStats>; paired: Record<string, Paired>; pairs: number };
 export type Manifest = {
   created_at: string;
@@ -76,4 +83,20 @@ export async function listEpisodes(provider: string): Promise<Summary[]> {
 export async function readEpisode(provider: string, runId: string) {
   if (!safe(provider) || !safe(runId)) return null;
   return readJson<EpisodeFile>(path.join(RESULTS, provider, "episodes", `${runId}.json`));
+}
+
+export type TuningRow = {
+  label: string;
+  temperature: number;
+  top_p: number;
+  mean_reward: number;
+  two_agent_reward: number;
+  baseline_reward: number;
+  two_agent_success: number;
+  baseline_success: number;
+};
+
+/** Grid search over sampling settings (tuning seeds only), best first. */
+export async function readTuning() {
+  return readJson<TuningRow[]>(path.join(RESULTS, "tuning", "tuning.json"));
 }

@@ -62,3 +62,12 @@ def test_fallback_uses_the_suggestion_first_and_validates_every_try() -> None:
 
     baseline = policy.choose(env.observe(), memory, None)
     assert [a.strategy for a in baseline.attempts] == ["planner"]
+
+
+def test_suggestion_to_reinspect_an_inspected_room_is_skipped() -> None:
+    env = MansionEnv()
+    env.step(parse_action({"action": "inspect", "parameters": {}}))
+    memory = VisibleMemory().observe(env.observe(), inspected=True)
+    outcome = FallbackPolicy(WORLD, Validator(env)).choose(env.observe(), memory, "inspect the room again")
+    assert [a.strategy for a in outcome.attempts] == ["planner"]
+    assert outcome.action == {"action": "move", "parameters": {"direction": "north"}}

@@ -60,7 +60,10 @@ class FallbackPolicy:
         self, obs: Observation, memory: VisibleMemory, suggestion: str | None
     ) -> Iterator[tuple[str, ActionDict | None]]:
         if suggestion:
-            yield "critic_suggestion", suggestion_to_action(suggestion, obs, self._world)
+            action = suggestion_to_action(suggestion, obs, self._world)
+            # Visible state check: re-inspecting an inspected room is legal but can never help, so it is skipped.
+            if not (action == _inspect() and obs.location in memory.inspected):
+                yield "critic_suggestion", action
         yield "planner", plan_next_action(obs, memory, self._world)
         yield "safe", safe_action(obs, memory)
 

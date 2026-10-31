@@ -22,7 +22,7 @@ export default async function Overview() {
           <p className="mt-5 max-w-[56ch] text-[16.5px] text-ink-soft">
             یک Producer اقدام بعدی را پیشنهاد می‌دهد، Validator ساختار و قانونی بودنش را می‌سنجد و Critic آن را از نظر
             راهبردی نقد می‌کند. اقدام فقط وقتی اجرا می‌شود که هم معتبر باشد و هم تأیید شود؛ وگرنه Producer یک فرصت اصلاح
-            دارد و بعد از آن Fallback وارد می‌شود. همه‌چیز در یک گراف LangGraph و با مدل Qwen2.5-1.5B-Instruct روی GPU لپ‌تاپ.
+            دارد و بعد از آن Fallback وارد می‌شود. همه‌چیز در یک گراف LangGraph و با یک مدل برای هر دو عامل: Qwen3-4B-Instruct-2507 روی GPU لپ‌تاپ.
           </p>
           <p className="mt-4 max-w-[56ch] text-[16.5px] text-ink-soft">
             عامل‌ها نقشه و قفل‌ها را از اول می‌دانند، ولی نمی‌دانند کلیدها کجاست. هر اتاقی که ندیده‌اند برایشان در مه است.
@@ -74,7 +74,7 @@ export default async function Overview() {
           </table>
           <p className="mt-6 text-ink-soft">
             امتیاز هر اپیزود <span dir="ltr" className="display text-[24px] text-ink">R = 100E + 10C − 5I</span>؛ E رسیدن به خروج، C
-            سرنخ‌های کشف‌شده و I پیشنهادهای نامعتبر Producer (حتی اگر بعداً اصلاح شوند). سقف هر اپیزود ۳۰ اقدام و ۳۰٬۰۰۰ توکن است.
+            سرنخ‌های کشف‌شده و I پیشنهادهای نامعتبر Producer (حتی اگر بعداً اصلاح شوند). سقف هر اپیزود ۳۰ اقدام و ۶۰٬۰۰۰ توکن است (برای هر دو سیستم برابر).
           </p>
         </div>
         <div>

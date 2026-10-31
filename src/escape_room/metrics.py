@@ -5,6 +5,7 @@ Everything is computed from the event log and the executed history, never from t
 
 from __future__ import annotations
 
+import itertools
 import statistics
 from collections.abc import Sequence
 from typing import Any
@@ -152,5 +153,35 @@ def aggregate(summaries: Sequence[dict[str, Any]]) -> dict[str, Any]:
                 "two_agent_higher": sum(d > 0 for d in diffs),
                 "ties": sum(d == 0 for d in diffs),
                 "baseline_higher": sum(d < 0 for d in diffs),
+                "wilcoxon_p": wilcoxon_p(diffs),
             }
     return {"systems": systems, "paired": paired, "pairs": len(pairs)}
+
+
+def wilcoxon_p(diffs: Sequence[float]) -> float | None:
+    """Exact two-sided Wilcoxon signed-rank p-value (zero differences dropped, tied |d| get average ranks).
+
+    Enumerates every sign assignment, which is exact and cheap for the few pairs of this protocol.
+    """
+    nonzero = [d for d in diffs if d != 0]
+    if not nonzero:
+        return None
+    order = sorted(range(len(nonzero)), key=lambda i: abs(nonzero[i]))
+    ranks = [0.0] * len(nonzero)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and abs(nonzero[order[j + 1]]) == abs(nonzero[order[i]]):
+            j += 1
+        for k in range(i, j + 1):
+            ranks[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    total = sum(ranks)
+    observed = sum(r for r, d in zip(ranks, nonzero, strict=True) if d > 0)
+    extreme = abs(observed - total / 2)
+    hits = sum(
+        1
+        for signs in itertools.product((0, 1), repeat=len(ranks))
+        if abs(sum(r for r, s in zip(ranks, signs, strict=True) if s) - total / 2) >= extreme - 1e-9
+    )
+    return round(hits / 2 ** len(ranks), 4)

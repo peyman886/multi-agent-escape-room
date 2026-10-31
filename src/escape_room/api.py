@@ -15,11 +15,12 @@ import threading
 from collections.abc import AsyncIterator
 from typing import Any, Literal
 
+import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sse_starlette.sse import EventSourceResponse
 
-from escape_room.config import OpenAIProvider, TransformersProvider, load_config
+from escape_room.config import OllamaProvider, OpenAIProvider, TransformersProvider, load_config
 from escape_room.llm import LLMClient, create_client
 from escape_room.runner import EpisodeSpec, run_episode
 
@@ -53,6 +54,8 @@ def providers() -> list[dict[str, Any]]:
     out = []
     for name, cfg in _config.providers.items():
         match cfg:
+            case OllamaProvider():
+                ready, note = _ollama_has(cfg), "local GPU (Ollama)"
             case TransformersProvider():
                 ready, note = importlib.util.find_spec("torch") is not None, "local GPU (transformers)"
             case OpenAIProvider():
@@ -68,6 +71,14 @@ def providers() -> list[dict[str, Any]]:
             }
         )
     return out
+
+
+def _ollama_has(cfg: OllamaProvider) -> bool:
+    try:
+        tags = httpx.get(f"{os.environ.get('OLLAMA_BASE_URL', cfg.base_url)}/api/tags", timeout=3).json()
+    except (httpx.HTTPError, ValueError):
+        return False
+    return any(m.get("name") == cfg.model for m in tags.get("models", []))
 
 
 @app.get("/api/episodes/live")

@@ -1,0 +1,1505 @@
+{
+  "summary": {
+    "run_id": "p6-two_agent-s57",
+    "pair": 6,
+    "system": "two_agent",
+    "seed": 57,
+    "provider": "qwen3-4b-ollama",
+    "model": "qwen3:4b-instruct-2507-q8_0",
+    "reached_exit": true,
+    "clues": 4,
+    "invalid": 5,
+    "reward": 115,
+    "end_reason": "exit_reached",
+    "actions_executed": 17,
+    "actions_producer": 12,
+    "actions_revision": 1,
+    "actions_fallback": 4,
+    "proposals": 22,
+    "revisions": 5,
+    "invalid_structural": 0,
+    "invalid_legality": 5,
+    "invalid_rate": 0.2273,
+    "critic_reviews": 22,
+    "critic_approved": 13,
+    "critic_rejected_valid": 4,
+    "critic_approved_invalid": 0,
+    "critic_parse_errors": 0,
+    "fallback_invocations": 4,
+    "fallback_invalid_tries": 2,
+    "llm_calls": 44,
+    "llm_calls_producer": 22,
+    "llm_calls_critic": 22,
+    "tokens_in": 30674,
+    "tokens_out": 1261,
+    "tokens_total": 31935,
+    "runtime_s": 35.1,
+    "repeated_inspects": 0,
+    "oscillations": 1,
+    "success_without_fallback": false
+  },
+  "history": [
+    {
+      "step": 1,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "A dusty entrance hall. The front door has sealed itself behind you. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "entrance",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 475,
+          "completion_tokens": 8,
+          "latency_s": 0.21,
+          "seed": 1278355568
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"Inspecting the entrance reveals potential clues and keys, providing essential information before moving deeper into the maze.\", \"issue\": \"\", \"suggestion\": \"inspect\", \"approved\": true}",
+          "issue": "",
+          "reason": "Inspecting the entrance reveals potential clues and keys, providing essential information before moving deeper into the maze.",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 687,
+          "completion_tokens": 37,
+          "latency_s": 0.862,
+          "seed": 306561017
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "producer",
+      "message": "You walk north into the central_hall.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 497,
+          "completion_tokens": 12,
+          "latency_s": 0.383,
+          "seed": 1728329387
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"Moving north to the central_hall is a logical first step toward the exit, as it opens access to multiple paths including the library and kitchen, which may contain keys or clues.\", \"issue\": \"\", \"suggestion\": \"move north\", \"approved\": true}",
+          "issue": "",
+          "reason": "Moving north to the central_hall is a logical first step toward the exit, as it opens access to multiple paths including the library and kitchen, which may contain keys or clues.",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 693,
+          "completion_tokens": 54,
+          "latency_s": 1.182,
+          "seed": 582168625
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 524,
+          "completion_tokens": 8,
+          "latency_s": 0.36,
+          "seed": 236069106
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"Inspecting the central_hall reveals potential clues and keys, advancing progress toward the exit by uncovering hidden information.\", \"issue\": \"\", \"suggestion\": \"inspect\", \"approved\": true}",
+          "issue": "",
+          "reason": "Inspecting the central_hall reveals potential clues and keys, advancing progress toward the exit by uncovering hidden information.",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 709,
+          "completion_tokens": 40,
+          "latency_s": 0.935,
+          "seed": 337370211
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "east"
+        }
+      },
+      "action_text": "move east",
+      "source": "producer",
+      "message": "You walk east into the kitchen.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 553,
+          "completion_tokens": 12,
+          "latency_s": 0.463,
+          "seed": 1479304104
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"Moving east to the kitchen is a legal and progressive step toward the exit, as it opens access to the gallery which leads directly to the exit via a north passage.\", \"issue\": \"\", \"suggestion\": \"move east\", \"approved\": true}",
+          "issue": "",
+          "reason": "Moving east to the kitchen is a legal and progressive step toward the exit, as it opens access to the gallery which leads directly to the exit via a north passage.",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 723,
+          "completion_tokens": 51,
+          "latency_s": 1.352,
+          "seed": 319177402
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 10,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 566,
+          "completion_tokens": 8,
+          "latency_s": 0.388,
+          "seed": 1294642134
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"Inspecting the kitchen reveals potential clues and keys, which could provide critical information or items needed to proceed toward the exit.\", \"issue\": \"\", \"suggestion\": \"inspect\", \"approved\": true}",
+          "issue": "",
+          "reason": "Inspecting the kitchen reveals potential clues and keys, which could provide critical information or items needed to proceed toward the exit.",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 726,
+          "completion_tokens": 41,
+          "latency_s": 1.143,
+          "seed": 1201288075
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "west"
+        }
+      },
+      "action_text": "move west",
+      "source": "fallback",
+      "message": "You walk west into the central_hall.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 599,
+          "completion_tokens": 12,
+          "latency_s": 0.491,
+          "seed": 1428939565
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"The north door to the gallery is locked and requires the brass_key, which has not been obtained.\", \"issue\": \"invalid\", \"suggestion\": \"inspect kitchen to discover if any hidden key or clue is available\", \"approved\": false}",
+          "issue": "invalid",
+          "reason": "The north door to the gallery is locked and requires the brass_key, which has not been obtained.",
+          "suggestion": "inspect kitchen to discover if any hidden key or clue is available",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 775,
+          "completion_tokens": 50,
+          "latency_s": 1.102,
+          "seed": 674611440
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 687,
+          "completion_tokens": 8,
+          "latency_s": 0.335,
+          "seed": 925726743
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"The kitchen has already been inspected and its clue has been discovered, so re-inspecting provides no new information or score and wastes an action.\", \"issue\": \"waste\", \"suggestion\": \"move north\", \"approved\": false}",
+          "issue": "waste",
+          "reason": "The kitchen has already been inspected and its clue has been discovered, so re-inspecting provides no new information or score and wastes an action.",
+          "suggestion": "move north",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 754,
+          "completion_tokens": 49,
+          "latency_s": 1.026,
+          "seed": 1312153436
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "critic_suggestion",
+          "candidate": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          },
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "fallback",
+          "try": 2,
+          "strategy": "planner",
+          "candidate": {
+            "action": "move",
+            "parameters": {
+              "direction": "west"
+            }
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "west"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "west"
+        }
+      },
+      "action_text": "move west",
+      "source": "fallback",
+      "message": "You walk west into the library.",
+      "reward": 0,
+      "observation": {
+        "location": "library",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 579,
+          "completion_tokens": 12,
+          "latency_s": 0.4,
+          "seed": 906845030
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_NO_PASSAGE",
+          "message": "There is no passage north of the central_hall.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"The validator clearly states there is no passage north from the central_hall, making the proposed move illegal.\", \"issue\": \"illegal move\", \"suggestion\": \"\", \"approved\": false}",
+          "issue": "illegal move",
+          "reason": "The validator clearly states there is no passage north from the central_hall, making the proposed move illegal.",
+          "suggestion": "",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 762,
+          "completion_tokens": 39,
+          "latency_s": 0.918,
+          "seed": 1199551588
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 656,
+          "completion_tokens": 12,
+          "latency_s": 0.385,
+          "seed": 499664798
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"Moving east from central_hall leads to the kitchen, which has already been inspected and does not contain new keys or clues, so it offers no progress toward the exit.\", \"issue\": \"waste\", \"suggestion\": \"inspect\", \"approved\": false}",
+          "issue": "waste",
+          "reason": "Moving east from central_hall leads to the kitchen, which has already been inspected and does not contain new keys or clues, so it offers no progress toward the exit.",
+          "suggestion": "inspect",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 745,
+          "completion_tokens": 54,
+          "latency_s": 1.185,
+          "seed": 1858301537
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "planner",
+          "candidate": {
+            "action": "move",
+            "parameters": {
+              "direction": "west"
+            }
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "west"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "Tall bookshelves surround a reading desk. You see: brass_key (key): A heavy brass key.; clue_library (clue): A torn page: 'Brass opens the kitchen's north door.'.",
+      "reward": 10,
+      "observation": {
+        "location": "library",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "brass_key",
+            "type": "key",
+            "visible": true,
+            "collected": false
+          },
+          {
+            "id": "clue_library",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 562,
+          "completion_tokens": 8,
+          "latency_s": 0.364,
+          "seed": 1810192325
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"Inspecting the library reveals potential clues and keys not yet discovered, which could provide critical information or items needed to progress toward the exit.\", \"issue\": \"\", \"suggestion\": \"inspect\", \"approved\": true}",
+          "issue": "",
+          "reason": "Inspecting the library reveals potential clues and keys not yet discovered, which could provide critical information or items needed to progress toward the exit.",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 742,
+          "completion_tokens": 44,
+          "latency_s": 1.035,
+          "seed": 253588167
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "fallback",
+      "message": "You walk north into the study.",
+      "reward": 0,
+      "observation": {
+        "location": "study",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "library",
+          "east": "storage"
+        },
+        "locked_exits": {
+          "east": "silver_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"brass_key\", \"target_id\": \"kitchen\"}}",
+          "prompt_tokens": 643,
+          "completion_tokens": 23,
+          "latency_s": 0.717,
+          "seed": 1068165850
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_BAD_TARGET",
+          "message": "target_id 'kitchen' is neither 'inventory', a direction, nor a room next to the library.",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "brass_key",
+              "target_id": "kitchen"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"The proposed action is invalid because 'kitchen' is not a valid target for the use action.\", \"issue\": \"invalid target\", \"suggestion\": \"inspect\", \"approved\": false}",
+          "issue": "invalid target",
+          "reason": "The proposed action is invalid because 'kitchen' is not a valid target for the use action.",
+          "suggestion": "inspect",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 835,
+          "completion_tokens": 40,
+          "latency_s": 1.04,
+          "seed": 661792956
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 741,
+          "completion_tokens": 8,
+          "latency_s": 0.373,
+          "seed": 1875792981
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"The library has already been inspected, so re-inspecting provides no new information and wastes an action.\", \"issue\": \"waste\", \"suggestion\": \"move north to study\", \"approved\": false}",
+          "issue": "waste",
+          "reason": "The library has already been inspected, so re-inspecting provides no new information and wastes an action.",
+          "suggestion": "move north to study",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 793,
+          "completion_tokens": 43,
+          "latency_s": 0.979,
+          "seed": 1706465489
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "critic_suggestion",
+          "candidate": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "A cramped study with an open writing cabinet. You see: silver_key (key): A small silver key.; clue_study (clue): A diary line: 'Silver opens the study's east door.'.",
+      "reward": 10,
+      "observation": {
+        "location": "study",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "silver_key",
+            "type": "key",
+            "visible": true,
+            "collected": false
+          },
+          {
+            "id": "clue_study",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "library",
+          "east": "storage"
+        },
+        "locked_exits": {
+          "east": "silver_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 584,
+          "completion_tokens": 8,
+          "latency_s": 0.398,
+          "seed": 580268326
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"The study has not been inspected yet and may contain a clue worth +10 and potentially a key needed to unlock the east door to storage, which leads toward the gallery and exit.\", \"issue\": \"\", \"suggestion\": \"inspect\", \"approved\": true}",
+          "issue": "",
+          "reason": "The study has not been inspected yet and may contain a clue worth +10 and potentially a key needed to unlock the east door to storage, which leads toward the gallery and exit.",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 762,
+          "completion_tokens": 54,
+          "latency_s": 1.294,
+          "seed": 1837875195
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "action": {
+        "action": "use",
+        "parameters": {
+          "object_id": "silver_key",
+          "target_id": "inventory"
+        }
+      },
+      "action_text": "use silver_key -> inventory",
+      "source": "fallback",
+      "message": "You pick up the silver_key.",
+      "reward": 0,
+      "observation": {
+        "location": "study",
+        "inventory": [
+          "silver_key"
+        ],
+        "objects": [
+          {
+            "id": "clue_study",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "library",
+          "east": "storage"
+        },
+        "locked_exits": {
+          "east": "silver_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"silver_key\", \"target_id\": \"east\"}}",
+          "prompt_tokens": 663,
+          "completion_tokens": 21,
+          "latency_s": 0.67,
+          "seed": 1718933153
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_NOT_IN_INVENTORY",
+          "message": "You do not carry silver_key; pick it up first.",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "silver_key",
+              "target_id": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"The silver_key is visible in the room but not in the inventory, so it must be picked up before it can be used.\", \"issue\": \"invalid action: key not in inventory\", \"suggestion\": \"inspect\", \"approved\": false}",
+          "issue": "invalid action: key not in inventory",
+          "reason": "The silver_key is visible in the room but not in the inventory, so it must be picked up before it can be used.",
+          "suggestion": "inspect",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 846,
+          "completion_tokens": 51,
+          "latency_s": 1.228,
+          "seed": 1621902867
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 763,
+          "completion_tokens": 8,
+          "latency_s": 0.356,
+          "seed": 1909030102
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"The study has already been inspected, so re-inspecting provides no new information and wastes an action.\", \"issue\": \"waste\", \"suggestion\": \"move east to storage\", \"approved\": false}",
+          "issue": "waste",
+          "reason": "The study has already been inspected, so re-inspecting provides no new information and wastes an action.",
+          "suggestion": "move east to storage",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 814,
+          "completion_tokens": 43,
+          "latency_s": 0.99,
+          "seed": 1159084801
+        },
+        {
+          "kind": "fallback",
+          "try": 1,
+          "strategy": "critic_suggestion",
+          "candidate": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          },
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The east door is locked; it needs the silver_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "fallback",
+          "try": 2,
+          "strategy": "planner",
+          "candidate": {
+            "action": "use",
+            "parameters": {
+              "object_id": "silver_key",
+              "target_id": "inventory"
+            }
+          },
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "silver_key",
+              "target_id": "inventory"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "action": {
+        "action": "use",
+        "parameters": {
+          "object_id": "silver_key",
+          "target_id": "east"
+        }
+      },
+      "action_text": "use silver_key -> east",
+      "source": "revision",
+      "message": "You unlock the east door with the silver_key; it leads to the storage.",
+      "reward": 0,
+      "observation": {
+        "location": "study",
+        "inventory": [
+          "silver_key"
+        ],
+        "objects": [
+          {
+            "id": "clue_study",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "library",
+          "east": "storage"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 651,
+          "completion_tokens": 12,
+          "latency_s": 0.48,
+          "seed": 414246806
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The east door is locked; it needs the silver_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"The east door is locked and requires the silver_key, which is already in inventory, so moving east is invalid without using the key to unlock it.\", \"issue\": \"invalid move due to locked door\", \"suggestion\": \"use silver_key east\", \"approved\": false}",
+          "issue": "invalid move due to locked door",
+          "reason": "The east door is locked and requires the silver_key, which is already in inventory, so moving east is invalid without using the key to unlock it.",
+          "suggestion": "use silver_key east",
+          "approved": false,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 827,
+          "completion_tokens": 57,
+          "latency_s": 1.343,
+          "seed": 1739225968
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"silver_key\", \"target_id\": \"east\"}}",
+          "prompt_tokens": 746,
+          "completion_tokens": 21,
+          "latency_s": 0.666,
+          "seed": 1425247771
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "silver_key",
+              "target_id": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 1,
+          "text": "{\"reason\": \"Using the silver key to unlock the east door leads to the storage room, which is a necessary step toward the gallery and exit.\", \"issue\": \"\", \"suggestion\": \"use silver_key east\", \"approved\": true}",
+          "issue": "",
+          "reason": "Using the silver key to unlock the east door leads to the storage room, which is a necessary step toward the gallery and exit.",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 819,
+          "completion_tokens": 46,
+          "latency_s": 1.251,
+          "seed": 311931298
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "east"
+        }
+      },
+      "action_text": "move east",
+      "source": "producer",
+      "message": "You walk east into the storage.",
+      "reward": 0,
+      "observation": {
+        "location": "storage",
+        "inventory": [
+          "silver_key"
+        ],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "east": "gallery",
+          "west": "study"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 630,
+          "completion_tokens": 12,
+          "latency_s": 0.541,
+          "seed": 1202506774
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"Moving east from the study opens the locked storage door, which requires the silver key already in inventory, and leads to the gallery, a step closer to the exit.\", \"issue\": \"\", \"suggestion\": \"move east\", \"approved\": true}",
+          "issue": "",
+          "reason": "Moving east from the study opens the locked storage door, which requires the silver key already in inventory, and leads to the gallery, a step closer to the exit.",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 818,
+          "completion_tokens": 51,
+          "latency_s": 1.481,
+          "seed": 2108947166
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "Crates and broken furniture fill the storage room. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "storage",
+        "inventory": [
+          "silver_key"
+        ],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "east": "gallery",
+          "west": "study"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 613,
+          "completion_tokens": 8,
+          "latency_s": 0.435,
+          "seed": 1969442539
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"The room has not been inspected before, and inspecting it reveals potential clues and hidden objects, which may aid in progressing toward the exit.\", \"issue\": \"\", \"suggestion\": \"inspect\", \"approved\": true}",
+          "issue": "",
+          "reason": "The room has not been inspected before, and inspecting it reveals potential clues and hidden objects, which may aid in progressing toward the exit.",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 801,
+          "completion_tokens": 45,
+          "latency_s": 1.314,
+          "seed": 707965281
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "east"
+        }
+      },
+      "action_text": "move east",
+      "source": "producer",
+      "message": "You walk east into the gallery.",
+      "reward": 0,
+      "observation": {
+        "location": "gallery",
+        "inventory": [
+          "silver_key"
+        ],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "exit",
+          "south": "kitchen",
+          "west": "storage"
+        },
+        "locked_exits": {
+          "south": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 592,
+          "completion_tokens": 12,
+          "latency_s": 0.472,
+          "seed": 1020265071
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"Moving east from storage leads to the gallery, which is adjacent to the exit and the only remaining unexplored path to the goal\", \"issue\": \"\", \"suggestion\": \"move east\", \"approved\": true}",
+          "issue": "",
+          "reason": "Moving east from storage leads to the gallery, which is adjacent to the exit and the only remaining unexplored path to the goal",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 811,
+          "completion_tokens": 45,
+          "latency_s": 1.012,
+          "seed": 63393629
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "Portraits line the walls of the gallery. You see: clue_gallery (clue): A portrait caption: 'Freedom waits to the north.'.",
+      "reward": 10,
+      "observation": {
+        "location": "gallery",
+        "inventory": [
+          "silver_key"
+        ],
+        "objects": [
+          {
+            "id": "clue_gallery",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "exit",
+          "south": "kitchen",
+          "west": "storage"
+        },
+        "locked_exits": {
+          "south": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 600,
+          "completion_tokens": 8,
+          "latency_s": 0.439,
+          "seed": 359223340
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"Inspecting the gallery reveals a clue and potentially hidden objects, providing valuable information and scoring points without wasting actions or progress.\", \"issue\": \"\", \"suggestion\": \"inspect\", \"approved\": true}",
+          "issue": "",
+          "reason": "Inspecting the gallery reveals a clue and potentially hidden objects, providing valuable information and scoring points without wasting actions or progress.",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 823,
+          "completion_tokens": 41,
+          "latency_s": 1.209,
+          "seed": 506236177
+        }
+      ]
+    },
+    {
+      "step": 17,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "producer",
+      "message": "You walk north into the exit. You escaped the mansion!",
+      "reward": 100,
+      "observation": {
+        "location": "exit",
+        "inventory": [
+          "silver_key"
+        ],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "gallery"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 632,
+          "completion_tokens": 12,
+          "latency_s": 0.539,
+          "seed": 343388225
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "critique",
+          "attempt": 0,
+          "text": "{\"reason\": \"Moving north from gallery leads directly to the exit, which is the goal.\", \"issue\": \"\", \"suggestion\": \"move north\", \"approved\": true}",
+          "issue": "",
+          "reason": "Moving north from gallery leads directly to the exit, which is the goal.",
+          "suggestion": "",
+          "approved": true,
+          "parse_error": null,
+          "approved_invalid": false,
+          "prompt_tokens": 853,
+          "completion_tokens": 33,
+          "latency_s": 1.068,
+          "seed": 748271559
+        }
+      ]
+    }
+  ]
+}

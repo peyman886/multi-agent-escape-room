@@ -1,4 +1,4 @@
-"""Local inference with Hugging Face transformers (Qwen2.5-1.5B-Instruct on the laptop GPU).
+"""In-process inference with Hugging Face transformers (for GPUs that fit the model unquantised).
 
 Token counts are exact: the prompt is the model's own chat template plus the prefill, tokenised once, and the
 completion count is the number of generated ids (including the end-of-turn token the model emits).
@@ -12,6 +12,7 @@ from typing import Any
 
 from escape_room.config import GenerationConfig
 from escape_room.llm.base import ChatRequest, Completion
+from escape_room.llm.chat_template import ChatTemplate
 
 
 class TransformersChatClient:
@@ -19,7 +20,7 @@ class TransformersChatClient:
         self, model_id: str, generation: GenerationConfig, dtype: str = "auto", device: str = "auto"
     ) -> None:
         import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
+        from transformers import AutoModelForCausalLM
 
         self.name = model_id
         self._torch = torch
@@ -30,27 +31,20 @@ class TransformersChatClient:
             else ("cpu" if device == "auto" else device)
         )
         self._dtype = _pick_dtype(torch, dtype, self._device)
-        self._tokenizer = AutoTokenizer.from_pretrained(model_id)
+        self._template = ChatTemplate(model_id)
+        self._tokenizer = self._template.tokenizer
         self._model: Any = AutoModelForCausalLM.from_pretrained(model_id, dtype=self._dtype)
         self._model.to(self._device).eval()  # type: ignore[arg-type]  # transformers' decorator typing of .to()
 
-    def _prompt(self, request: ChatRequest) -> str:
-        # Always pass a system message: without one, Qwen's template injects its own default system prompt.
-        messages = [{"role": "system", "content": request.system}, {"role": "user", "content": request.user}]
-        template = str(
-            self._tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        )
-        return template + request.prefill
-
     def count_prompt_tokens(self, request: ChatRequest) -> int:
-        return len(self._tokenizer(self._prompt(request), add_special_tokens=False)["input_ids"])
+        return self._template.count(self._template.render(request))
 
     def complete(self, request: ChatRequest) -> Completion:
         from transformers import set_seed
 
-        encoded = self._tokenizer(self._prompt(request), return_tensors="pt", add_special_tokens=False).to(
-            self._device
-        )
+        encoded = self._tokenizer(
+            self._template.render(request), return_tensors="pt", add_special_tokens=False
+        ).to(self._device)
         n_prompt = int(encoded["input_ids"].shape[1])
         set_seed(request.seed)
         started = time.perf_counter()
@@ -82,6 +76,7 @@ class TransformersChatClient:
             "temperature": g.temperature,
             "top_p": g.top_p,
             "top_k": g.top_k,
+            "min_p": g.min_p or None,
             "repetition_penalty": g.repetition_penalty,
         }
 

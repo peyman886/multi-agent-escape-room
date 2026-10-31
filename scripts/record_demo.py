@@ -1,4 +1,4 @@
-"""Records demo.mp4: overview → a live two-agent episode on the local GPU → its replay → the results page.
+"""Records demo.mp4: overview → a live two-agent episode on the local GPU → replays of both systems → results.
 
 Needs the API (``uv run escape-room serve``) and the web app (``pnpm --dir web dev``) running first.
 
@@ -40,17 +40,19 @@ def main() -> None:
         page.wait_for_selector("select")
         page.wait_for_timeout(2000)
         page.locator("select").nth(0).select_option("two_agent")
-        page.locator("select").nth(1).select_option("qwen2.5-1.5b-local")
+        page.locator("select").nth(1).select_option("qwen3-4b-ollama")
+        page.locator("input[type=number]").fill("7")
         page.get_by_role("button", name="اجرای اپیزود").click()
         page.wait_for_selector("text=پایان اپیزود", timeout=15 * 60 * 1000)
         page.wait_for_timeout(5000)
 
         page.goto(f"{BASE}/episodes")
         page.wait_for_timeout(2500)
-        page.goto(f"{BASE}/episodes/qwen2.5-1.5b-local/p4-two_agent-s44")
-        page.wait_for_selector("text=پخش از ابتدا")
-        page.get_by_role("button", name="پخش از ابتدا").click()
-        page.wait_for_timeout(14000)
+        for run, seconds in (("p1-baseline-s7", 12), ("p1-two_agent-s7", 17)):
+            page.goto(f"{BASE}/episodes/qwen3-4b-ollama/{run}")
+            page.wait_for_selector("text=پخش از ابتدا")
+            page.get_by_role("button", name="پخش از ابتدا").click()
+            page.wait_for_timeout(seconds * 1000)
 
         page.goto(f"{BASE}/results")
         page.wait_for_timeout(3000)

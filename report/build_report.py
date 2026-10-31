@@ -23,7 +23,7 @@ from escape_room.oracle import best_routes
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "report"
 RESULTS = ROOT / "experiments" / "results"
-LOCAL, API, PILOT = "qwen2.5-1.5b-local", "gpt-4o-mini-avalai", "qwen2.5-1.5b-local-pilot"
+LOCAL = "qwen3-4b-ollama"
 SERIES = {"baseline": ("#3567b5", "Baseline"), "two_agent": ("#b07d2b", "دوعاملی")}
 FONT_URL = "https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/fonts/webfonts/Vazirmatn-{weight}.woff2"
 
@@ -55,6 +55,18 @@ def load_set(name: str) -> dict[str, Any] | None:
             ),
         },
     }
+
+
+def load_tuning(config: dict[str, Any]) -> tuple[list[dict[str, Any]], list[int]]:
+    """Grid-search rows (best first); the row whose settings were used for the reported runs is marked."""
+    path = RESULTS / "tuning" / "tuning.json"
+    if not path.exists():
+        return [], []
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    generation = config["generation"]
+    for row in rows:
+        row["chosen"] = all(generation.get(k) == row[k] for k in config["tuning"]["grid"])
+    return rows, config["tuning"]["seeds"]
 
 
 def failure_totals(summaries: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -155,7 +167,7 @@ def grouped_bars(summaries: list[dict[str, Any]], metric: str, title: str, fmt=l
                 f"<title>جفت {pair} — {label}: {fmt(v)}</title></rect>"
             )
             parts.append(
-                f'<text x="{x + bar_w / 2:.1f}" y="{y0 - 4:.1f}" text-anchor="middle" class="val">{fmt(v)}</text>'
+                f'<text x="{x + bar_w / 2:.1f}" y="{(y1 + 11) if v < 0 else (y0 - 4):.1f}" text-anchor="middle" class="val">{fmt(v)}</text>'
             )
         parts.append(f'<text x="{gx:.1f}" y="{h - 12}" text-anchor="middle" class="tick">p{pair}</text>')
     parts.append(
@@ -213,18 +225,18 @@ def print_pdf(html: Path, pdf: Path) -> bool:
 
 
 def main() -> None:
-    local, api, pilot = load_set(LOCAL), load_set(API), load_set(PILOT)
-    sets = [s for s in (local, api) if s]
-    if not sets:
-        raise SystemExit("no finished results under experiments/results/")
+    local = load_set(LOCAL)
+    if local is None:
+        raise SystemExit(f"no finished results under experiments/results/{LOCAL}")
+    tuning, tuning_seeds = load_tuning(local["manifest"]["config"])
     env = Environment(loader=FileSystemLoader(REPORT), autoescape=select_autoescape(["html", "j2"]))
     env.filters["num"] = lambda v, d=1: f"{v:,.{d}f}" if isinstance(v, float) else f"{v:,}"
     env.filters["pretty"] = lambda v: json.dumps(v, ensure_ascii=False)
     html = env.get_template("template.html.j2").render(
         local=local,
-        api=api,
-        pilot=pilot,
-        examples=find_examples([local] if local else sets) or find_examples(sets),
+        tuning=tuning,
+        tuning_seeds=tuning_seeds,
+        examples=find_examples([local]),
         routes=best_routes(),
         series=SERIES,
         fonts=font_face("Regular", 400) + font_face("Bold", 700) + font_face("Black", 900),

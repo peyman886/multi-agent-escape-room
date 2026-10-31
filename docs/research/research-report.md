@@ -119,15 +119,16 @@ TypedDict را انتخاب کنید. مستندات LangGraph آن را «main 
 import operator
 from typing import Annotated, Optional, TypedDict
 
+
 class GameState(TypedDict):
     # --- episode meta ---
     run_id: str
     pair_seed: int
     use_critic: bool
     # --- observable only (NO internal env state here) ---
-    obs: dict                      # filtered observation from env.observe()
-    memory: dict                   # visited/inspected/unlocked, derived from visible info
-    history: Annotated[list[dict], operator.add]   # executed actions + results (visible)
+    obs: dict  # filtered observation from env.observe()
+    memory: dict  # visited/inspected/unlocked, derived from visible info
+    history: Annotated[list[dict], operator.add]  # executed actions + results (visible)
     # --- current decision cycle (default reducer = overwrite) ---
     proposal: Optional[dict]
     raw_output: str
@@ -199,12 +200,15 @@ from transformers import AutoTokenizer, AutoModelForCausalLM, set_seed
 
 MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
 
+
 class BudgetExceeded(Exception):
     pass
+
 
 def call_seed(pair_seed: int, step: int, role: str, attempt: int) -> int:
     h = hashlib.sha256(f"{pair_seed}|{step}|{role}|{attempt}".encode()).hexdigest()
     return int(h, 16) % (2**31 - 1)
+
 
 class QwenLLM:
     def __init__(self, gen_cfg: dict, token_budget: int = 30_000):
@@ -214,7 +218,8 @@ class QwenLLM:
         else:
             dtype = torch.float32
         self.model = AutoModelForCausalLM.from_pretrained(
-            MODEL_ID, dtype=dtype, device_map="auto")       # v5: dtype=, not torch_dtype=
+            MODEL_ID, dtype=dtype, device_map="auto"
+        )  # v5: dtype=, not torch_dtype=
         self.model.eval()
         self.cfg, self.budget = gen_cfg, token_budget
         self.used_in = self.used_out = 0
@@ -223,31 +228,36 @@ class QwenLLM:
     def used(self):
         return self.used_in + self.used_out
 
-    def chat_json(self, system: str, user: str, prefill: str,
-                  max_new_tokens: int, seed: int):
-        msgs = [{"role": "system", "content": system},   # always pass a system prompt:
-                {"role": "user", "content": user}]       # otherwise Qwen's default one is injected
-        prompt = self.tok.apply_chat_template(
-            msgs, tokenize=False, add_generation_prompt=True) + prefill
-        enc = self.tok(prompt, return_tensors="pt",
-                       add_special_tokens=False).to(self.model.device)
-        n_in = int(enc["input_ids"].shape[1])            # exact input count incl. template + prefill
+    def chat_json(self, system: str, user: str, prefill: str, max_new_tokens: int, seed: int):
+        msgs = [
+            {"role": "system", "content": system},  # always pass a system prompt:
+            {"role": "user", "content": user},
+        ]  # otherwise Qwen's default one is injected
+        prompt = self.tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True) + prefill
+        enc = self.tok(prompt, return_tensors="pt", add_special_tokens=False).to(self.model.device)
+        n_in = int(enc["input_ids"].shape[1])  # exact input count incl. template + prefill
         if self.used + n_in + max_new_tokens > self.budget:
             raise BudgetExceeded(f"used={self.used}, need<={n_in + max_new_tokens}")
         set_seed(seed)
         t0 = time.perf_counter()
         with torch.no_grad():
             out = self.model.generate(
-                **enc, max_new_tokens=max_new_tokens, do_sample=True,
-                temperature=self.cfg["temperature"], top_p=self.cfg["top_p"],
-                top_k=self.cfg["top_k"], repetition_penalty=1.0,   # override model default 1.1
-                pad_token_id=self.tok.pad_token_id)
+                **enc,
+                max_new_tokens=max_new_tokens,
+                do_sample=True,
+                temperature=self.cfg["temperature"],
+                top_p=self.cfg["top_p"],
+                top_k=self.cfg["top_k"],
+                repetition_penalty=1.0,  # override model default 1.1
+                pad_token_id=self.tok.pad_token_id,
+            )
         gen_ids = out[0, n_in:]
-        n_out = int(gen_ids.shape[0])                    # exact: includes the <|im_end|> it generated
+        n_out = int(gen_ids.shape[0])  # exact: includes the <|im_end|> it generated
         self.used_in += n_in
         self.used_out += n_out
         text = prefill + self.tok.decode(gen_ids, skip_special_tokens=True)
         return text, n_in, n_out, time.perf_counter() - t0
+
 
 def parse_first_json(text: str):
     """Strict: no repair. Returns (obj, None) or (None, error_code)."""
@@ -268,45 +278,63 @@ def parse_first_json(text: str):
 ```python
 # src/environment.py
 EDGES = {  # (room, direction) -> neighbor  (bidirectional, both sides listed)
- ("Entrance","south"):"Central Hall", ("Central Hall","north"):"Entrance",
- ("Central Hall","west"):"Kitchen",   ("Kitchen","east"):"Central Hall",
- ("Central Hall","east"):"Library",   ("Library","west"):"Central Hall",
- ("Library","south"):"Study",         ("Study","north"):"Library",
- ("Study","west"):"Storage",          ("Storage","east"):"Study",
- ("Kitchen","south"):"Gallery",       ("Gallery","north"):"Kitchen",
- ("Gallery","east"):"Storage",        ("Storage","west"):"Gallery",
- ("Storage","south"):"Exit",          ("Exit","north"):"Storage",
+    ("Entrance", "south"): "Central Hall",
+    ("Central Hall", "north"): "Entrance",
+    ("Central Hall", "west"): "Kitchen",
+    ("Kitchen", "east"): "Central Hall",
+    ("Central Hall", "east"): "Library",
+    ("Library", "west"): "Central Hall",
+    ("Library", "south"): "Study",
+    ("Study", "north"): "Library",
+    ("Study", "west"): "Storage",
+    ("Storage", "east"): "Study",
+    ("Kitchen", "south"): "Gallery",
+    ("Gallery", "north"): "Kitchen",
+    ("Gallery", "east"): "Storage",
+    ("Storage", "west"): "Gallery",
+    ("Storage", "south"): "Exit",
+    ("Exit", "north"): "Storage",
 }
-LOCKS = {frozenset({"Study","Storage"}): "key_silver",
-         frozenset({"Kitchen","Gallery"}): "key_brass"}
-OBJECTS = {"Library": [("key_brass","key"), ("clue_library","clue")],
-           "Kitchen": [("clue_kitchen","clue")],
-           "Study":   [("key_silver","key"), ("clue_study","clue")],
-           "Gallery": [("clue_gallery","clue")]}
+LOCKS = {frozenset({"Study", "Storage"}): "key_silver", frozenset({"Kitchen", "Gallery"}): "key_brass"}
+OBJECTS = {
+    "Library": [("key_brass", "key"), ("clue_library", "clue")],
+    "Kitchen": [("clue_kitchen", "clue")],
+    "Study": [("key_silver", "key"), ("clue_study", "clue")],
+    "Gallery": [("clue_gallery", "clue")],
+}
+
 
 class MansionEnv:
     def __init__(self):
-        self.room = "Entrance"; self.inventory = []
-        self.locked = set(LOCKS)          # frozensets still locked
-        self.inspected = set()            # rooms whose objects are revealed
-        self.collected = set(); self.clues_found = set()
+        self.room = "Entrance"
+        self.inventory = []
+        self.locked = set(LOCKS)  # frozensets still locked
+        self.inspected = set()  # rooms whose objects are revealed
+        self.collected = set()
+        self.clues_found = set()
 
-    def observe(self) -> dict:           # the ONLY thing agents ever see
+    def observe(self) -> dict:  # the ONLY thing agents ever see
         objs = []
         if self.room in self.inspected:
             for oid, typ in OBJECTS.get(self.room, []):
                 o = {"id": oid, "type": typ, "visible": True}
                 o["collected" if typ == "key" else "discovered"] = (
-                    oid in self.collected if typ == "key" else oid in self.clues_found)
+                    oid in self.collected if typ == "key" else oid in self.clues_found
+                )
                 if not (typ == "key" and oid in self.collected):
                     objs.append(o)
         exits, locked = {}, {}
         for (r, d), n in EDGES.items():
             if r == self.room:
                 (locked if frozenset({r, n}) in self.locked else exits)[d] = n
-        return {"location": self.room, "inventory": list(self.inventory),
-                "objects": objs, "exits": exits, "locked_exits": locked,
-                "goal": "reach_exit"}
+        return {
+            "location": self.room,
+            "inventory": list(self.inventory),
+            "objects": objs,
+            "exits": exits,
+            "locked_exits": locked,
+            "goal": "reach_exit",
+        }
 ```
 
 **Validator.** دو مرحله دارد و همیشه گزارشی به این شکل برمی‌گرداند: `{"valid": bool, "stage": "structure"|"legality"|"ok", "code": str, "message": str}`.
@@ -343,8 +371,10 @@ from functools import partial
 from langgraph.graph import StateGraph, START, END
 from .state import GameState
 
+
 def route_after_producer(s: GameState):
     return END if s["done"] else "validator"
+
 
 def route_decision(s: GameState, use_critic: bool):
     if s["done"]:
@@ -352,13 +382,16 @@ def route_decision(s: GameState, use_critic: bool):
     ok = s["val_report"]["valid"] and (s["critique"]["approved"] if use_critic else True)
     if ok:
         return "execute"
-    return "fallback" if s["revision_used"] else "producer"   # producer node sees revision_used
+    return "fallback" if s["revision_used"] else "producer"  # producer node sees revision_used
+
 
 def route_after_fallback(s: GameState):
     return END if s["done"] else "execute"
 
+
 def route_after_execute(s: GameState):
     return END if s["done"] else "producer"
+
 
 def build_graph(env, llm, logger, use_critic: bool):
     from .producer import make_producer
@@ -366,11 +399,12 @@ def build_graph(env, llm, logger, use_critic: bool):
     from .critic import make_critic
     from .fallback_policy import make_fallback
     from .executor import make_execute
+
     g = StateGraph(GameState)
-    g.add_node("producer",  make_producer(llm, logger))         # identical in both systems
+    g.add_node("producer", make_producer(llm, logger))  # identical in both systems
     g.add_node("validator", make_validator(env, logger))
-    g.add_node("fallback",  make_fallback(env, logger, use_critic))
-    g.add_node("execute",   make_execute(env, logger))          # resets cycle fields
+    g.add_node("fallback", make_fallback(env, logger, use_critic))
+    g.add_node("execute", make_execute(env, logger))  # resets cycle fields
     g.add_edge(START, "producer")
     g.add_conditional_edges("producer", route_after_producer, ["validator", END])
     decide = partial(route_decision, use_critic=use_critic)
@@ -384,6 +418,7 @@ def build_graph(env, llm, logger, use_critic: bool):
     g.add_conditional_edges("fallback", route_after_fallback, ["execute", END])
     g.add_conditional_edges("execute", route_after_execute, ["producer", END])
     return g.compile()
+
 
 # run:
 # app = build_graph(env, llm, logger, use_critic=True)

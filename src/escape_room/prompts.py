@@ -1,8 +1,9 @@
 """Prompt texts of the two agents.
 
-Prompts are short on purpose (the whole episode shares a 30k-token budget) and contain only public rules, the
-current observation, the visible memory and the last few executed actions. Nothing here can read the
-environment's internal state.
+The division of labour is the point of the system: the Producer knows the rules of the game and proposes an action;
+the Critic judges that action against explicit criteria (legality, progress, information, waste). Prompts contain
+only public rules, the current observation, the visible memory and the executed actions. Nothing here can read the
+environment's internal state, and no prompt contains a solution or a per-room instruction.
 """
 
 from __future__ import annotations
@@ -15,16 +16,17 @@ from escape_room.validator import ValidationReport
 from escape_room.world import WorldMap
 
 _ACTION_FORMS = """{"action": "move", "parameters": {"direction": "north|south|east|west"}}
-{"action": "inspect", "parameters": {}}   <- reveals the objects of the current room and discovers its clues
+{"action": "inspect", "parameters": {}}   <- reveals the objects of the current room and discovers its clue
 {"action": "use", "parameters": {"object_id": "<key id>", "target_id": "inventory"}}   <- picks up a visible key
 {"action": "use", "parameters": {"object_id": "<key id>", "target_id": "<direction>"}}   <- unlocks that door with a key you carry"""
 
 
 @dataclass(frozen=True)
-class RecentAction:
+class PastAction:
     step: int
     action: str
     outcome: str
+    location: str  # room after the action
 
 
 @dataclass(frozen=True)
@@ -33,7 +35,7 @@ class AgentContext:
 
     observation: Observation
     memory: VisibleMemory
-    recent: tuple[RecentAction, ...]
+    history: tuple[PastAction, ...]  # every executed action, oldest first
     step: int
 
 
@@ -47,35 +49,50 @@ class Feedback:
 
 
 class PromptBook:
-    def __init__(self, world: WorldMap, max_actions: int) -> None:
+    def __init__(self, world: WorldMap, max_actions: int, history_window: int) -> None:
         self.max_actions = max_actions
+        self.history_window = history_window
         rules = (
             f"Map (two-way passages; a locked door opens only with its key):\n{world.describe()}\n"
-            "Objects are unknown until you inspect the room. A key stays in the inventory after unlocking.\n"
-            f"Score: +100 reaching the exit, +10 per new clue, -5 per illegal proposal. At most {max_actions} actions."
+            "Rules: keys and clues are hidden until you inspect the room they are in; inspecting also discovers "
+            "the room's clue. A key must be picked up before it can unlock a door, and it stays in the inventory.\n"
+            f"Score: +100 for reaching the exit, +10 for each clue discovered for the first time, -5 for each illegal "
+            f"proposal. At most {max_actions} actions."
         )
         self.producer_system = (
-            'You are the PRODUCER agent of a text adventure. Goal: reach the room "exit".\n'
+            'You are the PRODUCER agent in a text adventure. Your goal is to reach the room "exit".\n'
             f"{rules}\n"
-            "Answer with exactly ONE JSON object and nothing else, in one of these forms:\n"
-            f"{_ACTION_FORMS}\n"
-            "Never inspect the same room twice. Do not walk back and forth."
+            "Reply with exactly ONE JSON object and nothing else, in one of these forms "
+            '(always both keys "action" and "parameters"; inspect takes {}):\n'
+            f"{_ACTION_FORMS}"
         )
-        # Compact on purpose: the Critic runs once per proposal on the same budget, so it gets the map and its
-        # review rules but neither the action catalogue nor the outcome texts of past actions (DECISIONS D16).
         self.critic_system = (
-            "You are the CRITIC of a text adventure. You judge ONE action proposed by the Producer. "
-            'Goal: reach the room "exit" with few actions.\n'
-            f"Map (two-way; a locked door needs its key):\n{world.describe()}\n"
-            "Reject when: the VALIDATOR says invalid; it inspects an already inspected room; it goes straight back "
-            "to the previous room; it walks to a locked door without its key. Otherwise approve.\n"
-            'Answer with ONE JSON object: {"reason": "<short>", "issue": "<problem, or empty>", '
-            '"suggestion": "<better action such as move north | inspect | use brass_key inventory | '
-            'use silver_key east, or empty>", "approved": true or false}'
+            "You are the CRITIC agent in a text adventure. The Producer proposed ONE action; judge whether it is a "
+            'good next step towards the room "exit" and what it will lead to.\n'
+            f"{rules}\n"
+            f"Action forms and what they do:\n{_ACTION_FORMS}\n"
+            "Judge the proposal on:\n"
+            "- legality: the VALIDATOR report is the authority. If it says invalid, reject; if it says valid, never "
+            "call the action illegal.\n"
+            "- progress: does it bring the agent closer to the exit, or to a key needed for a locked door on the way?\n"
+            "- information and score: a room that was never inspected may hide a key and a clue worth +10; leaving "
+            "it, or stepping into the exit from it, without inspecting gives up points or costs actions later.\n"
+            "- waste: inspecting a room again, undoing the previous move, or walking towards a door that stays locked.\n"
+            "Approve a reasonable action; reject only for a clear problem.\n"
+            "Reply with ONE JSON object: "
+            '{"reason": "<one sentence>", "issue": "<main problem, empty if approved>", '
+            '"suggestion": "<one concrete action such as move north, inspect, use brass_key inventory or '
+            'use silver_key east; empty if approved>", "approved": true or false}'
         )
 
     def producer_user(self, ctx: AgentContext, feedback: Feedback | None) -> str:
-        parts = [self._situation(ctx)]
+        recent = ctx.history[-self.history_window :] if self.history_window else ()
+        lines = "\n".join(f"{a.step}. {a.action} -> {_cut(a.outcome)}" for a in recent) or "none yet"
+        parts = [
+            self._state(ctx),
+            f"Recent actions:\n{lines}",
+            f"Actions used: {ctx.step} of {self.max_actions}.",
+        ]
         if feedback is not None:
             parts.append(
                 "Your previous proposal was rejected.\n"
@@ -91,27 +108,21 @@ class PromptBook:
         return "\n".join(parts)
 
     def critic_user(self, ctx: AgentContext, proposal: str, validation: ValidationReport) -> str:
+        trail = ", ".join(f"{a.action} ({a.location})" for a in ctx.history) or "none yet"
         return (
-            f"{self._situation(ctx, outcomes=False)}\n"
+            f"{self._state(ctx)}\n"
+            f"All actions so far (room after each): {trail}\n"
+            f"Actions used: {ctx.step} of {self.max_actions}.\n"
             f"Proposed action: {_clip(proposal, 200)}\n"
             f"VALIDATOR: {validation.summary()}"
         )
 
-    def _situation(self, ctx: AgentContext, outcomes: bool = True) -> str:
-        """Producer: recent actions with their outcomes. Critic: the action names only."""
-        if outcomes:
-            recent = "\n" + (
-                "\n".join(f"{r.step}. {r.action} -> {_cut(r.outcome)}" for r in ctx.recent) or "none yet"
-            )
-        else:
-            recent = " " + (", ".join(r.action for r in ctx.recent) or "none yet")
+    def _state(self, ctx: AgentContext) -> str:
         inspected_here = "yes" if ctx.observation.location in ctx.memory.inspected else "no"
         return (
             f"Observation: {ctx.observation.to_prompt_json()}\n"
             f"Memory: {ctx.memory.to_prompt()}\n"
-            f"Current room already inspected: {inspected_here}\n"
-            f"Recent actions:{recent}\n"
-            f"Actions used: {ctx.step} of {self.max_actions}."
+            f"Current room already inspected: {inspected_here}"
         )
 
 

@@ -1,7 +1,9 @@
 # Multi-agent escape room — local stack.
 #
-#   docker compose up -d --build          # api (FastAPI + local Qwen on the GPU) and web (Next.js) on :3000
-#   docker compose run --rm api escape-room experiment --provider qwen2.5-1.5b-local
+#   docker compose up -d ollama                                     # local LLM server on the GPU
+#   docker compose exec ollama ollama pull qwen3:4b-instruct-2507-q8_0
+#   docker compose up -d --build                                     # + api (FastAPI) and web (Next.js) on :3000
+#   docker compose run --rm api escape-room experiment
 #
 # GPU access needs Docker Desktop with the WSL2 backend and an NVIDIA driver on Windows (or
 # nvidia-container-toolkit on Linux). Without a GPU: docker compose -f docker-compose.yml -f docker-compose.cpu.yml up
@@ -9,21 +11,19 @@
 name: escape-room
 
 services:
-  api:
-    build:
-      context: .
-      dockerfile: docker/api.Dockerfile
-      args:
-        TORCH_GROUP: gpu
+  ollama:
+    image: ollama/ollama:0.40.11
     restart: unless-stopped
     ports:
-      - "8000:8000"
-    env_file:
-      - path: .env
-        required: false
+      - "11434:11434"
     volumes:
-      - hf-cache:/root/.cache/huggingface        # model weights survive rebuilds
-      - ./experiments:/app/experiments           # experiment results land in the repository
+      - ollama-models:/root/.ollama
+    environment:
+      # 8 GB VRAM: one request at a time keeps the Q8_0 4B model and its KV cache on the GPU.
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "30m"
+      OLLAMA_FLASH_ATTENTION: "1"
     deploy:
       resources:
         reservations:
@@ -31,6 +31,26 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+      args:
+        TORCH_GROUP: cpu                         # the model runs in the ollama service; api only needs the tokenizer
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+    volumes:
+      - hf-cache:/root/.cache/huggingface        # tokenizer files survive rebuilds
+      - ./experiments:/app/experiments           # experiment results land in the repository
+    depends_on:
+      - ollama
 
   web:
     build:
@@ -45,4 +65,5 @@ services:
       - api
 
 volumes:
+  ollama-models:
   hf-cache:

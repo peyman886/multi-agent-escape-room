@@ -1,0 +1,74 @@
+[
+  {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "label": "temperature0.7_top_p0.8",
+    "mean_reward": 32.5,
+    "two_agent_reward": 111.667,
+    "baseline_reward": -46.667,
+    "two_agent_success": 1.0,
+    "baseline_success": 0.3333333333333333,
+    "two_agent_invalid_rate": 0.2206,
+    "baseline_invalid_rate": 0.4265
+  },
+  {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "label": "temperature0.7_top_p0.95",
+    "mean_reward": 32.5,
+    "two_agent_reward": 111.667,
+    "baseline_reward": -46.667,
+    "two_agent_success": 1.0,
+    "baseline_success": 0.3333333333333333,
+    "two_agent_invalid_rate": 0.2206,
+    "baseline_invalid_rate": 0.4265
+  },
+  {
+    "temperature": 1.0,
+    "top_p": 0.8,
+    "label": "temperature1.0_top_p0.8",
+    "mean_reward": 32.5,
+    "two_agent_reward": 111.667,
+    "baseline_reward": -46.667,
+    "two_agent_success": 1.0,
+    "baseline_success": 0.3333333333333333,
+    "two_agent_invalid_rate": 0.2206,
+    "baseline_invalid_rate": 0.4265
+  },
+  {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "label": "temperature1.0_top_p0.95",
+    "mean_reward": 32.5,
+    "two_agent_reward": 111.667,
+    "baseline_reward": -46.667,
+    "two_agent_success": 1.0,
+    "baseline_success": 0.3333333333333333,
+    "two_agent_invalid_rate": 0.2206,
+    "baseline_invalid_rate": 0.4265
+  },
+  {
+    "temperature": 0.3,
+    "top_p": 0.8,
+    "label": "temperature0.3_top_p0.8",
+    "mean_reward": -0.83,
+    "two_agent_reward": 113.333,
+    "baseline_reward": -115.0,
+    "two_agent_success": 1.0,
+    "baseline_success": 0.0,
+    "two_agent_invalid_rate": 0.2286,
+    "baseline_invalid_rate": 0.4545
+  },
+  {
+    "temperature": 0.3,
+    "top_p": 0.95,
+    "label": "temperature0.3_top_p0.95",
+    "mean_reward": -0.83,
+    "two_agent_reward": 113.333,
+    "baseline_reward": -115.0,
+    "two_agent_success": 1.0,
+    "baseline_success": 0.0,
+    "two_agent_invalid_rate": 0.2286,
+    "baseline_invalid_rate": 0.4545
+  }
+]

@@ -1,40 +1,70 @@
 {
   "game": {
     "max_actions": 30,
-    "token_budget": 30000,
+    "token_budget": 60000,
     "max_revisions": 1,
     "fallback_attempts": 3,
     "history_window": 4,
     "recursion_limit": 400
   },
   "generation": {
-    "temperature": 0.3,
+    "temperature": 0.7,
     "top_p": 0.8,
     "top_k": 20,
+    "min_p": 0.0,
     "repetition_penalty": 1.0,
     "max_new_tokens": {
       "producer": 64,
-      "critic": 128
+      "critic": 160
     }
   },
   "providers": {
-    "qwen2.5-1.5b-local": {
+    "qwen3-4b-ollama": {
+      "kind": "ollama",
+      "model": "qwen3:4b-instruct-2507-q8_0",
+      "tokenizer": "Qwen/Qwen3-4B-Instruct-2507",
+      "base_url": "http://localhost:11434",
+      "num_ctx": 4096
+    },
+    "qwen3-4b-transformers": {
       "kind": "transformers",
-      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
       "dtype": "auto",
       "device": "auto"
-    },
-    "gpt-4o-mini-avalai": {
-      "kind": "openai",
-      "model": "gpt-4o-mini",
-      "base_url": "https://api.avalai.ir/v1",
-      "api_key_env": "AVALAI_API_KEY",
-      "json_mode": true
     }
   },
   "experiment": {
-    "default_provider": "qwen2.5-1.5b-local",
-    "pair_seeds": [11, 22, 33, 44, 55],
+    "default_provider": "qwen3-4b-ollama",
+    "pair_seeds": [
+      7,
+      17,
+      27,
+      37,
+      47,
+      57,
+      67,
+      77,
+      87,
+      97
+    ],
     "results_dir": "experiments/results"
+  },
+  "tuning": {
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "grid": {
+      "temperature": [
+        0.3,
+        0.7,
+        1.0
+      ],
+      "top_p": [
+        0.8,
+        0.95
+      ]
+    }
   }
 }

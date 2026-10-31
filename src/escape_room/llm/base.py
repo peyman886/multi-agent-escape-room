@@ -1,6 +1,6 @@
 """Provider-independent LLM interface and the per-episode token budget.
 
-The agents only know :class:`BudgetedLLM`; whether tokens come from the local GPU or from AvalAI is decided by
+The agents only know :class:`BudgetedLLM`; whether tokens come from a local server or a remote API is decided by
 the factory. Generation settings (temperature, top-p, ...) are bound into a client when it is created, so the
 two systems of a pair necessarily share them.
 """

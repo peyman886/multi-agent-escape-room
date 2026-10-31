@@ -45,7 +45,7 @@ def run_episode(
     validator = Validator(env)
     budget = TokenBudget(game.token_budget)
     llm = BudgetedLLM(client, budget)
-    prompts = PromptBook(env.world, game.max_actions)
+    prompts = PromptBook(env.world, game.max_actions, game.history_window)
     use_critic = spec.system == "two_agent"
     recorder = EpisodeRecorder(spec.run_id, budget, listener)
     nodes = CycleNodes(
@@ -70,7 +70,13 @@ def run_episode(
         "provider": spec.provider,
         "model": client.name,
     }
-    recorder.emit("episode_start", 0, **meta, observation=env.observe().model_dump(exclude_none=True))
+    recorder.emit(
+        "episode_start",
+        0,
+        **meta,
+        token_budget=game.token_budget,
+        observation=env.observe().model_dump(exclude_none=True),
+    )
     started = time.perf_counter()
     final = app.invoke(initial_state(env.observe()), {"recursion_limit": game.recursion_limit})
     runtime = time.perf_counter() - started

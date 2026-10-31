@@ -8,8 +8,9 @@ escape a deterministic eight-room text-adventure mansion:
 * **Critic** reviews the proposal strategically, seeing the Validator report (`issue`, `reason`, `suggestion`, `approved`);
 * a rejected proposal gets **one revision**; if that fails too, a rule-based **Fallback Policy** (≤ 3 validated tries) acts.
 
-The system is compared with a **Baseline** (the same graph without the Critic) over 5 paired runs with
-**Qwen2.5-1.5B-Instruct** running locally on the GPU, plus a supplementary set through the AvalAI API.
+The system is compared with a **Baseline** (the same graph without the Critic) over paired runs. One model serves
+both agents in both systems: **Qwen3-4B-Instruct-2507** (non-thinking, 8-bit GGUF) on a local Ollama server on the
+laptop GPU.
 
 | Deliverable (brief §11) | Where |
 |---|---|
@@ -22,27 +23,25 @@ The system is compared with a **Baseline** (the same graph without the Critic) o
 
 ## Quick start
 
-Prerequisites: [uv](https://docs.astral.sh/uv/) (Python 3.12 is installed by uv), and for the web app Node 24 + pnpm.
-An NVIDIA GPU is optional (the local model runs on the CPU too, only slower).
+Prerequisites: [uv](https://docs.astral.sh/uv/) (Python 3.12 is installed by uv), Docker Desktop (for the Ollama
+model server; WSL2 backend + NVIDIA driver for the GPU), and for the web app Node 24 + pnpm.
 
 ```bash
-uv sync                      # CUDA 12.6 torch (default group `gpu`)
-# uv sync --no-group gpu --group cpu    -> CPU torch, for machines without an NVIDIA GPU
-# uv sync --no-group gpu                -> API providers only, no torch
-cp .env.example .env         # put AVALAI_API_KEY=... in it to use the API provider
+uv sync                                                          # Python deps (+ CUDA torch, default group `gpu`)
+docker compose up -d ollama                                      # model server on the GPU, port 11434
+docker compose exec ollama ollama pull qwen3:4b-instruct-2507-q8_0   # ~4.3 GB, once
 ```
 
 ```bash
-uv run escape-room play --system two_agent --seed 11          # one narrated episode (local Qwen on the GPU)
-uv run escape-room play --system baseline --provider gpt-4o-mini-avalai
-uv run escape-room experiment                                  # 5 paired runs -> experiments/results/qwen2.5-1.5b-local/
-uv run escape-room experiment --provider gpt-4o-mini-avalai   # supplementary API runs
-uv run escape-room summarize experiments/results/qwen2.5-1.5b-local
-uv run escape-room optimal                                     # reference routes with full knowledge
+uv run escape-room play --system two_agent --seed 7     # one narrated episode
+uv run escape-room tune                                 # sampling grid search on the tuning seeds (101, 202, 303)
+uv run escape-room experiment                           # the paired runs -> experiments/results/qwen3-4b-ollama/
+uv run escape-room summarize experiments/results/qwen3-4b-ollama
+uv run escape-room optimal                              # reference routes with full knowledge
 ```
 
-The first local run downloads `Qwen/Qwen2.5-1.5B-Instruct` (~3.1 GB) from Hugging Face. If the download stalls,
-set `HF_HUB_DISABLE_XET=1` in your shell.
+The first run also downloads the model's tokenizer (`Qwen/Qwen3-4B-Instruct-2507`, a few MB) from Hugging Face; it
+renders and counts every prompt. If a download stalls, set `HF_HUB_DISABLE_XET=1` in your shell.
 
 ### Web app (live demo, replay, results, Persian code documentation)
 
@@ -55,7 +54,7 @@ pnpm --dir web dev                      # http://localhost:3000
 ### Docker
 
 ```bash
-docker compose up -d --build            # api (GPU) on :8000, web on :3000
+docker compose up -d --build            # ollama (GPU) on :11434, api on :8000, web on :3000
 docker compose run --rm api escape-room experiment
 docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d --build   # no NVIDIA GPU
 ```
@@ -88,8 +87,9 @@ START → producer → validator → critic ─┬─ valid AND approved ──�
                [entrance]
   ```
 * **Reward** `R = 100E + 10C − 5I`; I counts every rejected Producer proposal (initial or revision).
-* **Limits** 30 executed actions and 30,000 tokens (input + output of every model call) per episode; the budget is
-  checked *before* each call so it can never be exceeded.
+* **Limits** 30 executed actions and 60,000 tokens (input + output of every model call, equal for both systems; the
+  course staff allowed raising the brief's 30,000) per episode; the budget is checked *before* each call so it can
+  never be exceeded. Input tokens are counted exactly with the model's own chat template.
 * **Fallback** (zero tokens): Critic suggestion → planner over visible knowledge → safe action, each validated.
 * **Seeds** — every call is seeded with `sha256(pair_seed|step|role|attempt)`, so both systems in a pair draw the
   same random numbers for the same call.
@@ -99,39 +99,36 @@ Every non-obvious choice is recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md)
 
 ## Results
 
-5 paired runs, identical settings within each pair (mean ± sd; full tables, charts and per-episode replays in the
-report and the web app).
+Final evaluation: 10 paired runs on seeds never used during development (7, 17, …, 97); identical model, settings,
+budget and action cap within each pair; `temperature 0.7, top_p 0.8, top_k 20, min_p 0` (Qwen's recommended
+non-thinking values, which tied for best in the grid search on the tuning seeds).
 
-| Qwen2.5-1.5B-Instruct, local GPU | Baseline | Two-agent |
-|---|---|---|
-| Reached the exit | 2 / 5 | 0 / 5 |
-| Reward R | −54.0 ± 89.1 | −32.0 ± 5.7 |
-| Actions executed | 26.2 ± 5.2 | 16.8 ± 0.8 |
-| Invalid-proposal rate (pooled) | 57.7 % | 25.2 % |
-| Tokens per episode / per action | 23,464 / 896 | 29,743 / 1,770 |
-| How episodes ended | 2 exit, 2 action cap, 1 budget | 5 token budget |
+| Qwen3-4B-Instruct-2507, local GPU | Baseline | Two-agent | Wilcoxon p |
+|---|---|---|---|
+| Reached the exit | 0 / 10 | 10 / 10 | — |
+| Reward R | −115.0 ± 0.0 | 114.5 ± 1.6 | 0.002 |
+| Clues found | 1.0 | 4.0 | 0.002 |
+| Actions executed | 30.0 | 17.2 ± 0.6 | 0.002 |
+| Invalid-proposal rate (pooled) | 45.5 % | 22.8 % | 0.002 |
+| Tokens per episode | 36,856 | 32,570 ± 1,994 | 0.004 |
 
-| gpt-4o-mini via AvalAI (supplementary) | Baseline | Two-agent |
-|---|---|---|
-| Reached the exit | 5 / 5 | 5 / 5 |
-| Reward R | 97.0 ± 4.5 | 97.0 ± 4.5 |
-| Tokens per episode | 8,327 | 17,500 |
-
-Takeaways: with the 1.5B model the Critic halves the invalid-proposal rate, but mostly by steering the Producer to an
-always-legal, useless repeat `inspect` (87 of its 105 rejections suggest it); at roughly twice the tokens per action,
-every two-agent episode hits the shared 30k budget before the exit. A pilot run with a longer Critic prompt
-(`experiments/results/qwen2.5-1.5b-local-pilot/`, DECISIONS D16) showed the opposite failure — a rubber-stamping Critic —
-with the same outcome. With gpt-4o-mini both systems always escape and score the same; the Critic only adds cost.
-n = 5 pairs supports descriptive statements only (minimum two-sided Wilcoxon p = 0.0625).
+Why: in the kitchen the Producer keeps proposing the locked north door; with only the Validator's feedback its
+revision falls back to `inspect`, which is legal, so the baseline repeats it until the 30-action cap (250 rejected
+proposals and 250 repeat inspections over 10 episodes). The Critic rejects that legal-but-wasteful revision; the
+fallback then moves on (12 times with the Critic's own suggestion, 31 times with the planner) and the episode ends
+at the exit with all four clues. Robustness: on the tuning seeds, across six sampling settings, the two-agent system
+escaped in 18/18 episodes and the baseline in 4/18. Decoding is close to deterministic at these output lengths, so
+the 10 pairs largely replicate one trajectory per system — the grid search is the more varied evidence.
 
 ## Configuration — `config.json`
 
 | Section | Keys |
 |---|---|
-| `game` | `max_actions` 30, `token_budget` 30000, `max_revisions` 1, `fallback_attempts` 3, `history_window` 4, `recursion_limit` |
-| `generation` | `temperature` 0.3, `top_p` 0.8, `top_k` 20, `repetition_penalty` 1.0, `max_new_tokens` (producer 64, critic 128) |
-| `providers` | `qwen2.5-1.5b-local` (transformers, fp16 on CUDA, no quantization) and `gpt-4o-mini-avalai` (OpenAI-compatible API) |
-| `experiment` | `default_provider`, `pair_seeds` [11, 22, 33, 44, 55], `results_dir` |
+| `game` | `max_actions` 30, `token_budget` 60000, `max_revisions` 1, `fallback_attempts` 3, `history_window` 4, `recursion_limit` |
+| `generation` | `temperature`, `top_p` (chosen by `tune`), `top_k` 20, `min_p` 0, `repetition_penalty` 1.0, `max_new_tokens` (producer 64, critic 160) |
+| `providers` | `qwen3-4b-ollama` (default: Ollama, Q8_0 GGUF) and `qwen3-4b-transformers` (same model in-process, for GPUs with ≥ 16 GB) |
+| `experiment` | `default_provider`, `pair_seeds` (10 pairs: 7, 17, …, 97), `results_dir` |
+| `tuning` | `seeds` (101, 202, 303 — never used for the reported pairs) and the `grid` searched by `tune` |
 
 Each results directory also stores a `manifest.json` with the config snapshot, GPU, dtype, quantization and library
 versions of that run.
@@ -152,7 +149,7 @@ src/escape_room/
   graph.py                  LangGraph StateGraph, nodes and routing
   runner.py                 one episode
   experiments.py, metrics.py, recorder.py   paired protocol, metrics, JSONL events
-  llm/                      LLMClient protocol, token budget, transformers + OpenAI-compatible clients
+  llm/                      LLMClient protocol, token budget, chat template, Ollama / transformers / OpenAI clients
   oracle.py                 full-knowledge reference routes (analysis only)
   api.py, cli.py            FastAPI (SSE) and Typer CLI
 experiments/run_experiments.py   entry point named in the brief (calls the CLI)

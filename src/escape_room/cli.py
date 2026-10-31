@@ -66,19 +66,60 @@ def experiment(
         client = create_client(provider_cfg, config.generation)
     pair_seeds = [int(s) for s in seeds.split(",")] if seeds else None
     console.print(f"[bold]{name}[/] → {out_dir}")
-    result = run_experiment(
-        config,
-        name,
-        client,
-        out_dir,
-        pair_seeds,
-        progress=lambda r: console.print(
-            f"  {r.summary['run_id']:<26} reward={r.summary['reward']:>4}  exit={r.summary['reached_exit']!s:<5} "
-            f"actions={r.summary['actions_executed']:>2}  tokens={r.summary['tokens_total']:>6}  "
-            f"end={r.summary['end_reason']}"
-        ),
-    )
+    result = run_experiment(config, name, client, out_dir, pair_seeds, progress=_print_episode)
     _print_aggregate(result)
+
+
+@app.command()
+def tune(provider: ProviderOpt = None, config_path: ConfigOpt = DEFAULT_CONFIG_PATH) -> None:
+    """Grid search over sampling settings on the tuning seeds (both systems), never on the reported pairs."""
+    import itertools
+
+    from escape_room.experiments import run_experiment
+
+    config = _setup(config_path)
+    if config.tuning is None:
+        raise typer.BadParameter("config.json has no 'tuning' section")
+    name, provider_cfg = config.provider(provider)
+    out_root = config.results_path() / "tuning"
+    keys, rows = list(config.tuning.grid), []
+    for values in itertools.product(*config.tuning.grid.values()):
+        overrides: dict[str, Any] = dict(zip(keys, values, strict=True))
+        trial = config.model_copy(update={"generation": config.generation.model_copy(update=overrides)})
+        label = "_".join(f"{k}{v}" for k, v in overrides.items())
+        console.print(f"[bold]{label}[/]")
+        client = create_client(provider_cfg, trial.generation)
+        result = run_experiment(
+            trial, name, client, out_root / label, config.tuning.seeds, progress=_print_episode
+        )
+        systems = result["systems"]
+        rows.append(
+            {
+                **overrides,
+                "label": label,
+                "mean_reward": round(sum(s["reward"]["mean"] for s in systems.values()) / len(systems), 2),
+                **{f"{k}_reward": s["reward"]["mean"] for k, s in systems.items()},
+                **{f"{k}_success": s["success_rate"] for k, s in systems.items()},
+                **{f"{k}_invalid_rate": s["pooled_invalid_rate"] for k, s in systems.items()},
+            }
+        )
+    rows.sort(key=lambda r: r["mean_reward"], reverse=True)
+    (out_root / "tuning.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    table = Table("setting", "mean R (both)", "two-agent R", "baseline R", "two-agent exit", "baseline exit")
+    for r in rows:
+        table.add_row(
+            r["label"], str(r["mean_reward"]), str(r.get("two_agent_reward")), str(r.get("baseline_reward")),
+            f"{r.get('two_agent_success', 0):.0%}", f"{r.get('baseline_success', 0):.0%}",
+        )  # fmt: skip
+    console.print(table)
+
+
+def _print_episode(record: Any) -> None:
+    s = record.summary
+    console.print(
+        f"  {s['run_id']:<26} reward={s['reward']:>4}  exit={s['reached_exit']!s:<5} "
+        f"actions={s['actions_executed']:>2}  tokens={s['tokens_total']:>6}  end={s['end_reason']}"
+    )
 
 
 @app.command()

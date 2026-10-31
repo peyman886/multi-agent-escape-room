@@ -1,5 +1,6 @@
 # pip alternative to uv:  pip install -r requirements.txt   (Python 3.12, CUDA 12.6 torch)
 # Regenerate: uv export --frozen --no-hashes --no-dev --group gpu --no-emit-project -o requirements.txt
+# The model itself is served by Ollama (see README / docker-compose.yml).
 --extra-index-url https://download.pytorch.org/whl/cu126
 -e .
 annotated-doc==0.0.5
