@@ -1,0 +1,2132 @@
+{
+  "summary": {
+    "run_id": "p7-baseline_criteria-s67",
+    "pair": 7,
+    "system": "baseline",
+    "seed": 67,
+    "provider": "qwen3-4b-ollama",
+    "model": "qwen3:4b-instruct-2507-q8_0",
+    "reached_exit": false,
+    "clues": 2,
+    "invalid": 22,
+    "reward": -90,
+    "end_reason": "max_actions",
+    "actions_executed": 30,
+    "actions_producer": 8,
+    "actions_revision": 22,
+    "actions_fallback": 0,
+    "proposals": 52,
+    "revisions": 22,
+    "invalid_structural": 0,
+    "invalid_legality": 22,
+    "invalid_rate": 0.4231,
+    "critic_reviews": 0,
+    "critic_approved": 0,
+    "critic_rejected_valid": 0,
+    "critic_approved_invalid": 0,
+    "critic_parse_errors": 0,
+    "fallback_invocations": 0,
+    "fallback_invalid_tries": 0,
+    "llm_calls": 52,
+    "llm_calls_producer": 52,
+    "llm_calls_critic": 0,
+    "tokens_in": 41469,
+    "tokens_out": 531,
+    "tokens_total": 42000,
+    "runtime_s": 29.61,
+    "repeated_inspects": 22,
+    "oscillations": 1,
+    "success_without_fallback": false
+  },
+  "history": [
+    {
+      "step": 1,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "A dusty entrance hall. The front door has sealed itself behind you. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "entrance",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 610,
+          "completion_tokens": 8,
+          "latency_s": 0.384,
+          "seed": 1283709318
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "north"
+        }
+      },
+      "action_text": "move north",
+      "source": "producer",
+      "message": "You walk north into the central_hall.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 632,
+          "completion_tokens": 12,
+          "latency_s": 0.541,
+          "seed": 822009471
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 659,
+          "completion_tokens": 8,
+          "latency_s": 0.414,
+          "seed": 947780820
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "A grand hall under a cold chandelier; corridors lead several ways. You see: nothing of interest.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 688,
+          "completion_tokens": 8,
+          "latency_s": 0.36,
+          "seed": 2086183238
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "west"
+        }
+      },
+      "action_text": "move west",
+      "source": "producer",
+      "message": "You walk west into the library.",
+      "reward": 0,
+      "observation": {
+        "location": "library",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"west\"}}",
+          "prompt_tokens": 713,
+          "completion_tokens": 12,
+          "latency_s": 0.469,
+          "seed": 1957258259
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "west"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "Tall bookshelves surround a reading desk. You see: brass_key (key): A heavy brass key.; clue_library (clue): A torn page: 'Brass opens the kitchen's north door.'.",
+      "reward": 10,
+      "observation": {
+        "location": "library",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "brass_key",
+            "type": "key",
+            "visible": true,
+            "collected": false
+          },
+          {
+            "id": "clue_library",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "study",
+          "east": "central_hall"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 696,
+          "completion_tokens": 8,
+          "latency_s": 0.499,
+          "seed": 2104410419
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "east"
+        }
+      },
+      "action_text": "move east",
+      "source": "revision",
+      "message": "You walk east into the central_hall.",
+      "reward": 0,
+      "observation": {
+        "location": "central_hall",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "south": "entrance",
+          "east": "kitchen",
+          "west": "library"
+        },
+        "locked_exits": {}
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"use\", \"parameters\": {\"object_id\": \"brass_key\", \"target_id\": \"kitchen\"}}",
+          "prompt_tokens": 775,
+          "completion_tokens": 23,
+          "latency_s": 1.051,
+          "seed": 254880584
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_BAD_TARGET",
+          "message": "target_id 'kitchen' is neither 'inventory', a direction, nor a room next to the library.",
+          "action": {
+            "action": "use",
+            "parameters": {
+              "object_id": "brass_key",
+              "target_id": "kitchen"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 839,
+          "completion_tokens": 12,
+          "latency_s": 0.599,
+          "seed": 2078267348
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "action": {
+        "action": "move",
+        "parameters": {
+          "direction": "east"
+        }
+      },
+      "action_text": "move east",
+      "source": "producer",
+      "message": "You walk east into the kitchen.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"east\"}}",
+          "prompt_tokens": 731,
+          "completion_tokens": 12,
+          "latency_s": 0.702,
+          "seed": 1602246056
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "east"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "producer",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 10,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 719,
+          "completion_tokens": 8,
+          "latency_s": 0.441,
+          "seed": 227669686
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 765,
+          "completion_tokens": 12,
+          "latency_s": 0.585,
+          "seed": 2087159234
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 808,
+          "completion_tokens": 8,
+          "latency_s": 0.448,
+          "seed": 294013270
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 756,
+          "completion_tokens": 12,
+          "latency_s": 0.502,
+          "seed": 1012953202
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 799,
+          "completion_tokens": 8,
+          "latency_s": 0.358,
+          "seed": 1722719557
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 778,
+          "completion_tokens": 12,
+          "latency_s": 0.551,
+          "seed": 1715340090
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 821,
+          "completion_tokens": 8,
+          "latency_s": 0.364,
+          "seed": 1840275051
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 802,
+          "completion_tokens": 12,
+          "latency_s": 0.619,
+          "seed": 1954044529
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 845,
+          "completion_tokens": 8,
+          "latency_s": 0.467,
+          "seed": 1080230219
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.653,
+          "seed": 1486361888
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.499,
+          "seed": 897545476
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.778,
+          "seed": 1558984307
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.719,
+          "seed": 1647500984
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.651,
+          "seed": 347169400
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.773,
+          "seed": 1294590933
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 17,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.618,
+          "seed": 1895047361
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.475,
+          "seed": 1827981873
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 18,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.666,
+          "seed": 802377574
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.608,
+          "seed": 1018639563
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 19,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.651,
+          "seed": 1129329394
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.414,
+          "seed": 605425752
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 20,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.62,
+          "seed": 2121408660
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.402,
+          "seed": 194745844
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 21,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.615,
+          "seed": 1562522722
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.375,
+          "seed": 778830641
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 22,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.597,
+          "seed": 1042413866
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.39,
+          "seed": 1665383966
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 23,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.634,
+          "seed": 1004544474
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.404,
+          "seed": 1810966939
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 24,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.561,
+          "seed": 2128828341
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.494,
+          "seed": 939753546
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 25,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.62,
+          "seed": 1386297005
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.432,
+          "seed": 892628112
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 26,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.693,
+          "seed": 28346449
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.468,
+          "seed": 1386678391
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 27,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.64,
+          "seed": 2122512257
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.432,
+          "seed": 1044299812
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 28,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.699,
+          "seed": 663937644
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.337,
+          "seed": 1771336481
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 29,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.573,
+          "seed": 984319144
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.353,
+          "seed": 875615596
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "step": 30,
+      "action": {
+        "action": "inspect",
+        "parameters": {}
+      },
+      "action_text": "inspect",
+      "source": "revision",
+      "message": "An old kitchen full of copper pots. You see: clue_kitchen (clue): Scratched on a pot: 'The gallery leads outside.'.",
+      "reward": 0,
+      "observation": {
+        "location": "kitchen",
+        "inventory": [],
+        "objects": [
+          {
+            "id": "clue_kitchen",
+            "type": "clue",
+            "visible": true,
+            "discovered": true
+          }
+        ],
+        "goal": "reach_exit",
+        "exits": {
+          "north": "gallery",
+          "west": "central_hall"
+        },
+        "locked_exits": {
+          "north": "brass_key"
+        }
+      },
+      "cycle": [
+        {
+          "kind": "proposal",
+          "attempt": 0,
+          "text": "{\"action\": \"move\", \"parameters\": {\"direction\": \"north\"}}",
+          "prompt_tokens": 803,
+          "completion_tokens": 12,
+          "latency_s": 0.557,
+          "seed": 909343330
+        },
+        {
+          "kind": "validation",
+          "attempt": 0,
+          "valid": false,
+          "stage": "legality",
+          "code": "E_LOCKED",
+          "message": "The north door is locked; it needs the brass_key.",
+          "action": {
+            "action": "move",
+            "parameters": {
+              "direction": "north"
+            }
+          }
+        },
+        {
+          "kind": "proposal",
+          "attempt": 1,
+          "text": "{\"action\": \"inspect\", \"parameters\": {}}",
+          "prompt_tokens": 846,
+          "completion_tokens": 8,
+          "latency_s": 0.496,
+          "seed": 1799129550
+        },
+        {
+          "kind": "validation",
+          "attempt": 1,
+          "valid": true,
+          "stage": "ok",
+          "code": "OK",
+          "message": "legal action",
+          "action": {
+            "action": "inspect",
+            "parameters": {}
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -103,22 +103,30 @@ Final evaluation: 10 paired runs on seeds never used during development (7, 17, 
 budget and action cap within each pair; `temperature 0.7, top_p 0.8, top_k 20, min_p 0` (Qwen's recommended
 non-thinking values, which tied for best in the grid search on the tuning seeds).
 
-| Qwen3-4B-Instruct-2507, local GPU | Baseline | Two-agent | Wilcoxon p |
-|---|---|---|---|
-| Reached the exit | 0 / 10 | 10 / 10 | — |
-| Reward R | −115.0 ± 0.0 | 114.5 ± 1.6 | 0.002 |
-| Clues found | 1.0 | 4.0 | 0.002 |
-| Actions executed | 30.0 | 17.2 ± 0.6 | 0.002 |
-| Invalid-proposal rate (pooled) | 45.5 % | 22.8 % | 0.002 |
-| Tokens per episode | 36,856 | 32,570 ± 1,994 | 0.004 |
+| Qwen3-4B-Instruct-2507, local GPU | Baseline | Two-agent |
+|---|---|---|
+| Reached the exit | 0 / 10 | 10 / 10 |
+| Reward R | −115.0 ± 0.0 | 114.5 ± 1.6 |
+| Clues found | 1.0 | 4.0 |
+| Actions executed | 30.0 | 17.2 ± 0.6 |
+| Invalid-proposal rate (pooled) | 45.5 % | 22.8 % |
+| Tokens per episode | 36,856 | 32,570 ± 1,994 |
+| Distinct trajectories | 1 | 2 |
 
 Why: in the kitchen the Producer keeps proposing the locked north door; with only the Validator's feedback its
 revision falls back to `inspect`, which is legal, so the baseline repeats it until the 30-action cap (250 rejected
 proposals and 250 repeat inspections over 10 episodes). The Critic rejects that legal-but-wasteful revision; the
 fallback then moves on (12 times with the Critic's own suggestion, 31 times with the planner) and the episode ends
-at the exit with all four clues. Robustness: on the tuning seeds, across six sampling settings, the two-agent system
-escaped in 18/18 episodes and the baseline in 4/18. Decoding is close to deterministic at these output lengths, so
-the 10 pairs largely replicate one trajectory per system — the grid search is the more varied evidence.
+at the exit with all four clues.
+
+How much evidence this is: the model's decisions are close to deterministic (sampling works, but these short game
+decisions are so peaked that different seeds reach the same text), so the ten pairs are one baseline trajectory and
+two two-agent trajectories. No paired significance test is claimed. Final run and tuning grid together contain two
+distinct baseline trajectories (one escapes) and three two-agent trajectories (all escape); the tuning seeds were
+used during development, so they are optimistic for the two-agent system. Ablation
+([`experiments/ablation_producer_criteria.py`](experiments/ablation_producer_criteria.py)): a baseline whose Producer
+prompt carries the Critic's evaluation criteria still loops in all 10 episodes (four distinct trajectories), so the
+baseline does not fail for lack of knowledge — the loop is broken by a separate step that can reject a legal action.
 
 ## Configuration — `config.json`
 

@@ -366,14 +366,14 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
 {% macro results_block(data, title) %}
   {% set a = data.aggregate %}
   <table>
-    <thead><tr><th>معیار</th><th class="num">Baseline</th><th class="num">دوعاملی</th><th class="num">Δ جفتی</th><th class="num">جفت‌های بیشتر برای دوعاملی</th><th class="num">p</th></tr></thead>
+    <thead><tr><th>معیار</th><th class="num">Baseline</th><th class="num">دوعاملی</th><th class="num">Δ جفتی</th><th class="num">جفت‌های بیشتر برای دوعاملی</th></tr></thead>
     <tbody>
-      <tr><td>نرخ موفقیت (رسیدن به خروج)</td><td class="num">{{ (a.systems.baseline.success_rate * 100) | round | int }}%</td><td class="num">{{ (a.systems.two_agent.success_rate * 100) | round | int }}%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
-      <tr><td>موفقیت بدون هیچ اقدام Fallback</td><td class="num">{{ (a.systems.baseline.success_without_fallback_rate * 100) | round | int }}%</td><td class="num">{{ (a.systems.two_agent.success_without_fallback_rate * 100) | round | int }}%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>نرخ موفقیت (رسیدن به خروج)</td><td class="num">{{ (a.systems.baseline.success_rate * 100) | round | int }}%</td><td class="num">{{ (a.systems.two_agent.success_rate * 100) | round | int }}%</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>موفقیت بدون هیچ اقدام Fallback</td><td class="num">{{ (a.systems.baseline.success_without_fallback_rate * 100) | round | int }}%</td><td class="num">{{ (a.systems.two_agent.success_without_fallback_rate * 100) | round | int }}%</td><td class="num">—</td><td class="num">—</td></tr>
       {% for key, label, lower, d in [("reward","امتیاز R",false,1),("actions_executed","اقدام‌های اجراشده",true,1),("clues","سرنخ‌ها",false,1),("invalid","پیشنهاد نامعتبر (I)",true,1),("invalid_rate","نرخ پیشنهاد نامعتبر",true,3),("actions_fallback","اقدام‌های Fallback",true,1),("llm_calls","فراخوانی مدل",true,1),("tokens_total","توکن (ورودی + خروجی)",true,0),("runtime_s","زمان اجرا (ثانیه)",true,1)] %}
-      <tr><td>{{ label }}</td><td class="num">{{ ms(a, "baseline", key, d) }}</td><td class="num">{{ ms(a, "two_agent", key, d) }}</td><td class="num">{{ delta(a, key, lower, d) }}</td><td class="num">{{ a.paired[key].two_agent_higher }} / {{ a.pairs }}</td><td class="num">{{ a.paired[key].wilcoxon_p if a.paired[key].wilcoxon_p is not none else "—" }}</td></tr>
+      <tr><td>{{ label }}</td><td class="num">{{ ms(a, "baseline", key, d) }}</td><td class="num">{{ ms(a, "two_agent", key, d) }}</td><td class="num">{{ delta(a, key, lower, d) }}</td><td class="num">{{ a.paired[key].two_agent_higher }} / {{ a.pairs }}</td></tr>
       {% endfor %}
-      <tr><td>نرخ تجمیعی پیشنهاد نامعتبر (کل نامعتبر ÷ کل پیشنهاد)</td><td class="num">{{ (a.systems.baseline.pooled_invalid_rate * 100) | num }}%</td><td class="num">{{ (a.systems.two_agent.pooled_invalid_rate * 100) | num }}%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>نرخ تجمیعی پیشنهاد نامعتبر (کل نامعتبر ÷ کل پیشنهاد)</td><td class="num">{{ (a.systems.baseline.pooled_invalid_rate * 100) | num }}%</td><td class="num">{{ (a.systems.two_agent.pooled_invalid_rate * 100) | num }}%</td><td class="num">—</td><td class="num">—</td></tr>
     </tbody>
     <caption>{{ title }}. میانگین ± انحراف معیار روی {{ a.pairs }} جفت؛ Δ = دوعاملی منهای Baseline (سبز: بهتر برای دوعاملی، قرمز: بدتر).</caption>
   </table>
@@ -421,8 +421,7 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   <h2><span class="n">۹</span>نتایج: Baseline در برابر سیستم دوعاملی</h2>
   <p class="lead">مدل <span class="ltr">Qwen3-4B-Instruct-2507</span> (Q8_0)، اجرای لوکال روی GPU با Ollama، {{ local.aggregate.pairs }} اجرای جفتی.</p>
   {{ results_block(local, "جدول ۱ — نتایج اصلی") }}
-  <div class="callout">ستون p: آزمون رتبه‌ای علامت‌دار Wilcoxon، دقیق و دوطرفه، روی تفاضل‌های جفتی (جفت‌های با تفاضل صفر کنار گذاشته می‌شوند). با ۵ جفت کوچک‌ترین p ممکن
-    <span class="ltr">2/2⁵ = 0.0625</span> است و هیچ تفاوتی در سطح ۰٫۰۵ قابل ادعا نیست؛ برای همین ارزیابی نهایی با {{ local.aggregate.pairs }} جفت اجرا شد.</div>
+  <div class="callout">آزمون آماری جفتی گزارش نمی‌شود: ۱۰ اپیزود هر سیستم مستقل نیستند (Baseline یک مسیر یکسان، دوعاملی دو مسیر؛ بخش ۱۰). تعداد جفت‌ها از حداقل ۵ به ۱۰ افزایش یافت تا تنوع احتمالی دیده شود.</div>
 </section>
 {% endif %}
 

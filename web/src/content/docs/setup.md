@@ -47,12 +47,12 @@ pnpm --dir web dev                                # وب روی پورت 3000
 ## Docker
 
 ```bash
-docker compose up -d --build       # api با GPU و web
+docker compose up -d --build       # ollama (GPU)، api و web
 docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d --build   # بدون GPU
 ```
 
-- `api.Dockerfile` با آرگومان `TORCH_GROUP` بین torch مخصوص GPU و CPU انتخاب می‌کند.
-- وزن‌های مدل در volume به نام `hf-cache` می‌مانند تا با هر build دوباره دانلود نشوند.
+- مدل در سرویس `ollama` اجرا می‌شود و وزن‌هایش در volume به نام `ollama-models` می‌مانند تا با هر build دوباره دانلود نشوند.
+- `api.Dockerfile` با آرگومان `TORCH_GROUP` بین torch مخصوص GPU و CPU انتخاب می‌کند؛ در compose نسخه‌ی CPU کافی است چون api فقط tokenizer را لازم دارد (فایل‌هایش در volume به نام `hf-cache`).
 - `web.Dockerfile` از ریشه‌ی مخزن build می‌شود تا صفحه‌های مستندات بتوانند کد واقعی را نمایش دهند.
 
 ```source docker-compose.yml

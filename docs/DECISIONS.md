@@ -141,3 +141,13 @@ under study:
 A first evaluation on seeds 11–55 was used for this diagnosis, so the final evaluation uses ten fresh pairs (seeds
 7, 17, …, 97) that were never run during development. The sampling settings are re-tuned with the final code
 before that run (D19); ties are broken in favour of Qwen's recommended values.
+
+## D22 — Distinct trajectories instead of p-values, and a strawman check
+Review of the final results: sampling works (different seeds give different answers to an open question), but the
+model's game decisions are so peaked that the ten baseline episodes are one identical trajectory and the ten
+two-agent episodes are two. A paired test over them counts one observation ten times, so the report no longer
+presents p-values; it reports distinct trajectories (final + tuning: baseline 2, one escapes; two-agent 3, all
+escape) and notes that the tuning seeds were used during development. To check that the baseline does not fail only
+because the strategy criteria live in the Critic's prompt, `experiments/ablation_producer_criteria.py` reruns the
+baseline with those criteria added to the Producer prompt: 0/10 escapes, four distinct trajectories, all stuck in
+the kitchen loop. `run_episode` takes an optional `PromptBook` for this.

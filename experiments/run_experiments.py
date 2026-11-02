@@ -1,7 +1,7 @@
 """Entry point named in the brief. Equivalent to ``uv run escape-room experiment [--provider NAME]``.
 
-uv run python experiments/run_experiments.py                      # local Qwen2.5-1.5B-Instruct
-uv run python experiments/run_experiments.py --provider gpt-4o-mini-avalai
+uv run python experiments/run_experiments.py                      # local Qwen3-4B-Instruct-2507 (Ollama)
+uv run python experiments/run_experiments.py --seeds 7,17          # a subset of the pair seeds
 """
 
 import sys

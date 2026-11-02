@@ -64,3 +64,4 @@ The checklist is ordered by dependency. Tick an item only when it is done **and*
 - 2026-11-01 — Development fixes on the tuning seeds, one reverted (D21). Final evaluation, 10 fresh pairs (seeds 7–97):
   two-agent 10/10 escapes, R 114.5; baseline 0/10, R −115 (Wilcoxon p = 0.002). Tuning grid: 18/18 vs 4/18.
 - 2026-11-01 — Report, web app, docs, README and demo regenerated from the new results.
+- 2026-11-02 — Review: replaced p-values with distinct-trajectory counts (D22); added the producer-criteria ablation (0/10).

@@ -38,14 +38,19 @@ class EpisodeRecord:
 
 
 def run_episode(
-    spec: EpisodeSpec, client: LLMClient, config: AppConfig, listener: Listener | None = None
+    spec: EpisodeSpec,
+    client: LLMClient,
+    config: AppConfig,
+    listener: Listener | None = None,
+    prompts: PromptBook | None = None,
 ) -> EpisodeRecord:
+    """``prompts`` replaces the standard prompt texts (used only by the ablation in experiments/)."""
     game, generation = config.game, config.generation
     env = MansionEnv()
     validator = Validator(env)
     budget = TokenBudget(game.token_budget)
     llm = BudgetedLLM(client, budget)
-    prompts = PromptBook(env.world, game.max_actions, game.history_window)
+    prompts = prompts or PromptBook(env.world, game.max_actions, game.history_window)
     use_critic = spec.system == "two_agent"
     recorder = EpisodeRecorder(spec.run_id, budget, listener)
     nodes = CycleNodes(

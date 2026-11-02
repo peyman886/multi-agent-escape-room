@@ -80,7 +80,6 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
               <th className="num">دوعاملی (میانگین ± انحراف معیار)</th>
               <th className="num">Δ جفتی (دوعاملی − Baseline)</th>
               <th>جفت‌هایی که مقدار دوعاملی بیشتر بود</th>
-              <th className="num">p (Wilcoxon)</th>
             </tr>
           </thead>
           <tbody>
@@ -90,7 +89,6 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
               <td className="num">{pct(aggregate.systems.two_agent?.success_rate)}</td>
               <td className="num">—</td>
               <td>—</td>
-              <td className="num">—</td>
             </tr>
             <tr>
               <td>موفقیت بدون هیچ اقدام Fallback</td>
@@ -98,7 +96,6 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
               <td className="num">{pct(aggregate.systems.two_agent?.success_without_fallback_rate)}</td>
               <td className="num">—</td>
               <td>—</td>
-              <td className="num">—</td>
             </tr>
             {ROWS.map((r) => (
               <tr key={r.key}>
@@ -107,13 +104,12 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
                 <td className="num">{meanStd(aggregate, "two_agent", r.key, r.fmt)}</td>
                 <td className="num">{diff(aggregate, r.key, r.fmt)}</td>
                 <td>{aggregate.paired[r.key] ? `${aggregate.paired[r.key].two_agent_higher} از ${aggregate.pairs}` : "—"}</td>
-                <td className="num">{aggregate.paired[r.key]?.wilcoxon_p ?? "—"}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <p className="px-3 py-2 text-[13px] text-ink-soft">
-          p: آزمون رتبه‌ای علامت‌دار Wilcoxon دقیق و دوطرفه روی تفاضل‌های جفتی (جفت‌های با تفاضل صفر کنار گذاشته می‌شوند). با ۵ جفت کوچک‌ترین p ممکن ۰٫۰۶۲۵ است؛ برای همین ۱۰ جفت اجرا شد.
+          آزمون آماری جفتی گزارش نمی‌شود: تصمیم‌های مدل تقریباً قطعی‌اند و اپیزودهای هر سیستم مستقل نیستند (در ارزیابی نهایی Baseline یک مسیر یکسان و دوعاملی دو مسیر دارد). تحلیل و آزمایش Ablation در گزارش آمده است.
         </p>
       </section>
 

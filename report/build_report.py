@@ -57,6 +57,37 @@ def load_set(name: str) -> dict[str, Any] | None:
     }
 
 
+def evidence() -> list[dict[str, Any]]:
+    """Episodes vs distinct trajectories per experiment: how many independent behaviours the numbers rest on."""
+    sets = [
+        ("ارزیابی نهایی (seedهای تازه)", RESULTS / LOCAL / "episodes"),
+        ("جست‌وجوی شبکه‌ای (seedهای توسعه)", RESULTS / "tuning"),
+        (
+            "Ablation: Baseline با معیارهای Critic در پرامپت Producer",
+            RESULTS / "ablation" / "producer-criteria" / "episodes",
+        ),
+    ]
+    rows = []
+    for label, folder in sets:
+        groups: dict[str, list[dict[str, Any]]] = {}
+        for path in sorted(folder.rglob("*.json")):
+            episode = json.loads(path.read_text(encoding="utf-8"))
+            if "history" in episode:
+                groups.setdefault(episode["summary"]["system"], []).append(episode)
+        for system, episodes in groups.items():
+            rows.append(
+                {
+                    "experiment": label,
+                    "system": system,
+                    "episodes": len(episodes),
+                    "distinct": len({tuple(t["action_text"] for t in e["history"]) for e in episodes}),
+                    "escapes": sum(e["summary"]["reached_exit"] for e in episodes),
+                    "reward": sum(e["summary"]["reward"] for e in episodes) / len(episodes),
+                }
+            )
+    return rows
+
+
 def load_tuning(config: dict[str, Any]) -> tuple[list[dict[str, Any]], list[int]]:
     """Grid-search rows (best first); the row whose settings were used for the reported runs is marked."""
     path = RESULTS / "tuning" / "tuning.json"
@@ -236,6 +267,7 @@ def main() -> None:
         local=local,
         tuning=tuning,
         tuning_seeds=tuning_seeds,
+        evidence=evidence(),
         examples=find_examples([local]),
         routes=best_routes(),
         series=SERIES,

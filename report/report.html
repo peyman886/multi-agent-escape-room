@@ -146,11 +146,13 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   </div>
   
   <p>
-  <b>نتیجه‌ی اصلی:</b> با <span class="ltr">Qwen3-4B-Instruct-2507</span> برای هر دو عامل، سیستم دوعاملی در هر ۱۰ جفت ارزیابی به خروج رسید
-  (میانگین امتیاز <span class="ltr">114.5</span>، همه‌ی ۴ سرنخ، ۱۷ اقدام) و Baseline در هیچ‌کدام نرسید. تفاوت در هر ۱۰ جفت به یک جهت است
-  (آزمون دقیق Wilcoxon، <span class="ltr">p = 0.002</span>) و در جست‌وجوی شبکه‌ای روی seedهای جداگانه هم تکرار شد: ۱۸ از ۱۸ اپیزود دوعاملی در برابر ۴ از ۱۸ اپیزود Baseline.
-  سازوکار روشن است: Producer در Baseline جلوی در قفل آشپزخانه گیر می‌کند، پیشنهاد غیرقانونی‌اش را با یک <code>inspect</code> قانونی ولی بی‌فایده «اصلاح» می‌کند و همین را تا سقف ۳۰ اقدام تکرار
-  می‌کند؛ Validator این را نمی‌بیند چون اقدام قانونی است. Critic همین اقدام را «اتلاف» تشخیص می‌دهد، رد می‌کند و چرخه را به سمت پیشرفت برمی‌گرداند.
+  <b>نتیجه‌ی اصلی:</b> با <span class="ltr">Qwen3-4B-Instruct-2507</span> برای هر دو عامل، سیستم دوعاملی در ارزیابی نهایی (۱۰ جفت با seed تازه) همیشه به خروج رسید
+  (میانگین امتیاز <span class="ltr">114.5</span>، همه‌ی ۴ سرنخ، ۱۷ اقدام) و Baseline هیچ‌وقت. چون تصمیم‌های این مدل تقریباً قطعی‌اند، این ۱۰ جفت در عمل یک مسیر Baseline و دو مسیر
+  دوعاملی هستند. ارزیابی نهایی و جست‌وجوی شبکه‌ای روی هم، برای Baseline فقط دو مسیر متمایز دارند که یکی موفق است و برای سیستم دوعاملی سه مسیر که هر سه موفق‌اند؛ پس نتیجه یک مقایسه‌ی
+  سازوکاری بین چند رفتار مشخص است، نه برآورد آماری نرخ موفقیت. سازوکار شکست روشن است: Producer جلوی در قفل
+  آشپزخانه پیشنهاد غیرقانونی‌اش را با یک <code>inspect</code> قانونی ولی بی‌فایده «اصلاح» می‌کند و همین را تا سقف ۳۰ اقدام تکرار می‌کند؛ Validator این را نمی‌بیند چون اقدام قانونی است.
+  Critic همین اقدام را «اتلاف» تشخیص می‌دهد و رد می‌کند و Fallback (بیشتر با برنامه‌ریز قاعده‌محور) کار را ادامه می‌دهد. یک آزمایش Ablation نشان داد این شکست از کمبود دانش Baseline
+  نیست: Baseline با همان معیارهای Critic در پرامپت خودش هم ۱۰ از ۱۰ در همان حلقه ماند.
 </p>
 </section>
 
@@ -537,30 +539,30 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   
   
   <table>
-    <thead><tr><th>معیار</th><th class="num">Baseline</th><th class="num">دوعاملی</th><th class="num">Δ جفتی</th><th class="num">جفت‌های بیشتر برای دوعاملی</th><th class="num">p</th></tr></thead>
+    <thead><tr><th>معیار</th><th class="num">Baseline</th><th class="num">دوعاملی</th><th class="num">Δ جفتی</th><th class="num">جفت‌های بیشتر برای دوعاملی</th></tr></thead>
     <tbody>
-      <tr><td>نرخ موفقیت (رسیدن به خروج)</td><td class="num">0%</td><td class="num">100%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
-      <tr><td>موفقیت بدون هیچ اقدام Fallback</td><td class="num">0%</td><td class="num">0%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>نرخ موفقیت (رسیدن به خروج)</td><td class="num">0%</td><td class="num">100%</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>موفقیت بدون هیچ اقدام Fallback</td><td class="num">0%</td><td class="num">0%</td><td class="num">—</td><td class="num">—</td></tr>
       
-      <tr><td>امتیاز R</td><td class="num">-115.0 ± 0.0</td><td class="num">114.5 ± 1.6</td><td class="num"><span class="better">+229.5</span></td><td class="num">10 / 10</td><td class="num">0.002</td></tr>
+      <tr><td>امتیاز R</td><td class="num">-115.0 ± 0.0</td><td class="num">114.5 ± 1.6</td><td class="num"><span class="better">+229.5</span></td><td class="num">10 / 10</td></tr>
       
-      <tr><td>اقدام‌های اجراشده</td><td class="num">30.0 ± 0.0</td><td class="num">17.2 ± 0.6</td><td class="num"><span class="better">-12.8</span></td><td class="num">0 / 10</td><td class="num">0.002</td></tr>
+      <tr><td>اقدام‌های اجراشده</td><td class="num">30.0 ± 0.0</td><td class="num">17.2 ± 0.6</td><td class="num"><span class="better">-12.8</span></td><td class="num">0 / 10</td></tr>
       
-      <tr><td>سرنخ‌ها</td><td class="num">1.0 ± 0.0</td><td class="num">4.0 ± 0.0</td><td class="num"><span class="better">+3.0</span></td><td class="num">10 / 10</td><td class="num">0.002</td></tr>
+      <tr><td>سرنخ‌ها</td><td class="num">1.0 ± 0.0</td><td class="num">4.0 ± 0.0</td><td class="num"><span class="better">+3.0</span></td><td class="num">10 / 10</td></tr>
       
-      <tr><td>پیشنهاد نامعتبر (I)</td><td class="num">25.0 ± 0.0</td><td class="num">5.1 ± 0.3</td><td class="num"><span class="better">-19.9</span></td><td class="num">0 / 10</td><td class="num">0.002</td></tr>
+      <tr><td>پیشنهاد نامعتبر (I)</td><td class="num">25.0 ± 0.0</td><td class="num">5.1 ± 0.3</td><td class="num"><span class="better">-19.9</span></td><td class="num">0 / 10</td></tr>
       
-      <tr><td>نرخ پیشنهاد نامعتبر</td><td class="num">0.455 ± 0.000</td><td class="num">0.228 ± 0.001</td><td class="num"><span class="better">-0.227</span></td><td class="num">0 / 10</td><td class="num">0.002</td></tr>
+      <tr><td>نرخ پیشنهاد نامعتبر</td><td class="num">0.455 ± 0.000</td><td class="num">0.228 ± 0.001</td><td class="num"><span class="better">-0.227</span></td><td class="num">0 / 10</td></tr>
       
-      <tr><td>اقدام‌های Fallback</td><td class="num">0.0 ± 0.0</td><td class="num">4.3 ± 0.8</td><td class="num"><span class="worse">+4.3</span></td><td class="num">10 / 10</td><td class="num">0.002</td></tr>
+      <tr><td>اقدام‌های Fallback</td><td class="num">0.0 ± 0.0</td><td class="num">4.3 ± 0.8</td><td class="num"><span class="worse">+4.3</span></td><td class="num">10 / 10</td></tr>
       
-      <tr><td>فراخوانی مدل</td><td class="num">55.0 ± 0.0</td><td class="num">44.8 ± 2.5</td><td class="num"><span class="better">-10.2</span></td><td class="num">0 / 10</td><td class="num">0.002</td></tr>
+      <tr><td>فراخوانی مدل</td><td class="num">55.0 ± 0.0</td><td class="num">44.8 ± 2.5</td><td class="num"><span class="better">-10.2</span></td><td class="num">0 / 10</td></tr>
       
-      <tr><td>توکن (ورودی + خروجی)</td><td class="num">36,856 ± 0</td><td class="num">32,570 ± 1,994</td><td class="num"><span class="better">-4,286</span></td><td class="num">1 / 10</td><td class="num">0.0039</td></tr>
+      <tr><td>توکن (ورودی + خروجی)</td><td class="num">36,856 ± 0</td><td class="num">32,570 ± 1,994</td><td class="num"><span class="better">-4,286</span></td><td class="num">1 / 10</td></tr>
       
-      <tr><td>زمان اجرا (ثانیه)</td><td class="num">15.1 ± 0.9</td><td class="num">35.1 ± 2.9</td><td class="num"><span class="worse">+20.0</span></td><td class="num">10 / 10</td><td class="num">0.002</td></tr>
+      <tr><td>زمان اجرا (ثانیه)</td><td class="num">15.1 ± 0.9</td><td class="num">35.1 ± 2.9</td><td class="num"><span class="worse">+20.0</span></td><td class="num">10 / 10</td></tr>
       
-      <tr><td>نرخ تجمیعی پیشنهاد نامعتبر (کل نامعتبر ÷ کل پیشنهاد)</td><td class="num">45.5%</td><td class="num">22.8%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>نرخ تجمیعی پیشنهاد نامعتبر (کل نامعتبر ÷ کل پیشنهاد)</td><td class="num">45.5%</td><td class="num">22.8%</td><td class="num">—</td><td class="num">—</td></tr>
     </tbody>
     <caption>جدول ۱ — نتایج اصلی. میانگین ± انحراف معیار روی 10 جفت؛ Δ = دوعاملی منهای Baseline (سبز: بهتر برای دوعاملی، قرمز: بدتر).</caption>
   </table>
@@ -679,8 +681,7 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
     <caption>P/R/F: اقدام از پیشنهاد اولیه / پس از اصلاح / Fallback. S/L: نامعتبر ساختاری / غیرقانونی. Critic: تأیید / رد اقدام معتبر / تأیید اقدام نامعتبر.</caption>
   </table>
 
-  <div class="callout">ستون p: آزمون رتبه‌ای علامت‌دار Wilcoxon، دقیق و دوطرفه، روی تفاضل‌های جفتی (جفت‌های با تفاضل صفر کنار گذاشته می‌شوند). با ۵ جفت کوچک‌ترین p ممکن
-    <span class="ltr">2/2⁵ = 0.0625</span> است و هیچ تفاوتی در سطح ۰٫۰۵ قابل ادعا نیست؛ برای همین ارزیابی نهایی با 10 جفت اجرا شد.</div>
+  <div class="callout">آزمون آماری جفتی گزارش نمی‌شود: ۱۰ اپیزود هر سیستم مستقل نیستند (Baseline یک مسیر یکسان، دوعاملی دو مسیر؛ بخش ۱۰). تعداد جفت‌ها از حداقل ۵ به ۱۰ افزایش یافت تا تنوع احتمالی دیده شود.</div>
 </section>
 
 
@@ -713,15 +714,51 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
   <li><b>هزینه:</b> سیستم دوعاملی به‌ازای هر اقدام حدود ۱۹۰۰ توکن خرج می‌کند و Baseline حدود ۱۲۰۰، ولی چون دوعاملی در ۱۷ اقدام تمام می‌کند و Baseline هر ۳۰ اقدام را مصرف می‌کند،
     کل توکن اپیزود دوعاملی کمتر است (<span class="ltr">32.6k</span> در برابر <span class="ltr">36.9k</span>). زمان اجرا با وجود فراخوانی کمتر (۴۴۸ در برابر ۵۵۰) بیشتر است (حدود ۳۵ در برابر ۱۵ ثانیه)،
     چون خروجی Critic (استدلال و پیشنهاد) بسیار بلندتر از JSON یک اقدام است.</li>
-  <li><b>رفت‌وبرگشت:</b> سیستم دوعاملی ۱۲ رفت‌وبرگشت دارد (آشپزخانه → تالار)، که نتیجه‌ی کاوش آشپزخانه برای سرنخ آن و سپس برگشتن به مسیر کتابخانه است؛ Baseline هرگز از آشپزخانه بیرون نمی‌آید.</li>
+  <li><b>رفت‌وبرگشت:</b> سیستم دوعاملی ۱۲ رفت‌وبرگشت دارد (آشپزخانه → تالار)، که نتیجه‌ی کاوش آشپزخانه برای سرنخ آن و سپس برگشتن به مسیر کتابخانه است؛ Baseline در ارزیابی نهایی هرگز از آشپزخانه بیرون نمی‌آید.</li>
 </ul>
 
-<h3>پایداری نتیجه و تکرارپذیری</h3>
+<h3>نتیجه بر چند رفتار مستقل تکیه دارد؟</h3>
 <p>
-  با این مدل خروجی‌ها بسیار کوتاه‌اند و توزیع هر تصمیم بسیار متمرکز است: در ارزیابی نهایی، در هر فراخوانی Baseline با ۱۰ seed متفاوت دقیقاً یک متن تولید شد. یعنی ۱۰ جفت عمدتاً
-  یک مسیر را برای هر سیستم تکرار می‌کنند (یک جفت دوعاملی مسیر متفاوتی رفت: ۱۹ اقدام، امتیاز ۱۱۰). بنابراین p-value آزمون Wilcoxon تفاوت را برای این توزیع seed نشان می‌دهد، نه برای
-  تنوع گسترده‌ی رفتار. شاهد مستقل‌تر، جست‌وجوی شبکه‌ای است که شش تنظیم مختلف temperature و top_p را روی سه seed دیگر آزمود: سیستم دوعاملی در هر ۱۸ اپیزود به خروج رسید
-  (میانگین امتیاز ۱۱۲ تا ۱۱۳) و Baseline فقط در ۴ اپیزود.
+  با این مدل خروجی‌ها کوتاه‌اند و توزیع هر تصمیم بسیار متمرکز است: نمونه‌برداری درست کار می‌کند (با seedهای مختلف روی یک پرسش باز پاسخ‌های متفاوت می‌گیریم)، ولی در تصمیم‌های
+  این بازی احتمال یک گزینه آن‌قدر بالاست که seedهای مختلف معمولاً به همان متن می‌رسند. نتیجه این‌که ۱۰ اپیزود Baseline در ارزیابی نهایی <b>یک مسیر یکسان</b> بودند و ۱۰ اپیزود
+  دوعاملی دو مسیر. پس «۰ از ۱۰ در برابر ۱۰ از ۱۰» در عمل یک مشاهده است که ده بار تکرار شده، نه ده مشاهده‌ی مستقل؛ آزمون‌های آماری جفتی (مثل Wilcoxon) این‌جا معنای معمولشان را
+  ندارند و گزارش نمی‌شوند. واحد درست شمارش، <b>مسیرهای متمایز</b> است:
+</p>
+<table>
+  <thead><tr><th>آزمایش</th><th>سیستم</th><th class="num">اپیزود</th><th class="num">مسیر متمایز</th><th class="num">رسیدن به خروج</th><th class="num">میانگین R</th></tr></thead>
+  <tbody>
+  
+    <tr class="base"><td>ارزیابی نهایی (seedهای تازه)</td><td>Baseline</td>
+      <td class="num">10</td><td class="num">1</td><td class="num">0 / 10</td><td class="num">-115.0</td></tr>
+  
+    <tr class="two"><td>ارزیابی نهایی (seedهای تازه)</td><td>دوعاملی</td>
+      <td class="num">10</td><td class="num">2</td><td class="num">10 / 10</td><td class="num">114.5</td></tr>
+  
+    <tr class="base"><td>جست‌وجوی شبکه‌ای (seedهای توسعه)</td><td>Baseline</td>
+      <td class="num">18</td><td class="num">2</td><td class="num">4 / 18</td><td class="num">-69.4</td></tr>
+  
+    <tr class="two"><td>جست‌وجوی شبکه‌ای (seedهای توسعه)</td><td>دوعاملی</td>
+      <td class="num">18</td><td class="num">3</td><td class="num">18 / 18</td><td class="num">112.2</td></tr>
+  
+    <tr class="base"><td>Ablation: Baseline با معیارهای Critic در پرامپت Producer</td><td>Baseline</td>
+      <td class="num">10</td><td class="num">4</td><td class="num">0 / 10</td><td class="num">-88.5</td></tr>
+  
+  </tbody>
+  <caption>مسیر متمایز = دنباله‌ی متفاوتی از اقدام‌های اجراشده. جست‌وجوی شبکه‌ای روی همان seedهایی اجرا شد که طراحی روی آن‌ها اصلاح شد، پس برای سیستم دوعاملی خوش‌بینانه است و شاهد مستقل حساب نمی‌شود.</caption>
+</table>
+<p>
+  جمع‌بندی منصفانه: ارزیابی نهایی و جست‌وجوی شبکه‌ای روی هم، برای Baseline فقط دو مسیر متمایز دارند (یکی ناموفق در ۲۴ اپیزود، یکی موفق در ۴ اپیزود) و برای سیستم دوعاملی سه مسیر که
+  هر سه به خروج رسیدند. شکست Baseline یک سازوکار مشخص و قابل بازتولید دارد (حلقه‌ی در قفل) و همان سازوکار در همه‌ی مسیرهای ناموفقش دیده می‌شود؛ این شاهد کیفی و سازوکاری است، نه یک برآورد
+  آماری از نرخ موفقیت در شرایط متنوع.
+</p>
+
+<h3>آیا Baseline «پوشالی» است؟ آزمایش Ablation</h3>
+<p>
+  در تفکیک نقش‌ها، معیارهای راهبردی (پرهیز از inspect تکراری، پرهیز از برگشتن، پرهیز از در قفل بدون کلید) فقط در پرامپت Critic آمده‌اند. یک ایراد طبیعی این است که Baseline شاید فقط به این
+  دلیل شکست می‌خورد که این دانش را ندارد. برای سنجیدنش، Baseline یک بار دیگر روی همان ۱۰ seed و با همان تنظیمات اجرا شد، این بار با <b>همان معیارهای Critic در پرامپت Producer</b>
+  (<code>experiments/ablation_producer_criteria.py</code>). نتیجه: باز هم ۰ از ۱۰ (میانگین امتیاز <span class="ltr">−88.5</span>)، با ۴ مسیر متمایز که همه در آشپزخانه با ۲۰ تا ۲۲ inspect تکراری
+  به سقف ۳۰ اقدام رسیدند. یعنی دانستن معیار کافی نیست؛ چیزی که حلقه را می‌شکند گام جداگانه‌ای است که می‌تواند یک اقدامِ <b>قانونی</b> را رد کند. این دقیقاً نقشی است که صورت تمرین برای
+  Critic تعریف کرده و Validator ندارد.
 </p>
 
 <h3>مسیر توسعه</h3>
@@ -747,7 +784,7 @@ figcaption { font-size: 11.5px; color: var(--soft); margin-top: 4px; }
 <section class="major s-ink">
   <h2><span class="n">۱۱</span>محدودیت‌ها</h2>
   <ul>
-  <li><b>تنوع کم بین seedها:</b> خروجی‌های مدل با temperature=0.7 تقریباً قطعی‌اند؛ ۱۰ جفت بیشتر یک مسیر را تکرار می‌کنند. شواهد پایداری از جست‌وجوی شبکه‌ای (شش تنظیم، سه seed دیگر) می‌آید.</li>
+  <li><b>تنوع کم بین seedها:</b> تصمیم‌های مدل تقریباً قطعی‌اند؛ ۱۰ جفت ارزیابی نهایی یک مسیر Baseline و دو مسیر دوعاملی هستند و آزمون آماری جفتی معنا ندارد. نتیجه بر یک سازوکار مشخص و چند مسیر متمایز (Baseline ۲، دوعاملی ۳، نسخه‌ی Ablation ۴) تکیه دارد، نه بر برآورد نرخ موفقیت در شرایط متنوع؛ جست‌وجوی شبکه‌ای روی seedهای توسعه انجام شده و برای سیستم دوعاملی خوش‌بینانه است.</li>
   <li><b>یک محیط ثابت:</b> نقشه، محل اشیا و قوانین در همه‌ی اجراها یکسان‌اند؛ تعمیم به نقشه‌های دیگر بررسی نشده است.</li>
   <li><b>نقش Fallback:</b> در هیچ‌یک از دو سیستم «موفقیت بدون Fallback» رخ نداد. سهم Critic در سیستم دوعاملی ردِ اقدام بی‌فایده و ۱۲ پیشنهاد اجراشده است؛ ۳۱ اقدام جایگزین از برنامه‌ریز قاعده‌محور آمده که
     در Baseline هم در دسترس است ولی هرگز فعال نمی‌شود.</li>
